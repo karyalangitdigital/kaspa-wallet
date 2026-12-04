@@ -217,6 +217,7 @@ GitHub Actions will automatically:
 | `./scripts/build_debug.sh` | Build debug APK |
 | `./scripts/build_release.sh` | Build signed release APK + AAB |
 | `./scripts/codegen.sh` | Run code generation (freezed, json_serializable, riverpod) |
+| `scripts/create_github_release.py` | Attach signed APK/AAB to a GitHub release (`GITHUB_TOKEN=... python scripts/create_github_release.py --tag v1.3.1 --name "..."`) |
 
 ---
 
