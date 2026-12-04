@@ -17,6 +17,5 @@ class SettingsClockOffsetStore implements ClockOffsetStore {
   int get offsetMs => repository.get(_kPushClockOffsetMs, ifAbsent: () => 0);
 
   @override
-  Future<void> save(int offsetMs) =>
-      repository.box.set(_kPushClockOffsetMs, offsetMs);
+  Future<void> save(int offsetMs) => repository.box.set(_kPushClockOffsetMs, offsetMs);
 }

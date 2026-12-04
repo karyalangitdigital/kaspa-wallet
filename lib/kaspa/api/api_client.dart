@@ -62,8 +62,7 @@ class ApiClient {
       if (fields.isNotEmpty) 'fields=${fields.join(',')}',
       'resolve_previous_outpoints=${resolvePreviousOutpoints.name}',
     ];
-    final path =
-        '/addresses/$address/full-transactions-page?${params.join("&")}';
+    final path = '/addresses/$address/full-transactions-page?${params.join("&")}';
     final response = await _client.getResponse(path);
 
     if (response.data == null) {

@@ -48,8 +48,7 @@ class ReceiveSheet extends HookConsumerWidget {
         return null;
       }
       RenderRepaintBoundary boundary =
-          shareCardKey.value.currentContext!.findRenderObject()
-              as RenderRepaintBoundary;
+          shareCardKey.value.currentContext!.findRenderObject() as RenderRepaintBoundary;
       ui.Image image = await boundary.toImage(pixelRatio: 5);
       final byteData = await image.toByteData(format: ui.ImageByteFormat.png);
       return byteData?.buffer.asUint8List();
@@ -101,8 +100,7 @@ class ReceiveSheet extends HookConsumerWidget {
           sharePositionOrigin: box!.localToGlobal(Offset.zero) & box.size,
           text: address,
           files: [
-            if (byteData != null)
-              XFile.fromData(byteData, mimeType: 'image/png'),
+            if (byteData != null) XFile.fromData(byteData, mimeType: 'image/png'),
           ],
           fileNameOverrides: [
             if (byteData != null) '$address.png',

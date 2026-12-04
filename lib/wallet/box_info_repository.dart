@@ -5,7 +5,8 @@ import '../kaspa/kaspa.dart';
 import '../settings/settings_repository.dart';
 import '../wallet/wallet_types.dart';
 
-BoxKeys _genBoxKeys(String name, {
+BoxKeys _genBoxKeys(
+  String name, {
   required String wid,
   required String networkId,
 }) {
@@ -19,8 +20,7 @@ BoxInfo _genBoxInfo({
   required String wid,
   required String networkId,
 }) {
-  BoxKeys keysFor(String name) =>
-      _genBoxKeys(name, wid: wid, networkId: networkId);
+  BoxKeys keysFor(String name) => _genBoxKeys(name, wid: wid, networkId: networkId);
 
   return BoxInfo(
     address: keysFor('addressBoxKey'),
@@ -70,10 +70,12 @@ extension BoxInfoExtension on SettingsRepository {
       return (boxInfo, null);
     }
 
-    bundle = bundle.copyWith(byNetworkId: {
-      ...bundle.byNetworkId,
-      networkId: boxInfo,
-    });
+    bundle = bundle.copyWith(
+      byNetworkId: {
+        ...bundle.byNetworkId,
+        networkId: boxInfo,
+      },
+    );
 
     return (boxInfo, setBoxInfoBundle(wid, bundle));
   }
@@ -112,8 +114,7 @@ class BoxInfoRepository {
 
   BoxInfoRepository(this.settings);
 
-  BoxInfo getBoxInfo(String wid, String networkId) =>
-      settings.getBoxInfo(wid, networkId);
+  BoxInfo getBoxInfo(String wid, String networkId) => settings.getBoxInfo(wid, networkId);
 
   Future<BoxInfo> ensureBoxInfo(String wid, String networkId) =>
       settings.ensureBoxInfo(wid, networkId);
@@ -124,6 +125,5 @@ class BoxInfoRepository {
     await settings.removeBoxInfoBundle(wid);
   }
 
-  Future<void> migrateIfNeeded(WalletInfo wallet) =>
-      settings.migrateIfNeeded(wallet);
+  Future<void> migrateIfNeeded(WalletInfo wallet) => settings.migrateIfNeeded(wallet);
 }

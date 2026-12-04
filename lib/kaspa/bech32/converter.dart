@@ -1,8 +1,7 @@
 import 'dart:typed_data';
 
 /// Bytes to Words
-Uint8List bytesToWords(Uint8List bytes) =>
-    _convert(data: bytes, fromBits: 8, toBits: 5, pad: true);
+Uint8List bytesToWords(Uint8List bytes) => _convert(data: bytes, fromBits: 8, toBits: 5, pad: true);
 
 /// Words to Bytes
 Uint8List wordsToBytes(Uint8List words) =>

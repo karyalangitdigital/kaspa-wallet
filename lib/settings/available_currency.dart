@@ -92,8 +92,7 @@ class AvailableCurrency extends SettingSelectionItem {
   String get name => currency.name;
 
   @override
-  String getDisplayName(BuildContext context) =>
-      '${currency.symbol} ${currency.title}';
+  String getDisplayName(BuildContext context) => '${currency.symbol} ${currency.title}';
 
   String get symbol => currency.symbol;
 

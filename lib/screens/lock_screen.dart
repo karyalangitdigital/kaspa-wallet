@@ -192,12 +192,14 @@ class _LockScreenState extends ConsumerState<LockScreen> {
     if (lockUntil == null) {
       await pinLockout.resetUnlockAttempts();
     } else {
-      int countDown = lockUntil.difference(DateTime.now().toUtc()).inSeconds;
-      // They're not allowed to attempt
+      final countDown = lockUntil.difference(DateTime.now().toUtc()).inSeconds;
+      // They're not allowed to attempt yet
       if (countDown > 0) {
         _runCountdown(countDown);
         return;
       }
+      // The previous lockout has expired, so the user gets a fresh budget.
+      await pinLockout.resetUnlockAttempts();
     }
     setState(() {
       _lockedOut = false;

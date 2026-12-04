@@ -18,8 +18,7 @@ class OutOfRangeHrpCharacters implements Exception {
   final String hpr;
 
   @override
-  String toString() =>
-      'The human readable part contains invalid characters: $hpr';
+  String toString() => 'The human readable part contains invalid characters: $hpr';
 }
 
 class MixedCase implements Exception {

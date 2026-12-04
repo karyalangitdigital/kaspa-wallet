@@ -36,15 +36,13 @@ class RpcNotifyCommand extends $pb.ProtobufEnum {
 class RpcDataVerbosityLevel extends $pb.ProtobufEnum {
   static const RpcDataVerbosityLevel NONE =
       RpcDataVerbosityLevel._(0, _omitEnumNames ? '' : 'NONE');
-  static const RpcDataVerbosityLevel LOW =
-      RpcDataVerbosityLevel._(1, _omitEnumNames ? '' : 'LOW');
+  static const RpcDataVerbosityLevel LOW = RpcDataVerbosityLevel._(1, _omitEnumNames ? '' : 'LOW');
   static const RpcDataVerbosityLevel HIGH =
       RpcDataVerbosityLevel._(2, _omitEnumNames ? '' : 'HIGH');
   static const RpcDataVerbosityLevel FULL =
       RpcDataVerbosityLevel._(3, _omitEnumNames ? '' : 'FULL');
 
-  static const $core.List<RpcDataVerbosityLevel> values =
-      <RpcDataVerbosityLevel>[
+  static const $core.List<RpcDataVerbosityLevel> values = <RpcDataVerbosityLevel>[
     NONE,
     LOW,
     HIGH,
@@ -60,8 +58,7 @@ class RpcDataVerbosityLevel extends $pb.ProtobufEnum {
 }
 
 class BlockColor extends $pb.ProtobufEnum {
-  static const BlockColor UNKNOWN =
-      BlockColor._(0, _omitEnumNames ? '' : 'UNKNOWN');
+  static const BlockColor UNKNOWN = BlockColor._(0, _omitEnumNames ? '' : 'UNKNOWN');
   static const BlockColor BLUE = BlockColor._(1, _omitEnumNames ? '' : 'BLUE');
   static const BlockColor RED = BlockColor._(2, _omitEnumNames ? '' : 'RED');
 
@@ -71,8 +68,7 @@ class BlockColor extends $pb.ProtobufEnum {
     RED,
   ];
 
-  static final $core.List<BlockColor?> _byValue =
-      $pb.ProtobufEnum.$_initByValueList(values, 2);
+  static final $core.List<BlockColor?> _byValue = $pb.ProtobufEnum.$_initByValueList(values, 2);
   static BlockColor? valueOf($core.int value) =>
       value < 0 || value >= _byValue.length ? null : _byValue[value];
 
@@ -81,14 +77,11 @@ class BlockColor extends $pb.ProtobufEnum {
 
 class SubmitBlockResponseMessage_RejectReason extends $pb.ProtobufEnum {
   static const SubmitBlockResponseMessage_RejectReason NONE =
-      SubmitBlockResponseMessage_RejectReason._(
-          0, _omitEnumNames ? '' : 'NONE');
+      SubmitBlockResponseMessage_RejectReason._(0, _omitEnumNames ? '' : 'NONE');
   static const SubmitBlockResponseMessage_RejectReason BLOCK_INVALID =
-      SubmitBlockResponseMessage_RejectReason._(
-          1, _omitEnumNames ? '' : 'BLOCK_INVALID');
+      SubmitBlockResponseMessage_RejectReason._(1, _omitEnumNames ? '' : 'BLOCK_INVALID');
   static const SubmitBlockResponseMessage_RejectReason IS_IN_IBD =
-      SubmitBlockResponseMessage_RejectReason._(
-          2, _omitEnumNames ? '' : 'IS_IN_IBD');
+      SubmitBlockResponseMessage_RejectReason._(2, _omitEnumNames ? '' : 'IS_IN_IBD');
 
   static const $core.List<SubmitBlockResponseMessage_RejectReason> values =
       <SubmitBlockResponseMessage_RejectReason>[
@@ -105,5 +98,4 @@ class SubmitBlockResponseMessage_RejectReason extends $pb.ProtobufEnum {
   const SubmitBlockResponseMessage_RejectReason._(super.value, super.name);
 }
 
-const $core.bool _omitEnumNames =
-    $core.bool.fromEnvironment('protobuf.omit_enum_names');
+const $core.bool _omitEnumNames = $core.bool.fromEnvironment('protobuf.omit_enum_names');

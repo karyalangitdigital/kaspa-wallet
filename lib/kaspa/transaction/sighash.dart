@@ -31,16 +31,14 @@ extension type const SigHashType._(int raw) {
     kSigHashSingle | kSigHashAnyOneCanPay,
   };
 
-  static SigHashType? tryRaw(int raw) =>
-      allowedValues.contains(raw) ? ._(raw) : null;
+  static SigHashType? tryRaw(int raw) => allowedValues.contains(raw) ? ._(raw) : null;
 
   static const _sigHashMask = 0x07;
 
   bool get isSigHashAll => raw & _sigHashMask == kSigHashAll;
   bool get isSigHashNone => raw & _sigHashMask == kSigHashNone;
   bool get isSigHashSingle => raw & _sigHashMask == kSigHashSingle;
-  bool get isSigHashAnyOneCanPay =>
-      raw & kSigHashAnyOneCanPay == kSigHashAnyOneCanPay;
+  bool get isSigHashAnyOneCanPay => raw & kSigHashAnyOneCanPay == kSigHashAnyOneCanPay;
 
   SigHashType operator |(SigHashType other) => .tryRaw(raw | other.raw) ?? this;
 
@@ -102,8 +100,7 @@ void _addScriptPublicKey(
 }
 
 void _addOutput(RawOutput output, int txVersion, BytesBuilder builder) {
-  // TODO - convert BigInt to bytes with fixed padding
-  builder.add(output.value.toInt64().toBytes());
+  builder.add(bigIntToUint64Le(output.value));
   _addScriptPublicKey(output.scriptPublicKey, builder);
   if (txVersion >= 1) {
     builder.addByte(output.covenant != null ? 1 : 0);
@@ -147,9 +144,7 @@ Uint8List _getSequencesHash({
   required SigHashType hashType,
   required SigHashReusedValues reusedValues,
 }) {
-  if (hashType.isSigHashSingle ||
-      hashType.isSigHashAnyOneCanPay ||
-      hashType.isSigHashNone) {
+  if (hashType.isSigHashSingle || hashType.isSigHashAnyOneCanPay || hashType.isSigHashNone) {
     return Uint8List(kDomainHashSize);
   }
 

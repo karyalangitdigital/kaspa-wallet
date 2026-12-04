@@ -42,8 +42,7 @@ sealed class NodeConfig with _$NodeConfig {
 
   String get networkId => network.idWithSuffix(networkSuffix);
 
-  factory NodeConfig.fromJson(Map<String, dynamic> json) =>
-      _$NodeConfigFromJson(json);
+  factory NodeConfig.fromJson(Map<String, dynamic> json) => _$NodeConfigFromJson(json);
 }
 
 @freezed

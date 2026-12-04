@@ -27,12 +27,11 @@ class RPCClient extends $grpc.Client {
       ($core.List<$core.int> value) => $0.KaspadResponse.fromBuffer(value));
 
   RPCClient($grpc.ClientChannel channel,
-      {$grpc.CallOptions? options,
-      $core.Iterable<$grpc.ClientInterceptor>? interceptors})
-      : super(channel, options: options,
-        interceptors: interceptors);
+      {$grpc.CallOptions? options, $core.Iterable<$grpc.ClientInterceptor>? interceptors})
+      : super(channel, options: options, interceptors: interceptors);
 
-  $grpc.ResponseStream<$0.KaspadResponse> messageStream($async.Stream<$0.KaspadRequest> request, {$grpc.CallOptions? options}) {
+  $grpc.ResponseStream<$0.KaspadResponse> messageStream($async.Stream<$0.KaspadRequest> request,
+      {$grpc.CallOptions? options}) {
     return $createStreamingCall(_$messageStream, request, options: options);
   }
 }
@@ -51,5 +50,6 @@ abstract class RPCServiceBase extends $grpc.Service {
         ($0.KaspadResponse value) => value.writeToBuffer()));
   }
 
-  $async.Stream<$0.KaspadResponse> messageStream($grpc.ServiceCall call, $async.Stream<$0.KaspadRequest> request);
+  $async.Stream<$0.KaspadResponse> messageStream(
+      $grpc.ServiceCall call, $async.Stream<$0.KaspadRequest> request);
 }
