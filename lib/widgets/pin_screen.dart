@@ -44,7 +44,7 @@ class PinScreen extends ConsumerStatefulWidget {
 }
 
 class _PinScreenState extends ConsumerState<PinScreen> with SingleTickerProviderStateMixin {
-  static const int MAX_ATTEMPTS = 5;
+  static const int MAX_ATTEMPTS = kMaxPinAttempts;
 
   AppLocalizations get l10n => widget.l10n;
 

@@ -5,6 +5,15 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'ai_chat_message.dart';
 import 'kaspa_knowledge_base.dart';
 
+/// Raised when the assistant cannot run, with a message meant for the user.
+class GeminiException implements Exception {
+  final String message;
+  const GeminiException(this.message);
+
+  @override
+  String toString() => message;
+}
+
 class GeminiService {
   static const String _prefApiKey = 'kaspa_gemini_api_key';
   static const String _prefModel = 'kaspa_gemini_model';
@@ -32,6 +41,23 @@ class GeminiService {
       return customKey.trim();
     }
     return _defaultApiKey;
+  }
+
+  /// True when the user has supplied their own API key. Without one the
+  /// assistant cannot reach Gemini, so callers should ask for a key instead of
+  /// surfacing a generic network error.
+  bool get hasApiKey => apiKey.trim().isNotEmpty;
+
+  /// Returns the configured key, or throws a message the UI can show as-is.
+  String requireApiKey() {
+    final key = apiKey.trim();
+    if (key.isEmpty) {
+      throw const GeminiException(
+        'Kaspa Assistant belum aktif. Buka pengaturan asisten dan masukkan '
+        'API key Gemini Anda sendiri.',
+      );
+    }
+    return key;
   }
 
   String get selectedModel {
@@ -66,7 +92,7 @@ class GeminiService {
     required List<AiChatMessage> history,
     String? systemInstructionText,
   }) async {
-    final key = apiKey;
+    final key = requireApiKey();
     final primaryModel = selectedModel;
 
     // List of models to try in sequence if one is unavailable
@@ -195,7 +221,7 @@ class GeminiService {
     required List<AiChatMessage> history,
     String? systemInstructionText,
   }) async* {
-    final key = apiKey;
+    final key = requireApiKey();
     final primaryModel = selectedModel;
 
     final modelsToTry = <String>[
