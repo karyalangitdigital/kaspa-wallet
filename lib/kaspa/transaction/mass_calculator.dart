@@ -16,8 +16,7 @@ final _kStandardOutputSizePlusInputSize = BigInt.from(
       kScriptVectorSize + //max script size as per SCRIPT_VECTOR_SIZE
       148,
 );
-final _kStandardOutputSizePlusInputSize3x =
-    _kStandardOutputSizePlusInputSize * .from(3);
+final _kStandardOutputSizePlusInputSize3x = _kStandardOutputSizePlusInputSize * .from(3);
 
 BigInt _max(BigInt a, BigInt b) => a > b ? a : b;
 
@@ -70,8 +69,7 @@ class MassCalculator {
   });
 
   bool isDust(BigInt value) {
-    return (value * _oneK ~/ _kStandardOutputSizePlusInputSize3x) <
-        kMinimumRelayTransactionFee;
+    return (value * _oneK ~/ _kStandardOutputSizePlusInputSize3x) < kMinimumRelayTransactionFee;
   }
 
   BigInt calcTxOverallMass({
@@ -179,25 +177,20 @@ class MassCalculator {
   }
 
   int _outputComputeMass(RawOutput output) =>
-      massPerScriptPubKeyByte *
-          (2 + output.scriptPublicKey.scriptPublicKey.length) +
+      massPerScriptPubKeyByte * (2 + output.scriptPublicKey.scriptPublicKey.length) +
       _txOutputSerializedByteSize(output) * massPerTxByte;
 
   int _outputsComputeMass(List<RawOutput> outputs) =>
       outputs.fold(0, (t, o) => t + _outputComputeMass(o));
 
   int _inputComputeMass(RawInput input) =>
-      input.sigOpCount * massPerSigOp +
-      _txInputSerializedByteSize(input) * massPerTxByte;
+      input.sigOpCount * massPerSigOp + _txInputSerializedByteSize(input) * massPerTxByte;
 
   int _inputsComputeMass(List<RawInput> inputs) =>
       inputs.fold(0, (t, i) => t + _inputComputeMass(i));
 
   int _signatureComputeMass(int noInputs, int minSignatures) {
-    return kSignatureSize *
-        massPerTxByte *
-        max<int>(1, minSignatures) *
-        noInputs;
+    return kSignatureSize * massPerTxByte * max<int>(1, minSignatures) * noInputs;
   }
 
   int _outpointSerializedByteSize() {

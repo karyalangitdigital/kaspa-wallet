@@ -14,13 +14,12 @@ _WalletAddress _$WalletAddressFromJson(Map json) => _WalletAddress(
   used: json['used'] as bool? ?? true,
 );
 
-Map<String, dynamic> _$WalletAddressToJson(_WalletAddress instance) =>
-    <String, dynamic>{
-      'index': instance.index,
-      'type': _$AddressTypeEnumMap[instance.type]!,
-      'name': instance.name,
-      'address': instance.address.toJson(),
-      'used': instance.used,
-    };
+Map<String, dynamic> _$WalletAddressToJson(_WalletAddress instance) => <String, dynamic>{
+  'index': instance.index,
+  'type': _$AddressTypeEnumMap[instance.type]!,
+  'name': instance.name,
+  'address': instance.address.toJson(),
+  'used': instance.used,
+};
 
 const _$AddressTypeEnumMap = {AddressType.receive: 0, AddressType.change: 1};

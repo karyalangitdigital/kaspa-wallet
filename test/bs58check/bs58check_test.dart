@@ -10,7 +10,8 @@ import 'dart:convert';
 
 void main() {
   Map<String, dynamic> fixtures = json.decode(
-      File('./test/bs58check/fixtures.json').readAsStringSync(encoding: utf8));
+    File('./test/bs58check/fixtures.json').readAsStringSync(encoding: utf8),
+  );
   (fixtures['valid'] as List<dynamic>).forEach((f) {
     test("decodes ${f['string']}", () {
       expect(HEX.encode(bs58check.decode(f['string'])), f['payload']);
@@ -30,8 +31,7 @@ void main() {
   });
   (fixtures['valid'] as List<dynamic>).forEach((f) {
     test("encodes ${f['payload']}", () {
-      expect(bs58check.encode(Uint8List.fromList(HEX.decode(f['payload']))),
-          f['string']);
+      expect(bs58check.encode(Uint8List.fromList(HEX.decode(f['payload']))), f['string']);
     });
   });
 }

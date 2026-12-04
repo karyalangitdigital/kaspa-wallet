@@ -13,8 +13,7 @@ sealed class TxIndex with _$TxIndex {
     @Default(0) int blockTime,
   }) = _TxIndex;
 
-  factory TxIndex.fromJson(Map<String, dynamic> json) =>
-      _$TxIndexFromJson(json);
+  factory TxIndex.fromJson(Map<String, dynamic> json) => _$TxIndexFromJson(json);
 }
 
 @freezed
@@ -24,8 +23,7 @@ sealed class TxInputData with _$TxInputData {
     required int amount,
   }) = _TxInputData;
 
-  factory TxInputData.fromJson(Map<String, dynamic> json) =>
-      _$TxInputDataFromJson(json);
+  factory TxInputData.fromJson(Map<String, dynamic> json) => _$TxInputDataFromJson(json);
 }
 
 @freezed
@@ -82,8 +80,7 @@ sealed class TxItem with _$TxItem {
         (other.runtimeType == runtimeType &&
             other is TxItem &&
             (identical(other.tx.id, tx.id) || other.tx.id == tx.id) &&
-            (identical(other.outputIndex, outputIndex) ||
-                other.outputIndex == outputIndex) &&
+            (identical(other.outputIndex, outputIndex) || other.outputIndex == outputIndex) &&
             (identical(other.type, type) || other.type == type) &&
             other.pending == pending &&
             other.tx.isAccepted == tx.isAccepted);
@@ -103,8 +100,7 @@ sealed class TxItem with _$TxItem {
 @freezed
 sealed class TxListItem with _$TxListItem {
   TxListItem._();
-  factory TxListItem.syncStatus(TxSyncProgress progress) =
-      _TxListItemSyncStatus;
+  factory TxListItem.syncStatus(TxSyncProgress progress) = _TxListItemSyncStatus;
   factory TxListItem.pendingTxItem(TxItem tx) = _TxListItemPendingTxItem;
   factory TxListItem.txItem(TxItem tx) = _TxListItemTxItem;
   factory TxListItem.loader(bool hasMore) = _TxListItemLoader;

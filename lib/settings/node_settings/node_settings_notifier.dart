@@ -23,8 +23,7 @@ extension NodeSettingsExtension on SettingsRepository {
 class NodeSettingsNotifier extends StateNotifier<NodeConfigSettings> {
   final SettingsRepository repository;
 
-  NodeSettingsNotifier(this.repository)
-    : super(repository.getNodeConfigSettings());
+  NodeSettingsNotifier(this.repository) : super(repository.getNodeConfigSettings());
 
   Future<void> updateSelected(NodeConfig config) {
     state = state.copyWith(selected: config);

@@ -1,0 +1,19 @@
+﻿# Code owners receive review requests automatically.
+# See https://docs.github.com/repos/using-github/code-owners
+
+# Default owner for everything in the repo.
+* @karyalangitdigital
+
+# Security-critical code needs an explicit review.
+/lib/kaspa/ @karyalangitdigital
+/lib/util/vault.dart @karyalangitdigital
+/lib/util/pin_lockout.dart @karyalangitdigital
+/lib/util/encryption_util.dart @karyalangitdigital
+/lib/wallet/ @karyalangitdigital
+/lib/wallet_auth/ @karyalangitdigital
+/lib/wallet_signer/ @karyalangitdigital
+
+# Build, CI and release configuration.
+/.github/ @karyalangitdigital
+/SECURITY.md @karyalangitdigital
+/docs/threat-model.md @karyalangitdigital

@@ -13,8 +13,7 @@ sealed class BoxKeys with _$BoxKeys {
     required String encryptionKey,
   }) = _BoxKeys;
 
-  factory BoxKeys.fromJson(Map<String, dynamic> json) =>
-      _$BoxKeysFromJson(json);
+  factory BoxKeys.fromJson(Map<String, dynamic> json) => _$BoxKeysFromJson(json);
 }
 
 @freezed
@@ -30,8 +29,7 @@ sealed class BoxInfo with _$BoxInfo {
     BoxKeys? txSync,
   }) = _BoxInfo;
 
-  factory BoxInfo.fromJson(Map<String, dynamic> json) =>
-      _$BoxInfoFromJson(json);
+  factory BoxInfo.fromJson(Map<String, dynamic> json) => _$BoxInfoFromJson(json);
 
   BoxKeys get txSyncKeys {
     final keys = txSync;
@@ -49,8 +47,7 @@ sealed class BoxInfoBundle with _$BoxInfoBundle {
     @Default(false) bool wasMigrated,
   }) = _BoxInfoBundle;
 
-  factory BoxInfoBundle.fromJson(Map<String, dynamic> json) =>
-      _$BoxInfoBundleFromJson(json);
+  factory BoxInfoBundle.fromJson(Map<String, dynamic> json) => _$BoxInfoBundleFromJson(json);
 }
 
 @freezed
@@ -63,8 +60,7 @@ sealed class BoxInfoByNetwork with _$BoxInfoByNetwork {
     required BoxInfo simnet,
   }) = _BoxInfoByNetwork;
 
-  factory BoxInfoByNetwork.fromJson(Map<String, dynamic> json) =>
-      _$BoxInfoByNetworkFromJson(json);
+  factory BoxInfoByNetwork.fromJson(Map<String, dynamic> json) => _$BoxInfoByNetworkFromJson(json);
 
   BoxInfo getBoxInfo(KaspaNetwork network) => switch (network) {
     .mainnet => mainnet,
@@ -90,8 +86,7 @@ sealed class WalletKind with _$WalletKind {
     required String mainPubKey,
   }) = _WalletKindLocalHdLegacy;
 
-  factory WalletKind.fromJson(Map<String, dynamic> json) =>
-      _$WalletKindFromJson(json);
+  factory WalletKind.fromJson(Map<String, dynamic> json) => _$WalletKindFromJson(json);
 
   HdWalletType get type => when(
     localHdSchnorr: (_) => HdWalletType.schnorr,
@@ -124,8 +119,7 @@ sealed class WalletInfo with _$WalletInfo {
     @Default(false) bool usesBip39Passphrase,
   }) = _WalletInfo;
 
-  factory WalletInfo.fromJson(Map<String, dynamic> json) =>
-      _$WalletInfoFromJson(json);
+  factory WalletInfo.fromJson(Map<String, dynamic> json) => _$WalletInfoFromJson(json);
 
   bool get isViewOnly => kind.isViewOnly;
 
@@ -148,9 +142,7 @@ sealed class WalletInfo with _$WalletInfo {
 
   String getShortName() {
     List<String> splitName = name.split(' ');
-    if (splitName.length > 1 &&
-        splitName[0].isNotEmpty &&
-        splitName[1].isNotEmpty) {
+    if (splitName.length > 1 && splitName[0].isNotEmpty && splitName[1].isNotEmpty) {
       String firstChar = splitName[0].substring(0, 1);
       String secondPart = splitName[1].substring(0, 1);
       if ((int.tryParse(splitName[1]) ?? 0) >= 10) {
@@ -171,8 +163,7 @@ sealed class WalletBundle with _$WalletBundle {
     WalletInfo? selected,
   }) = _WalletBundle;
 
-  factory WalletBundle.fromJson(Map<String, dynamic> json) =>
-      _$WalletBundleFromJson(json);
+  factory WalletBundle.fromJson(Map<String, dynamic> json) => _$WalletBundleFromJson(json);
 }
 
 @freezed

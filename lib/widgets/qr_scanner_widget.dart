@@ -161,9 +161,7 @@ class _QrScannerWidgetState extends ConsumerState<QrScannerWidget> {
                       child: IconButton(
                         iconSize: 32,
                         icon: Icon(
-                          _flashOn
-                              ? Icons.flashlight_off_rounded
-                              : Icons.flashlight_on_rounded,
+                          _flashOn ? Icons.flashlight_off_rounded : Icons.flashlight_on_rounded,
                         ),
                         onPressed: toggleFlash,
                       ),

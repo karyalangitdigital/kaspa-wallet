@@ -7,8 +7,7 @@ import 'package:kaspium_wallet/kaspa/api/api_client.dart';
 import 'package:kaspium_wallet/kaspa/api/api_service.dart';
 import 'package:kaspium_wallet/kaspa/api/json_client.dart';
 
-const kAddress =
-    'kaspa:qp0qnczz5jc8vpujuyqrjw5eey73paqfgxks7505pqdz9eqwmwftxg44gu00z';
+const kAddress = 'kaspa:qp0qnczz5jc8vpujuyqrjw5eey73paqfgxks7505pqdz9eqwmwftxg44gu00z';
 const kBaseUrl = 'https://api.kaspa.org';
 
 Map<String, Object?> _apiTx(String id, int blockTime) => {
@@ -336,9 +335,13 @@ void main() {
       final ids = List.generate(500, (i) => 'tx$i');
       final api = FakeApi(
         (_) => [
-          http.Response('[]', 200, headers: {
-            'content-type': 'application/json',
-          }),
+          http.Response(
+            '[]',
+            200,
+            headers: {
+              'content-type': 'application/json',
+            },
+          ),
         ],
       );
 
@@ -354,9 +357,13 @@ void main() {
       final ids = List.generate(1200, (i) => 'tx$i');
       final api = FakeApi(
         (_) => [
-          http.Response('[]', 200, headers: {
-            'content-type': 'application/json',
-          }),
+          http.Response(
+            '[]',
+            200,
+            headers: {
+              'content-type': 'application/json',
+            },
+          ),
         ],
       );
 
@@ -405,8 +412,7 @@ void main() {
         return [
           http.Response(
             json.encode([
-              for (final address in batch)
-                {'address': address, 'active': false},
+              for (final address in batch) {'address': address, 'active': false},
             ]),
             200,
             headers: {'content-type': 'application/json'},

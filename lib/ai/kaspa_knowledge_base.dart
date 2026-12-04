@@ -13,9 +13,7 @@ class KaspaKnowledgeBase {
     String? languageName,
   }) {
     final code = resolveLanguage(languageCode);
-    final name = (languageName != null &&
-            languageName.isNotEmpty &&
-            languageName != 'Default')
+    final name = (languageName != null && languageName.isNotEmpty && languageName != 'Default')
         ? languageName
         : (code == 'id' ? 'Bahasa Indonesia' : 'English');
 

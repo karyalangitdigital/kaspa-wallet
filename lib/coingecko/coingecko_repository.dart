@@ -10,10 +10,13 @@ Future<num?> getKaspiumApiPrice(String fiat) async {
       {'currencies': fiat},
     );
 
-    final response = await http.get(uri, headers: {
-      'Accept': 'application/json',
-      'User-Agent': 'Kaspium Wallet',
-    });
+    final response = await http.get(
+      uri,
+      headers: {
+        'Accept': 'application/json',
+        'User-Agent': 'Kaspium Wallet',
+      },
+    );
 
     if (response.statusCode != 200) {
       return null;
@@ -33,10 +36,13 @@ Future<num?> getCoinGeckoApiPrice(String fiat) async {
       '/api/v3/simple/price',
       {'ids': 'kaspa', 'vs_currencies': fiat},
     );
-    final response = await http.get(uri, headers: {
-      'Accept': 'application/json',
-      'User-Agent': 'Mozilla/5.0 (KHTML, like Gecko) Chrome',
-    });
+    final response = await http.get(
+      uri,
+      headers: {
+        'Accept': 'application/json',
+        'User-Agent': 'Mozilla/5.0 (KHTML, like Gecko) Chrome',
+      },
+    );
 
     if (response.statusCode != 200) {
       return null;

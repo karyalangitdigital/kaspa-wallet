@@ -124,8 +124,7 @@ class WalletService {
 
       final signature = await signer.sign(hash, input.address);
 
-      final signatureScript =
-          [signature.length + 1] + signature + [hashType.raw];
+      final signatureScript = [signature.length + 1] + signature + [hashType.raw];
       input.signatureScript.setAll(0, signatureScript);
     }
   }
