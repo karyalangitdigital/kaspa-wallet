@@ -1,4 +1,4 @@
-name: CI
+﻿name: CI
 
 on:
   push:
@@ -30,7 +30,7 @@ jobs:
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.27.0'
+          flutter-version: '3.50.1'
           channel: 'stable'
           cache: true
           cache-key: flutter-${{ runner.os }}-${{ hashFiles('pubspec.lock') }}
@@ -55,7 +55,7 @@ jobs:
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.27.0'
+          flutter-version: '3.50.1'
           channel: 'stable'
           cache: true
           cache-key: flutter-${{ runner.os }}-${{ hashFiles('pubspec.lock') }}
@@ -88,7 +88,7 @@ jobs:
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.27.0'
+          flutter-version: '3.50.1'
           channel: 'stable'
           cache: true
           cache-key: flutter-${{ runner.os }}-${{ hashFiles('pubspec.lock') }}
@@ -120,8 +120,19 @@ jobs:
       - name: Setup Flutter
         uses: subosito/flutter-action@v2
         with:
-          flutter-version: '3.27.0'
+          flutter-version: '3.50.1'
           channel: 'stable'
+          cache: true
+          cache-key: flutter-${{ runner.os }}-${{ hashFiles('pubspec.lock') }}
+
+      # The formatter picks its style from the package's language version, which
+      # it reads from .dart_tool/package_config.json. Without this step every
+      # file is reported as changed.
+      - name: Install dependencies
+        run: flutter pub get
 
       - name: Check formatting
         run: dart format --set-exit-if-changed --output=none .
+        env:
+          # Reproduce locally with: dart format --set-exit-if-changed --output=none .
+          REPRO: 'dart format --set-exit-if-changed --output=none .'

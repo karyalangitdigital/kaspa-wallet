@@ -11,8 +11,7 @@ _TokenInfo _$TokenInfoFromJson(Map json) => _TokenInfo(
   decimals: (json['decimals'] as num).toInt(),
 );
 
-Map<String, dynamic> _$TokenInfoToJson(_TokenInfo instance) =>
-    <String, dynamic>{
-      'tokenId': instance.tokenId,
-      'decimals': instance.decimals,
-    };
+Map<String, dynamic> _$TokenInfoToJson(_TokenInfo instance) => <String, dynamic>{
+  'tokenId': instance.tokenId,
+  'decimals': instance.decimals,
+};

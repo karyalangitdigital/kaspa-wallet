@@ -12,12 +12,11 @@ _CoinGeckoPrice _$CoinGeckoPriceFromJson(Map json) => _CoinGeckoPrice(
   timestamp: (json['timestamp'] as num?)?.toInt() ?? 0,
 );
 
-Map<String, dynamic> _$CoinGeckoPriceToJson(_CoinGeckoPrice instance) =>
-    <String, dynamic>{
-      'currency': _$AvailableCurrenciesEnumMap[instance.currency]!,
-      'price': instance.price.toJson(),
-      'timestamp': instance.timestamp,
-    };
+Map<String, dynamic> _$CoinGeckoPriceToJson(_CoinGeckoPrice instance) => <String, dynamic>{
+  'currency': _$AvailableCurrenciesEnumMap[instance.currency]!,
+  'price': instance.price.toJson(),
+  'timestamp': instance.timestamp,
+};
 
 const _$AvailableCurrenciesEnumMap = {
   AvailableCurrencies.USD: 'USD',

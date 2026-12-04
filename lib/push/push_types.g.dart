@@ -13,40 +13,35 @@ _PushTokenSettings _$PushTokenSettingsFromJson(Map json) => _PushTokenSettings(
   published: json['published'] as bool? ?? false,
 );
 
-Map<String, dynamic> _$PushTokenSettingsToJson(_PushTokenSettings instance) =>
-    <String, dynamic>{
-      'token': instance.token,
-      'clientId': instance.clientId,
-      'privateKey': instance.privateKey,
-      'published': instance.published,
-    };
+Map<String, dynamic> _$PushTokenSettingsToJson(_PushTokenSettings instance) => <String, dynamic>{
+  'token': instance.token,
+  'clientId': instance.clientId,
+  'privateKey': instance.privateKey,
+  'published': instance.published,
+};
 
 _PushOptions _$PushOptionsFromJson(Map json) =>
     _PushOptions(enabled: json['enabled'] as bool? ?? false);
 
-Map<String, dynamic> _$PushOptionsToJson(_PushOptions instance) =>
-    <String, dynamic>{'enabled': instance.enabled};
+Map<String, dynamic> _$PushOptionsToJson(_PushOptions instance) => <String, dynamic>{
+  'enabled': instance.enabled,
+};
 
 _WatchPreferences _$WatchPreferencesFromJson(Map json) => _WatchPreferences(
   pinnedAddresses:
-      (json['pinnedAddresses'] as List<dynamic>?)
-          ?.map((e) => e as String)
-          .toSet() ??
+      (json['pinnedAddresses'] as List<dynamic>?)?.map((e) => e as String).toSet() ??
       const <String>{},
   excludedAddresses:
-      (json['excludedAddresses'] as List<dynamic>?)
-          ?.map((e) => e as String)
-          .toSet() ??
+      (json['excludedAddresses'] as List<dynamic>?)?.map((e) => e as String).toSet() ??
       const <String>{},
   autoWatch: json['autoWatch'] as bool? ?? true,
 );
 
-Map<String, dynamic> _$WatchPreferencesToJson(_WatchPreferences instance) =>
-    <String, dynamic>{
-      'pinnedAddresses': instance.pinnedAddresses.toList(),
-      'excludedAddresses': instance.excludedAddresses.toList(),
-      'autoWatch': instance.autoWatch,
-    };
+Map<String, dynamic> _$WatchPreferencesToJson(_WatchPreferences instance) => <String, dynamic>{
+  'pinnedAddresses': instance.pinnedAddresses.toList(),
+  'excludedAddresses': instance.excludedAddresses.toList(),
+  'autoWatch': instance.autoWatch,
+};
 
 _PushInfo _$PushInfoFromJson(Map json) => _PushInfo(
   accountId: json['accountId'] as AccountId,
@@ -55,9 +50,7 @@ _PushInfo _$PushInfoFromJson(Map json) => _PushInfo(
   options: json['options'] == null
       ? const PushOptions()
       : PushOptions.fromJson(Map<String, dynamic>.from(json['options'] as Map)),
-  addresses:
-      (json['addresses'] as List<dynamic>?)?.map((e) => e as String).toList() ??
-      const [],
+  addresses: (json['addresses'] as List<dynamic>?)?.map((e) => e as String).toList() ?? const [],
   watchPreferences: json['watchPreferences'] == null
       ? const WatchPreferences()
       : WatchPreferences.fromJson(
@@ -83,22 +76,19 @@ _PushApiData _$PushApiDataFromJson(Map json) => _PushApiData(
   options: json['options'] == null
       ? null
       : PushOptions.fromJson(Map<String, dynamic>.from(json['options'] as Map)),
-  addresses: (json['addresses'] as List<dynamic>?)
-      ?.map((e) => e as String)
-      .toList(),
+  addresses: (json['addresses'] as List<dynamic>?)?.map((e) => e as String).toList(),
   ts: (json['ts'] as num?)?.toInt(),
   reset: json['reset'] as bool? ?? false,
   claim: json['claim'] as String?,
 );
 
-Map<String, dynamic> _$PushApiDataToJson(_PushApiData instance) =>
-    <String, dynamic>{
-      'token': ?instance.token,
-      'clientId': ?instance.clientId,
-      'accountId': ?instance.accountId,
-      'options': ?instance.options?.toJson(),
-      'addresses': ?instance.addresses,
-      'ts': ?instance.ts,
-      'reset': instance.reset,
-      'claim': ?instance.claim,
-    };
+Map<String, dynamic> _$PushApiDataToJson(_PushApiData instance) => <String, dynamic>{
+  'token': ?instance.token,
+  'clientId': ?instance.clientId,
+  'accountId': ?instance.accountId,
+  'options': ?instance.options?.toJson(),
+  'addresses': ?instance.addresses,
+  'ts': ?instance.ts,
+  'reset': instance.reset,
+  'claim': ?instance.claim,
+};

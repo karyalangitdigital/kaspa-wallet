@@ -37,11 +37,9 @@ sealed class AddressTxSync with _$AddressTxSync {
     @Default(0) int lastSyncMs,
   }) = _AddressTxSync;
 
-  factory AddressTxSync.fromJson(Map<String, dynamic> json) =>
-      _$AddressTxSyncFromJson(json);
+  factory AddressTxSync.fromJson(Map<String, dynamic> json) => _$AddressTxSyncFromJson(json);
 
-  TxSyncAction get pendingAction =>
-      actionFor(active: true, lastTxBlockTime: newestBlockTime);
+  TxSyncAction get pendingAction => actionFor(active: true, lastTxBlockTime: newestBlockTime);
 
   TxSyncAction actionFor({required bool active, int? lastTxBlockTime}) {
     if (!active || lastTxBlockTime == null) {

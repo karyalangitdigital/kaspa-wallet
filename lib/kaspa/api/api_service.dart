@@ -44,10 +44,7 @@ class ApiService {
       txs.addAll(txPage);
 
       page += 1;
-      loadMore =
-          txPage.length == pageSize &&
-          page < maxPages &&
-          shouldLoadMore(txPage);
+      loadMore = txPage.length == pageSize && page < maxPages && shouldLoadMore(txPage);
     }
 
     return txs;

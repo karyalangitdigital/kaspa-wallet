@@ -39,14 +39,15 @@ void main() {
     });
 
     return http.runWithClient(
-      () => PushService(
-        claimInbox: PushClaimInbox(),
-        clockOffset: clockOffset,
-      ).updateToken(
-        clientId: identity.clientId,
-        privateKey: identity.privateKey,
-        token: token,
-      ),
+      () =>
+          PushService(
+            claimInbox: PushClaimInbox(),
+            clockOffset: clockOffset,
+          ).updateToken(
+            clientId: identity.clientId,
+            privateKey: identity.privateKey,
+            token: token,
+          ),
       () => client,
     );
   }
@@ -120,15 +121,16 @@ void main() {
     });
 
     final result = await http.runWithClient(
-      () => PushService(
-        claimInbox: inbox,
-        clockOffset: clockOffset,
-        claimTimeout: const Duration(milliseconds: 200),
-      ).updateToken(
-        clientId: identity.clientId,
-        privateKey: identity.privateKey,
-        token: token,
-      ),
+      () =>
+          PushService(
+            claimInbox: inbox,
+            clockOffset: clockOffset,
+            claimTimeout: const Duration(milliseconds: 200),
+          ).updateToken(
+            clientId: identity.clientId,
+            privateKey: identity.privateKey,
+            token: token,
+          ),
       () => client,
     );
 

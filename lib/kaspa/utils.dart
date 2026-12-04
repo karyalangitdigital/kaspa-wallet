@@ -11,6 +11,7 @@ import 'bip39/bip39.dart' as bip39;
 
 final kSompiPerKaspa = BigInt.from(100_000_000);
 final kStorageMassParameter = kSompiPerKaspa * .from(10_000);
+final kMaxUint64 = BigInt.parse('18446744073709551615');
 
 final kMinChangeTarget = BigInt.from(20_000_000);
 const kMaxInputsPerTransaction = 84;
@@ -38,8 +39,22 @@ extension ToBigInt on Int64 {
 }
 
 extension ToInt64 on BigInt {
-  Int64 toInt64() =>
-      Int64.fromBytesBigEndian(leftPadBytes(bigIntToBytesUnsigned(this), 8));
+  Int64 toInt64() {
+    if (this < BigInt.zero || this > kMaxUint64) {
+      throw RangeError('BigInt $this does not fit in an unsigned 64-bit integer');
+    }
+    return Int64.fromBytesBigEndian(leftPadBytes(bigIntToBytesUnsigned(this), 8));
+  }
+}
+
+/// Converts a [BigInt] to its 8-byte little-endian unsigned representation,
+/// as used by the Kaspa serialisation format (amounts, sequences, lock time).
+Uint8List bigIntToUint64Le(BigInt value) {
+  if (value < BigInt.zero || value > kMaxUint64) {
+    throw RangeError('BigInt $value does not fit in an unsigned 64-bit integer');
+  }
+  final padded = leftPadBytes(bigIntToBytesUnsigned(value), 8);
+  return Uint8List.fromList(padded.reversed.toList());
 }
 
 /// Converts a `List<int>` to a [Uint8List].
@@ -103,12 +118,10 @@ String bytesUtf8ToString(Uint8List bytes) => utf8.decode(bytes);
 
 BigInt bytesToBigInt(Uint8List bytes) => p_utils.decodeBigInt(bytes);
 
-BigInt bytesToBigIntUnsigned(Uint8List bytes) =>
-    p_utils.decodeBigIntWithSign(1, bytes);
+BigInt bytesToBigIntUnsigned(Uint8List bytes) => p_utils.decodeBigIntWithSign(1, bytes);
 
 Uint8List bigIntToBytes(BigInt bigInt) => p_utils.encodeBigInt(bigInt);
-Uint8List bigIntToBytesUnsigned(BigInt bigInt) =>
-    p_utils.encodeBigIntAsUnsigned(bigInt);
+Uint8List bigIntToBytesUnsigned(BigInt bigInt) => p_utils.encodeBigIntAsUnsigned(bigInt);
 
 RegExp _hexRegExp = RegExp(r'^[0-9a-fA-F]+$');
 
@@ -125,8 +138,7 @@ String hash(String data) => blake2bDigest(data: stringToBytesUtf8(data)).hex;
 
 // mnemonic helpers
 
-String generateMnemonic({int strength = 256}) =>
-    bip39.generateMnemonic(strength: strength);
+String generateMnemonic({int strength = 256}) => bip39.generateMnemonic(strength: strength);
 
 const kMnemonicWordList = bip39.WORDLIST;
 

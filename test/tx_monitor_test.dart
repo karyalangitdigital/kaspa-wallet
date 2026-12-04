@@ -144,7 +144,12 @@ void main() {
 
     await monitor.onVirtualChainChanged(vcc(added: ['b0']));
     await monitor.onVirtualChainChanged(
-      vcc(added: ['b1'], accepted: {'b1': ['other']}),
+      vcc(
+        added: ['b1'],
+        accepted: {
+          'b1': ['other'],
+        },
+      ),
     );
 
     expect(rpc.pullStartHashes, isEmpty);
@@ -161,20 +166,29 @@ void main() {
     await monitor.watch('tx1');
     advance(const Duration(seconds: 1));
     await monitor.onVirtualChainChanged(
-      vcc(added: ['b1'], accepted: {'b1': ['tx1']}),
+      vcc(
+        added: ['b1'],
+        accepted: {
+          'b1': ['tx1'],
+        },
+      ),
     );
 
     expect(rpc.pullStartHashes, ['b0']);
     expect(acceptedTxs.map((tx) => tx.transactionId), ['tx1']);
 
     await monitor.onVirtualChainChanged(
-      vcc(added: ['b2'], accepted: {'b2': ['tx1']}),
+      vcc(
+        added: ['b2'],
+        accepted: {
+          'b2': ['tx1'],
+        },
+      ),
     );
     expect(rpc.pullStartHashes, hasLength(1));
   });
 
-  test('watch registered after the acceptance notification still pulls',
-      () async {
+  test('watch registered after the acceptance notification still pulls', () async {
     final monitor = makeMonitor();
     rpc.segmentBuilder = (_) => segment([
       chainBlock('b1', [makeTx('tx1')]),
@@ -183,7 +197,12 @@ void main() {
     await monitor.onVirtualChainChanged(vcc(added: ['b0']));
     advance(const Duration(seconds: 1));
     await monitor.onVirtualChainChanged(
-      vcc(added: ['b1'], accepted: {'b1': ['tx1']}),
+      vcc(
+        added: ['b1'],
+        accepted: {
+          'b1': ['tx1'],
+        },
+      ),
     );
     expect(rpc.pullStartHashes, isEmpty);
 
@@ -201,7 +220,12 @@ void main() {
 
     await monitor.onVirtualChainChanged(vcc(added: ['b0']));
     await monitor.onVirtualChainChanged(
-      vcc(added: ['b1'], accepted: {'b1': ['tx1']}),
+      vcc(
+        added: ['b1'],
+        accepted: {
+          'b1': ['tx1'],
+        },
+      ),
     );
 
     expect(rpc.pullStartHashes, ['b0']);
@@ -225,7 +249,12 @@ void main() {
     await monitor.onVirtualChainChanged(vcc(added: ['b0']));
     await monitor.watch('tx1');
     await monitor.onVirtualChainChanged(
-      vcc(added: ['b1', 'b2'], accepted: {'b1': ['tx1']}),
+      vcc(
+        added: ['b1', 'b2'],
+        accepted: {
+          'b1': ['tx1'],
+        },
+      ),
     );
 
     expect(acceptedTxs.map((tx) => tx.transactionId), ['tx1', 'txReceive']);
@@ -239,7 +268,12 @@ void main() {
 
     await monitor.onVirtualChainChanged(vcc(added: ['b0']));
     await monitor.onVirtualChainChanged(
-      vcc(added: ['b1'], accepted: {'b1': ['tx1']}),
+      vcc(
+        added: ['b1'],
+        accepted: {
+          'b1': ['tx1'],
+        },
+      ),
     );
 
     rpc.segmentBuilder = (_) => segment([
@@ -247,7 +281,12 @@ void main() {
       chainBlock('b2', [makeTx('tx2')]),
     ]);
     await monitor.onVirtualChainChanged(
-      vcc(added: ['b2'], accepted: {'b2': ['tx2']}),
+      vcc(
+        added: ['b2'],
+        accepted: {
+          'b2': ['tx2'],
+        },
+      ),
     );
 
     expect(rpc.pullStartHashes, hasLength(2));
@@ -263,7 +302,12 @@ void main() {
     await monitor.onVirtualChainChanged(vcc(added: ['b0']));
     await monitor.watch('tx1');
     await monitor.onVirtualChainChanged(
-      vcc(added: ['b1'], accepted: {'b1': ['tx1']}),
+      vcc(
+        added: ['b1'],
+        accepted: {
+          'b1': ['tx1'],
+        },
+      ),
     );
     expect(acceptedTxs.map((tx) => tx.transactionId), ['tx1']);
 
@@ -272,19 +316,25 @@ void main() {
 
     advance(const Duration(seconds: 3));
     await monitor.onVirtualChainChanged(vcc(added: ['b2b']));
-    expect(unaccepted, [{'tx1'}]);
+    expect(unaccepted, [
+      {'tx1'},
+    ]);
 
     rpc.segmentBuilder = (_) => segment([
       chainBlock('b3', [makeTx('tx1')]),
     ]);
     await monitor.onVirtualChainChanged(
-      vcc(added: ['b3'], accepted: {'b3': ['tx1']}),
+      vcc(
+        added: ['b3'],
+        accepted: {
+          'b3': ['tx1'],
+        },
+      ),
     );
     expect(acceptedTxs.map((tx) => tx.transactionId), ['tx1', 'tx1']);
   });
 
-  test('quick re-acceptance within the reorg grace period never unaccepts',
-      () async {
+  test('quick re-acceptance within the reorg grace period never unaccepts', () async {
     final monitor = makeMonitor();
     rpc.segmentBuilder = (_) => segment([
       chainBlock('b1', [makeTx('tx1')]),
@@ -293,7 +343,12 @@ void main() {
     await monitor.onVirtualChainChanged(vcc(added: ['b0']));
     await monitor.watch('tx1');
     await monitor.onVirtualChainChanged(
-      vcc(added: ['b1'], accepted: {'b1': ['tx1']}),
+      vcc(
+        added: ['b1'],
+        accepted: {
+          'b1': ['tx1'],
+        },
+      ),
     );
     expect(acceptedTxs.map((tx) => tx.transactionId), ['tx1']);
 
@@ -304,7 +359,12 @@ void main() {
       chainBlock('b3', [makeTx('tx1')]),
     ]);
     await monitor.onVirtualChainChanged(
-      vcc(added: ['b3'], accepted: {'b3': ['tx1']}),
+      vcc(
+        added: ['b3'],
+        accepted: {
+          'b3': ['tx1'],
+        },
+      ),
     );
 
     advance(const Duration(seconds: 3));
@@ -322,7 +382,9 @@ void main() {
     advance(const Duration(seconds: 61));
     await monitor.onVirtualChainChanged(vcc(added: ['b1']));
 
-    expect(expired, [{'tx1'}]);
+    expect(expired, [
+      {'tx1'},
+    ]);
     expect(rpc.pullStartHashes, isEmpty);
   });
 
@@ -333,7 +395,12 @@ void main() {
     await monitor.onVirtualChainChanged(vcc(added: ['b0']));
     await monitor.watch('tx1');
     await monitor.onVirtualChainChanged(
-      vcc(added: ['b1'], accepted: {'b1': ['tx1']}),
+      vcc(
+        added: ['b1'],
+        accepted: {
+          'b1': ['tx1'],
+        },
+      ),
     );
 
     expect(rpc.pullStartHashes, ['b0']);
@@ -345,22 +412,30 @@ void main() {
     ]);
     advance(const Duration(seconds: 61));
     await monitor.onVirtualChainChanged(vcc(added: ['b2']));
-    expect(expired, [{'tx1'}]);
+    expect(expired, [
+      {'tx1'},
+    ]);
 
     await monitor.watch('tx2');
     await monitor.onVirtualChainChanged(
-      vcc(added: ['b3'], accepted: {'b3': ['tx2']}),
+      vcc(
+        added: ['b3'],
+        accepted: {
+          'b3': ['tx2'],
+        },
+      ),
     );
     expect(rpc.pullStartHashes, ['b0', 'b2']);
     expect(acceptedTxs.map((tx) => tx.transactionId), ['tx2']);
   });
 
-  test('watched outpoint spend pulls and delivers the unknown spender',
-      () async {
+  test('watched outpoint spend pulls and delivers the unknown spender', () async {
     final monitor = makeMonitor();
     final outpoint = Outpoint(transactionId: 'txPrev', index: 1);
     rpc.segmentBuilder = (_) => segment([
-      chainBlock('b1', [makeTx('txSpend', spends: [outpoint])]),
+      chainBlock('b1', [
+        makeTx('txSpend', spends: [outpoint]),
+      ]),
     ]);
 
     await monitor.onVirtualChainChanged(vcc(added: ['b0']));
@@ -383,7 +458,9 @@ void main() {
 
     rpc.error = null;
     rpc.segmentBuilder = (_) => segment([
-      chainBlock('b1', [makeTx('txSpend', spends: [outpoint])]),
+      chainBlock('b1', [
+        makeTx('txSpend', spends: [outpoint]),
+      ]),
     ]);
     advance(const Duration(seconds: 2));
     await monitor.onVirtualChainChanged(vcc(added: ['b1']));
@@ -410,10 +487,14 @@ void main() {
     advance(const Duration(seconds: 31));
     await monitor.onVirtualChainChanged(vcc(added: ['b1']));
     expect(expired, isEmpty);
-    expect(expiredAddresses, [{'kaspa:mine'}]);
+    expect(expiredAddresses, [
+      {'kaspa:mine'},
+    ]);
 
     rpc.segmentBuilder = (_) => segment([
-      chainBlock('b2', [makeTx('txSpend', spends: [outpoint])]),
+      chainBlock('b2', [
+        makeTx('txSpend', spends: [outpoint]),
+      ]),
     ]);
     await monitor.watchSpentUtxos([
       makeUtxo(Outpoint(transactionId: 'txOther', index: 0)),
@@ -433,7 +514,12 @@ void main() {
     await monitor.onVirtualChainChanged(vcc(added: ['b2']));
     advance(const Duration(seconds: 10));
     await monitor.onVirtualChainChanged(
-      vcc(added: ['b3'], accepted: {'b3': ['tx1']}),
+      vcc(
+        added: ['b3'],
+        accepted: {
+          'b3': ['tx1'],
+        },
+      ),
     );
 
     expect(rpc.pullStartHashes, ['b1']);
@@ -444,7 +530,12 @@ void main() {
     rpc.segmentBuilder = (_) => segment([]);
 
     await monitor.onVirtualChainChanged(
-      vcc(added: ['b0'], accepted: {'b0': ['tx1']}),
+      vcc(
+        added: ['b0'],
+        accepted: {
+          'b0': ['tx1'],
+        },
+      ),
     );
     expect(rpc.pullStartHashes, ['b0']);
     expect(acceptedTxs, isEmpty);
@@ -452,7 +543,9 @@ void main() {
     advance(const Duration(seconds: 61));
     await monitor.onVirtualChainChanged(vcc(added: ['b1']));
 
-    expect(expired, [{'tx1'}]);
+    expect(expired, [
+      {'tx1'},
+    ]);
   });
 
   test('disposed monitor stops delivering', () async {
@@ -465,7 +558,12 @@ void main() {
     await monitor.watch('tx1');
     monitor.dispose();
     await monitor.onVirtualChainChanged(
-      vcc(added: ['b1'], accepted: {'b1': ['tx1']}),
+      vcc(
+        added: ['b1'],
+        accepted: {
+          'b1': ['tx1'],
+        },
+      ),
     );
 
     expect(acceptedTxs, isEmpty);

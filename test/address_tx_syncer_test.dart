@@ -264,8 +264,7 @@ void main() {
         store: store,
         pageSize: 2,
         addressGap: .zero,
-        onTxsCached: (_) async =>
-            watermarks.add(store.get(kAddressA).newestBlockTime),
+        onTxsCached: (_) async => watermarks.add(store.get(kAddressA).newestBlockTime),
       );
 
       await refresh(syncer);
@@ -521,9 +520,8 @@ void main() {
   group('queue', () {
     const addressC = 'kaspa:addressC';
 
-    List<String> syncOrder(FakeKaspaApi api) => api.requests
-        .map((uri) => Uri.decodeComponent(uri.path.split('/')[2]))
-        .toList();
+    List<String> syncOrder(FakeKaspaApi api) =>
+        api.requests.map((uri) => Uri.decodeComponent(uri.path.split('/')[2])).toList();
 
     test('syncs the address with the newest transaction first', () async {
       final api = FakeKaspaApi({

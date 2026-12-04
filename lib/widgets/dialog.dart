@@ -34,9 +34,7 @@ class AppDialogs {
             title: Text(title, style: styles.textStyleButtonPrimaryOutline),
             contentPadding: contentPadding,
             content: SingleChildScrollView(
-              child:
-                  contentWidget ??
-                  Text(content, style: styles.textStyleParagraph),
+              child: contentWidget ?? Text(content, style: styles.textStyleParagraph),
             ),
             actions: onCancel != null
                 ? [
@@ -87,9 +85,7 @@ class AppDialogs {
             title: Text(title, style: styles.textStyleButtonPrimaryOutline),
             contentPadding: contentPadding,
             content: SingleChildScrollView(
-              child:
-                  contentWidget ??
-                  Text(content, style: styles.textStyleParagraph),
+              child: contentWidget ?? Text(content, style: styles.textStyleParagraph),
             ),
             actions: [
               TextButton(
@@ -145,9 +141,7 @@ class AppDialogs {
             ),
             contentPadding: contentPadding,
             content: SingleChildScrollView(
-              child:
-                  contentWidget ??
-                  Text(content, style: styles.textStyleParagraph),
+              child: contentWidget ?? Text(content, style: styles.textStyleParagraph),
             ),
             actions: [
               TextButton(

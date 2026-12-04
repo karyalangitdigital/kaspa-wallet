@@ -21,8 +21,7 @@ Future<void> disablePushForWallet(
   final tokenNotifier = ref.read(pushTokenSettingsProvider.notifier);
   final bundle = ref.read(walletBundleProvider);
 
-  final lastWallet =
-      bundle.wallets?.every((info) => info.wid == wallet.wid) ?? true;
+  final lastWallet = bundle.wallets?.every((info) => info.wid == wallet.wid) ?? true;
 
   final pending = <PushSettings>[];
   for (final settings in repository.settingsForWallet(wallet.wid)) {

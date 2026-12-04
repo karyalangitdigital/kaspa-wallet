@@ -13,8 +13,7 @@ import '../util/ui_util.dart';
 import '../util/user_data_util.dart';
 import '../widgets/app_icon_button.dart';
 
-final homePageScaffoldKeyProvider =
-    Provider((ref) => GlobalKey<ScaffoldState>());
+final homePageScaffoldKeyProvider = Provider((ref) => GlobalKey<ScaffoldState>());
 
 class MainCard extends ConsumerWidget {
   const MainCard({super.key});
@@ -90,24 +89,26 @@ class MainCard extends ConsumerWidget {
                 crossAxisAlignment: .start,
                 mainAxisAlignment: .spaceBetween,
                 children: [
-                  Consumer(builder: (context, ref, _) {
-                    final error = ref.watch(networkErrorProvider);
-                    return AppIconButton(
-                      icon: error ? AppIcons.warning : null,
-                      iconWidget: error
-                          ? null
-                          : SvgPicture.string(
-                              _settingsSvg,
-                              width: 24,
-                              height: 24,
-                              colorFilter: ColorFilter.mode(
-                                theme.text,
-                                BlendMode.srcIn,
+                  Consumer(
+                    builder: (context, ref, _) {
+                      final error = ref.watch(networkErrorProvider);
+                      return AppIconButton(
+                        icon: error ? AppIcons.warning : null,
+                        iconWidget: error
+                            ? null
+                            : SvgPicture.string(
+                                _settingsSvg,
+                                width: 24,
+                                height: 24,
+                                colorFilter: ColorFilter.mode(
+                                  theme.text,
+                                  BlendMode.srcIn,
+                                ),
                               ),
-                            ),
-                      onPressed: () => scaffoldKey.currentState?.openDrawer(),
-                    );
-                  }),
+                        onPressed: () => scaffoldKey.currentState?.openDrawer(),
+                      );
+                    },
+                  ),
                   Column(
                     children: [
                       const SizedBox(height: 8),
@@ -123,9 +124,7 @@ class MainCard extends ConsumerWidget {
                             Image.asset(
                               'assets/kaspa_transparent_180.png',
                               width: 30,
-                              color: theme is KaspiumLightTheme
-                                  ? theme.primary
-                                  : null,
+                              color: theme is KaspiumLightTheme ? theme.primary : null,
                             ),
                             const SizedBox(width: 4),
                             Text(

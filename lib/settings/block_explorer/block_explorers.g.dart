@@ -14,14 +14,13 @@ _BlockExplorer _$BlockExplorerFromJson(Map json) => _BlockExplorer(
   txUrl: json['txUrl'] as String,
 );
 
-Map<String, dynamic> _$BlockExplorerToJson(_BlockExplorer instance) =>
-    <String, dynamic>{
-      'network': _$KaspaNetworkEnumMap[instance.network]!,
-      'name': instance.name,
-      'url': instance.url,
-      'addressUrl': instance.addressUrl,
-      'txUrl': instance.txUrl,
-    };
+Map<String, dynamic> _$BlockExplorerToJson(_BlockExplorer instance) => <String, dynamic>{
+  'network': _$KaspaNetworkEnumMap[instance.network]!,
+  'name': instance.name,
+  'url': instance.url,
+  'addressUrl': instance.addressUrl,
+  'txUrl': instance.txUrl,
+};
 
 const _$KaspaNetworkEnumMap = {
   KaspaNetwork.mainnet: 'mainnet',

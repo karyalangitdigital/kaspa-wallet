@@ -18,13 +18,13 @@ const checkEncodingStringTests = [
     "b",
     "8",
     "abcdefghijklmnopqrstuvwxyz",
-    "b:ppskycmyv4nxw6rfdf4kcmtwdac8zunnw36hvamc09aqtpppz8lk"
+    "b:ppskycmyv4nxw6rfdf4kcmtwdac8zunnw36hvamc09aqtpppz8lk",
   ],
   [
     "b",
     "8",
     "000000000000000000000000000000000000000000",
-    "b:pqcrqvpsxqcrqvpsxqcrqvpsxqcrqvpsxqcrqvpsxqcrqvpsxqcrqvpsxqcrqvpsxqcrq7ag684l3"
+    "b:pqcrqvpsxqcrqvpsxqcrqvpsxqcrqvpsxqcrqvpsxqcrqvpsxqcrqvpsxqcrqvpsxqcrq7ag684l3",
   ],
 ];
 void main() {

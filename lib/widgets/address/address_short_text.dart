@@ -17,12 +17,14 @@ class AddressShortText extends ConsumerWidget {
 
     return RichText(
       textAlign: .center,
-      text: TextSpan(children: [
-        TextSpan(
-          text: stringPartOne,
-          style: styles.textStyleAddressPrimary,
-        ),
-      ]),
+      text: TextSpan(
+        children: [
+          TextSpan(
+            text: stringPartOne,
+            style: styles.textStyleAddressPrimary,
+          ),
+        ],
+      ),
     );
   }
 }

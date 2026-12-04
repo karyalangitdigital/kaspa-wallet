@@ -4,8 +4,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../app_providers.dart';
 import '../wallet_address/wallet_address.dart';
 
-final _balanceProvider =
-    Provider.autoDispose.family<String, WalletAddress?>((ref, address) {
+final _balanceProvider = Provider.autoDispose.family<String, WalletAddress?>((ref, address) {
   if (address == null) {
     return ref.watch(formatedTotalBalanceProvider);
   }
@@ -13,8 +12,7 @@ final _balanceProvider =
   return balance;
 });
 
-final _fiatProvider =
-    Provider.autoDispose.family<String, WalletAddress?>((ref, address) {
+final _fiatProvider = Provider.autoDispose.family<String, WalletAddress?>((ref, address) {
   if (address == null) {
     return ref.watch(formatedTotalFiatProvider);
   }

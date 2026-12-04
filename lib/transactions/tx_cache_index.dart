@@ -20,14 +20,16 @@ class TxCacheIndex {
 
   TxCacheIndex(this._txIndexBox) {
     final index = _txIndexBox.getAll();
-    _idMap.addEntries(index.mapIndexed((idx, e) {
-      // fake blockTime for old txs
-      if (e.blockTime == 0) {
-        e = e.copyWith(blockTime: idx);
-      }
-      _indexList.insert(e, e);
-      return MapEntry(e.txId, e);
-    }));
+    _idMap.addEntries(
+      index.mapIndexed((idx, e) {
+        // fake blockTime for old txs
+        if (e.blockTime == 0) {
+          e = e.copyWith(blockTime: idx);
+        }
+        _indexList.insert(e, e);
+        return MapEntry(e.txId, e);
+      }),
+    );
   }
 
   TxIndex? tryGetAt(int index) {
@@ -68,9 +70,7 @@ class TxCacheIndex {
 
   Future<void> addAll(Iterable<TxIndex> txIndexes) async {
     // remove duplicates
-    final indexes = txIndexes
-        .where((txIndex) => !contains(txIndex.txId))
-        .toList(growable: false);
+    final indexes = txIndexes.where((txIndex) => !contains(txIndex.txId)).toList(growable: false);
 
     if (indexes.isEmpty) {
       return;
@@ -80,9 +80,11 @@ class TxCacheIndex {
     indexes.sort((t1, t2) => t1.blockTime.compareTo(t2.blockTime));
 
     await _txIndexBox.addAll(indexes);
-    _idMap.addEntries(indexes.map((e) {
-      _indexList.insert(e, e);
-      return MapEntry(e.txId, e);
-    }));
+    _idMap.addEntries(
+      indexes.map((e) {
+        _indexList.insert(e, e);
+        return MapEntry(e.txId, e);
+      }),
+    );
   }
 }

@@ -115,14 +115,17 @@ class AuthUtil {
 
     if (walletAuth.walletIsEncrypted) {
       List<String>? mnemonic;
-      await _authenticateWithPassword(context, validator: (password) async {
-        try {
-          mnemonic = await walletAuth.getMnemonic(password: password);
-          return true;
-        } catch (e) {
-          return false;
-        }
-      });
+      await _authenticateWithPassword(
+        context,
+        validator: (password) async {
+          try {
+            mnemonic = await walletAuth.getMnemonic(password: password);
+            return true;
+          } catch (e) {
+            return false;
+          }
+        },
+      );
 
       return mnemonic;
     } else {

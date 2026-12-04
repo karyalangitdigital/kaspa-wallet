@@ -18,29 +18,22 @@ class _AppScreens {
 }
 
 class AppRouter {
-  void reload(BuildContext context) =>
-      _replaceWith(_AppScreens.splash, context);
+  void reload(BuildContext context) => _replaceWith(_AppScreens.splash, context);
 
-  void startIntro(BuildContext context) =>
-      _replaceWith(_AppScreens.intro, context);
+  void startIntro(BuildContext context) => _replaceWith(_AppScreens.intro, context);
 
-  void setupWallet(BuildContext context) =>
-      _replaceWith(_AppScreens.setupWallet, context);
+  void setupWallet(BuildContext context) => _replaceWith(_AppScreens.setupWallet, context);
 
-  void requireUnlock(BuildContext context) =>
-      _replaceWith(_AppScreens.locked, context);
+  void requireUnlock(BuildContext context) => _replaceWith(_AppScreens.locked, context);
 
   void lockoutkWithTransition(BuildContext context) =>
       _replaceWith(_AppScreens.lockedWithTransition, context);
 
-  void requirePassword(BuildContext context) =>
-      _replaceWith(_AppScreens.passwordLocked, context);
+  void requirePassword(BuildContext context) => _replaceWith(_AppScreens.passwordLocked, context);
 
-  void openWallet(BuildContext context) =>
-      _replaceWith(_AppScreens.wallet, context);
+  void openWallet(BuildContext context) => _replaceWith(_AppScreens.wallet, context);
 
-  void logout(BuildContext context) =>
-      _replaceWith(_AppScreens.logout, context);
+  void logout(BuildContext context) => _replaceWith(_AppScreens.logout, context);
 
   void switchWallet(BuildContext context, String walletId) =>
       _replaceWith(_AppScreens.switchWallet, context, arguments: walletId);
