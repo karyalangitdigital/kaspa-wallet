@@ -1,4 +1,4 @@
-﻿name: Release
+name: Release
 
 on:
   push:
@@ -24,7 +24,7 @@ jobs:
       JAVA_VERSION: '17'
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0  # Needed for changelog generation
 
@@ -95,7 +95,7 @@ jobs:
           command: flutter build appbundle --release --obfuscate --split-debug-info=build/app/outputs/symbols
 
       - name: Upload artifacts
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v5
         with:
           name: kaspium-release-android
           path: |
@@ -112,7 +112,7 @@ jobs:
       changelog: ${{ steps.notes.outputs.body }}
     steps:
       - name: Checkout
-        uses: actions/checkout@v4
+        uses: actions/checkout@v5
         with:
           fetch-depth: 0
 
@@ -154,7 +154,7 @@ jobs:
     timeout-minutes: 10
     steps:
       - name: Download artifacts
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v5
         with:
           name: kaspium-release-android
           path: artifacts/
