@@ -6,6 +6,32 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ## [Unreleased]
 
+### Added
+
+- Security workflow: CodeQL analysis, gitleaks secret scanning over the full git
+  history, and dependency review on pull requests.
+- `CODEOWNERS` routing review requests for crypto, storage, auth and CI paths.
+- Tests for `PinLockout` (lockout escalation, deadline parsing) and for the
+  Gemini API-key handling (`test/pin_lockout_test.dart`,
+  `test/gemini_service_test.dart`, `test/kaspa_utils_test.dart`).
+
+### Fixed
+
+- PIN lockout now stores its deadline as ISO-8601 UTC. The old format was
+  locale dependent, so after switching the app language the deadline could not
+  be parsed and the countdown disappeared while the wallet stayed locked.
+- `LockScreen` compared the UTC deadline against a local `DateTime.now()`, so
+  outside UTC the cooldown never expired. It now compares in UTC and resets the
+  attempt budget once a cooldown has elapsed.
+- Kaspa output amounts are serialised with an explicit uint64 little-endian
+  encoder that rejects values outside the uint64 range instead of silently
+  truncating through `Int64`.
+- Kaspa Assistant reports "masukkan API key" when no key is configured, rather
+  than a generic network failure.
+- README logo pointed at a file that does not exist.
+- `json_client` request-gap test asserted on first-to-last span, which flaked
+  under load; it now asserts each consecutive gap.
+
 ## [1.3.1] - 2026-12-04
 
 ### Added
