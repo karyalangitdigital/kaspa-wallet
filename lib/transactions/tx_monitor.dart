@@ -209,10 +209,7 @@ class TxMonitor {
         if (delivered.contains(id)) continue;
 
         final relevant =
-            _watched.containsKey(id) ||
-            spendsWatched ||
-            isWalletTxId(id) ||
-            isWalletTx(tx);
+            _watched.containsKey(id) || spendsWatched || isWalletTxId(id) || isWalletTx(tx);
         if (!relevant) continue;
 
         accepted.add(tx);

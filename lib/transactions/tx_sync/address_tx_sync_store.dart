@@ -14,8 +14,7 @@ class AddressTxSyncStore {
 
   AddressTxSync? tryGet(String address) => _box.tryGet(address);
 
-  AddressTxSync get(String address) =>
-      _box.tryGet(address) ?? AddressTxSync(address: address);
+  AddressTxSync get(String address) => _box.tryGet(address) ?? AddressTxSync(address: address);
 
   Future<void> save(AddressTxSync record) => _box.set(record.address, record);
 
@@ -23,8 +22,7 @@ class AddressTxSyncStore {
     for (final record in records) record.address: record,
   });
 
-  Future<void> removeAll(Iterable<String> addresses) =>
-      _box.removeAll(addresses);
+  Future<void> removeAll(Iterable<String> addresses) => _box.removeAll(addresses);
 
   Future<int> clear() => _box.clear();
 }

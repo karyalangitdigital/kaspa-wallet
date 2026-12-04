@@ -22,62 +22,69 @@ final _virtualChainChangedProvider = StreamProvider.autoDispose((ref) {
   return rpc.notifyVirtualChainChanged(includeAcceptedTransactionIds: true);
 });
 
-final _txBoxProvider = Provider.autoDispose
-    .family<LazyTypedBox<Tx>, WalletInfo>((ref, wallet) {
-      final db = ref.watch(dbProvider);
-      final networkId = ref.watch(networkIdProvider);
-      final repository = ref.watch(boxInfoRepositoryProvider);
-      final boxInfo = repository.getBoxInfo(wallet.wid, networkId);
-      final txBoxKey = boxInfo.tx.boxKey;
-      return db.getLazyTypedBox<Tx>(txBoxKey);
-    });
+final _txBoxProvider = Provider.autoDispose.family<LazyTypedBox<Tx>, WalletInfo>((ref, wallet) {
+  final db = ref.watch(dbProvider);
+  final networkId = ref.watch(networkIdProvider);
+  final repository = ref.watch(boxInfoRepositoryProvider);
+  final boxInfo = repository.getBoxInfo(wallet.wid, networkId);
+  final txBoxKey = boxInfo.tx.boxKey;
+  return db.getLazyTypedBox<Tx>(txBoxKey);
+});
 
-final _txIndexBoxProvider = Provider.autoDispose
-    .family<IndexedTypedBox<TxIndex>, WalletInfo>((ref, wallet) {
-      final db = ref.watch(dbProvider);
-      final networkId = ref.watch(networkIdProvider);
-      final repository = ref.watch(boxInfoRepositoryProvider);
-      final boxInfo = repository.getBoxInfo(wallet.wid, networkId);
-      final txIndexBoxKey = boxInfo.txIndex.boxKey;
-      return db.getIndexedTypedBox<TxIndex>(txIndexBoxKey);
-    });
+final _txIndexBoxProvider = Provider.autoDispose.family<IndexedTypedBox<TxIndex>, WalletInfo>((
+  ref,
+  wallet,
+) {
+  final db = ref.watch(dbProvider);
+  final networkId = ref.watch(networkIdProvider);
+  final repository = ref.watch(boxInfoRepositoryProvider);
+  final boxInfo = repository.getBoxInfo(wallet.wid, networkId);
+  final txIndexBoxKey = boxInfo.txIndex.boxKey;
+  return db.getIndexedTypedBox<TxIndex>(txIndexBoxKey);
+});
 
-final _txSyncBoxProvider = Provider.autoDispose
-    .family<TypedBox<AddressTxSync>, WalletInfo>((ref, wallet) {
-      final db = ref.watch(dbProvider);
-      final networkId = ref.watch(networkIdProvider);
-      final repository = ref.watch(boxInfoRepositoryProvider);
-      final boxInfo = repository.getBoxInfo(wallet.wid, networkId);
-      final txSyncBoxKey = boxInfo.txSyncKeys.boxKey;
-      return db.getTypedBox<AddressTxSync>(txSyncBoxKey);
-    });
+final _txSyncBoxProvider = Provider.autoDispose.family<TypedBox<AddressTxSync>, WalletInfo>((
+  ref,
+  wallet,
+) {
+  final db = ref.watch(dbProvider);
+  final networkId = ref.watch(networkIdProvider);
+  final repository = ref.watch(boxInfoRepositoryProvider);
+  final boxInfo = repository.getBoxInfo(wallet.wid, networkId);
+  final txSyncBoxKey = boxInfo.txSyncKeys.boxKey;
+  return db.getTypedBox<AddressTxSync>(txSyncBoxKey);
+});
 
-final addressTxSyncStoreProvider = Provider.autoDispose
-    .family<AddressTxSyncStore, WalletInfo>((ref, wallet) {
-      final txSyncBox = ref.watch(_txSyncBoxProvider(wallet));
-      return AddressTxSyncStore(txSyncBox);
-    });
+final addressTxSyncStoreProvider = Provider.autoDispose.family<AddressTxSyncStore, WalletInfo>((
+  ref,
+  wallet,
+) {
+  final txSyncBox = ref.watch(_txSyncBoxProvider(wallet));
+  return AddressTxSyncStore(txSyncBox);
+});
 
-final txCacheServiceProvider = Provider.autoDispose
-    .family<TxCacheService, WalletInfo>((ref, wallet) {
-      final txIndexBox = ref.watch(_txIndexBoxProvider(wallet));
-      final txBox = ref.watch(_txBoxProvider(wallet));
-      final log = ref.watch(loggerProvider);
+final txCacheServiceProvider = Provider.autoDispose.family<TxCacheService, WalletInfo>((
+  ref,
+  wallet,
+) {
+  final txIndexBox = ref.watch(_txIndexBoxProvider(wallet));
+  final txBox = ref.watch(_txBoxProvider(wallet));
+  final log = ref.watch(loggerProvider);
 
-      final txCache = TxCacheService(
-        txIndexBox: txIndexBox,
-        txBox: txBox,
-        log: log,
-      );
+  final txCache = TxCacheService(
+    txIndexBox: txIndexBox,
+    txBox: txBox,
+    log: log,
+  );
 
-      ref.listen(
-        kaspaApiServiceProvider,
-        (_, api) => txCache.api = api,
-        fireImmediately: true,
-      );
+  ref.listen(
+    kaspaApiServiceProvider,
+    (_, api) => txCache.api = api,
+    fireImmediately: true,
+  );
 
-      return txCache;
-    });
+  return txCache;
+});
 
 final txNotifierForWalletProvider = ChangeNotifierProvider.autoDispose
     .family<TransactionNotifier, WalletInfo>((ref, wallet) {
@@ -131,69 +138,71 @@ final txNotifierForWalletProvider = ChangeNotifierProvider.autoDispose
       return notifier;
     });
 
-final txMonitorForWalletProvider = Provider.autoDispose
-    .family<TxMonitor, WalletInfo>((ref, wallet) {
-      final rpc = ref.watch(kaspaRpcProvider);
-      final notifier = ref.watch(txNotifierForWalletProvider(wallet).notifier);
-      final cache = notifier.cache;
+final txMonitorForWalletProvider = Provider.autoDispose.family<TxMonitor, WalletInfo>((
+  ref,
+  wallet,
+) {
+  final rpc = ref.watch(kaspaRpcProvider);
+  final notifier = ref.watch(txNotifierForWalletProvider(wallet).notifier);
+  final cache = notifier.cache;
 
-      final log = ref.watch(loggerProvider);
-      final monitor = TxMonitor(
-        rpc: rpc,
-        log: log,
-        isWalletTxId: cache.isWalletTxId,
-        isWalletTx: (tx) {
-          final addressNotifier = ref.read(addressNotifierProvider);
-          final utxosNotifier = ref.read(utxoNotifierProvider);
-          return tx.outputs.any((output) {
-                return addressNotifier.containsAddress(
-                  output.scriptPublicKeyAddress,
-                );
-              }) ||
-              tx.inputs.any((input) {
-                return utxosNotifier.isWalletOutpoint(input.previousOutpoint);
-              });
-        },
-        onTxsAccepted: notifier.processAcceptedTxs,
-        onTxsUnaccepted: notifier.processUnacceptedTxs,
-        onWatchesExpired: notifier.checkForMissingTxs,
-        onOutpointsExpired: notifier.fetchNewTxsForAddresses,
-      );
+  final log = ref.watch(loggerProvider);
+  final monitor = TxMonitor(
+    rpc: rpc,
+    log: log,
+    isWalletTxId: cache.isWalletTxId,
+    isWalletTx: (tx) {
+      final addressNotifier = ref.read(addressNotifierProvider);
+      final utxosNotifier = ref.read(utxoNotifierProvider);
+      return tx.outputs.any((output) {
+            return addressNotifier.containsAddress(
+              output.scriptPublicKeyAddress,
+            );
+          }) ||
+          tx.inputs.any((input) {
+            return utxosNotifier.isWalletOutpoint(input.previousOutpoint);
+          });
+    },
+    onTxsAccepted: notifier.processAcceptedTxs,
+    onTxsUnaccepted: notifier.processUnacceptedTxs,
+    onWatchesExpired: notifier.checkForMissingTxs,
+    onOutpointsExpired: notifier.fetchNewTxsForAddresses,
+  );
 
-      ref.listen(_virtualChainChangedProvider, (_, next) {
-        if (next.asData?.value case final message?) {
-          monitor.onVirtualChainChanged(message);
-        }
-      });
+  ref.listen(_virtualChainChangedProvider, (_, next) {
+    if (next.asData?.value case final message?) {
+      monitor.onVirtualChainChanged(message);
+    }
+  });
 
-      ref.listen(utxosChangedProvider, (_, next) {
-        if (next.asData?.value case final message?) {
-          final added = message.added.toList();
-          final removed = message.removed.toList();
-          for (final utxo in added) {
-            monitor.watch(utxo.outpoint.transactionId);
-          }
+  ref.listen(utxosChangedProvider, (_, next) {
+    if (next.asData?.value case final message?) {
+      final added = message.added.toList();
+      final removed = message.removed.toList();
+      for (final utxo in added) {
+        monitor.watch(utxo.outpoint.transactionId);
+      }
 
-          final addedOutpoints = added.map((u) => u.outpoint).toSet();
-          final reallyRemoved = removed
-              .where((utxo) => !addedOutpoints.contains(utxo.outpoint))
-              .toList();
-          monitor.watchSpentUtxos(reallyRemoved);
-        }
-      });
+      final addedOutpoints = added.map((u) => u.outpoint).toSet();
+      final reallyRemoved = removed
+          .where((utxo) => !addedOutpoints.contains(utxo.outpoint))
+          .toList();
+      monitor.watchSpentUtxos(reallyRemoved);
+    }
+  });
 
-      ref.listen(pendingTxsProvider, (_, next) {
-        if (next.asData?.value case final txs?) {
-          for (final tx in txs) {
-            monitor.watch(tx.transactionId);
-          }
-        }
-      });
+  ref.listen(pendingTxsProvider, (_, next) {
+    if (next.asData?.value case final txs?) {
+      for (final tx in txs) {
+        monitor.watch(tx.transactionId);
+      }
+    }
+  });
 
-      ref.onDispose(monitor.dispose);
+  ref.onDispose(monitor.dispose);
 
-      return monitor;
-    });
+  return monitor;
+});
 
 final txMonitorProvider = Provider.autoDispose((ref) {
   final wallet = ref.watch(walletProvider);
@@ -206,25 +215,24 @@ final txNotifierProvider = Provider.autoDispose((ref) {
   return txNotifier;
 });
 
-final txConfirmationStatusProvider = Provider.autoDispose
-    .family<TxState, TxItem>((ref, txItem) {
-      final blueScore = ref.watch(virtualSelectedParentBlueScoreProvider);
+final txConfirmationStatusProvider = Provider.autoDispose.family<TxState, TxItem>((ref, txItem) {
+  final blueScore = ref.watch(virtualSelectedParentBlueScoreProvider);
 
-      final tx = txItem.tx;
-      if (txItem.pending) {
-        return .pending();
-      }
-      final kNoConfirmations = BigInt.from(1000);
-      final txBlueScore = tx.apiTx.acceptingBlockBlueScore;
+  final tx = txItem.tx;
+  if (txItem.pending) {
+    return .pending();
+  }
+  final kNoConfirmations = BigInt.from(1000);
+  final txBlueScore = tx.apiTx.acceptingBlockBlueScore;
 
-      if (!tx.apiTx.isAccepted || txBlueScore == null) {
-        return const .unconfirmed();
-      }
+  if (!tx.apiTx.isAccepted || txBlueScore == null) {
+    return const .unconfirmed();
+  }
 
-      final confirmations = blueScore - .from(txBlueScore);
-      if (confirmations >= kNoConfirmations) {
-        return const .confirmed();
-      }
+  final confirmations = blueScore - .from(txBlueScore);
+  if (confirmations >= kNoConfirmations) {
+    return const .confirmed();
+  }
 
-      return .confirming(confirmations);
-    });
+  return .confirming(confirmations);
+});

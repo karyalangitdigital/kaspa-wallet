@@ -18,8 +18,7 @@ sealed class KasplexSettings with _$KasplexSettings {
     @Default({}) Map<String, String> apiUrlByNetworkId,
   }) = _Krc20Settings;
 
-  factory KasplexSettings.fromJson(Map<String, dynamic> json) =>
-      _$KasplexSettingsFromJson(json);
+  factory KasplexSettings.fromJson(Map<String, dynamic> json) => _$KasplexSettingsFromJson(json);
 
   static String defaultApiUrlForNetworkId(String networkId) {
     return switch (networkId) {

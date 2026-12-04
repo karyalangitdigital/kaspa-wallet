@@ -12,15 +12,11 @@ class LockSettings {
   final Vault vault;
   LockSettings(this.vault);
 
-  Future<void> setLock(bool value) =>
-      vault.set(_kaspium_lock, value ? _true : _false);
+  Future<void> setLock(bool value) => vault.set(_kaspium_lock, value ? _true : _false);
 
-  Future<bool> getLock() async =>
-      (await vault.get(_kaspium_lock) ?? _true) == _true;
+  Future<bool> getLock() async => (await vault.get(_kaspium_lock) ?? _true) == _true;
 
-  Future<void> setAutoLock(bool value) =>
-      vault.set(_kaspium_autolock, value ? _true : _false);
+  Future<void> setAutoLock(bool value) => vault.set(_kaspium_autolock, value ? _true : _false);
 
-  Future<bool> getAutoLock() async =>
-      (await vault.get(_kaspium_autolock) ?? _true) == _true;
+  Future<bool> getAutoLock() async => (await vault.get(_kaspium_autolock) ?? _true) == _true;
 }

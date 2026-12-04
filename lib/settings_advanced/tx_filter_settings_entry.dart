@@ -18,8 +18,7 @@ class TxFilterSettingsEntry extends ConsumerWidget {
 
     final txFilterSelectedOption = switch (txFilter) {
       TxFilter.all => l10n.txFilterDialogOptionAllTxs,
-      TxFilter.hideNotAcceptedCoinbase =>
-        l10n.txFilterDialogOptionHideNotAcceptedCoinbase,
+      TxFilter.hideNotAcceptedCoinbase => l10n.txFilterDialogOptionHideNotAcceptedCoinbase,
     };
 
     return DoubleLineItemTwo(

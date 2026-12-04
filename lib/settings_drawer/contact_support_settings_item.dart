@@ -25,8 +25,7 @@ class ContactSupportSettingsItem extends StatelessWidget {
   Widget build(BuildContext context) {
     final l10n = l10nOf(context);
 
-    void contactSupport() =>
-        openUrl('mailto:$kSupportEmail?subject=Kaspium support');
+    void contactSupport() => openUrl('mailto:$kSupportEmail?subject=Kaspium support');
 
     return DoubleLineItem(
       heading: l10n.contactSupport,

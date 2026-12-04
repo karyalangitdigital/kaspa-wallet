@@ -107,10 +107,7 @@ class _ContactAddSheetState extends ConsumerState<ContactAddSheet> {
             hintText: _showNameHint ? l10n.contactNameHint : "",
             keyboardType: .text,
             style: styles.textStyleAppTextFieldSimple,
-            inputFormatters: [
-              LengthLimitingTextInputFormatter(20),
-              ContactFormatter()
-            ],
+            inputFormatters: [LengthLimitingTextInputFormatter(20), ContactFormatter()],
             onSubmitted: (text) {
               final scope = FocusScope.of(context);
               if (widget.address == null) {
@@ -136,14 +133,10 @@ class _ContactAddSheetState extends ConsumerState<ContactAddSheet> {
           ),
           // Enter Address container
           AppTextField(
-            padding: !_shouldShowTextField()
-                ? .symmetric(horizontal: 25, vertical: 15)
-                : .zero,
+            padding: !_shouldShowTextField() ? .symmetric(horizontal: 25, vertical: 15) : .zero,
             focusNode: _addressFocusNode,
             controller: _addressController,
-            style: _addressValid
-                ? styles.textStyleAddressText90
-                : styles.textStyleAddressText60,
+            style: _addressValid ? styles.textStyleAddressText90 : styles.textStyleAddressText60,
             inputFormatters: [
               LengthLimitingTextInputFormatter(74),
             ],
@@ -236,9 +229,7 @@ class _ContactAddSheetState extends ConsumerState<ContactAddSheet> {
                       });
                     },
                     child: AddressThreeLineText(
-                      address: widget.address != null
-                          ? widget.address!
-                          : _addressController.text,
+                      address: widget.address != null ? widget.address! : _addressController.text,
                     ),
                   )
                 : null,
@@ -269,8 +260,7 @@ class _ContactAddSheetState extends ConsumerState<ContactAddSheet> {
     }
     final newContact = Contact(
       name: _nameController.text,
-      address:
-          widget.address == null ? _addressController.text : widget.address!,
+      address: widget.address == null ? _addressController.text : widget.address!,
     );
     final contacts = ref.read(contactsProvider);
     await contacts.addContact(newContact);
@@ -293,9 +283,7 @@ class _ContactAddSheetState extends ConsumerState<ContactAddSheet> {
         setState(() {
           _addressValidationText = l10n.addressMising;
         });
-      } else if (Address.tryParse(_addressController.text,
-              expectedPrefix: prefix) ==
-          null) {
+      } else if (Address.tryParse(_addressController.text, expectedPrefix: prefix) == null) {
         isValid = false;
         setState(() {
           _addressValidationText = l10n.invalidAddress;
@@ -320,9 +308,7 @@ class _ContactAddSheetState extends ConsumerState<ContactAddSheet> {
         _nameValidationText = l10n.contactNameMissing;
       });
     } else {
-      bool nameExists = ref
-          .read(contactsProvider)
-          .contactExistsWithName(_nameController.text);
+      bool nameExists = ref.read(contactsProvider).contactExistsWithName(_nameController.text);
       if (nameExists) {
         setState(() {
           isValid = false;

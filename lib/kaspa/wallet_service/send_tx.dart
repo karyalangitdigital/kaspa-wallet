@@ -29,7 +29,5 @@ sealed class SendTx with _$SendTx {
   List<Utxo>? get userSelectedUtxos => userSelected ? utxos : null;
 
   bool get isCompoundTx =>
-      tx.inputs.length > 1 &&
-      tx.outputs.length == 1 &&
-      address == changeAddress;
+      tx.inputs.length > 1 && tx.outputs.length == 1 && address == changeAddress;
 }

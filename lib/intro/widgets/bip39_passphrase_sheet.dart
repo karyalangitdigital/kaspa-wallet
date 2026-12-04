@@ -52,9 +52,7 @@ class Bip39PassphraseSheet extends HookConsumerWidget {
 
     useEffect(() {
       void listener() {
-        enterHint.value = enterFocusNode.hasFocus
-            ? ''
-            : l10n.bip39PassphraseEnter;
+        enterHint.value = enterFocusNode.hasFocus ? '' : l10n.bip39PassphraseEnter;
       }
 
       enterFocusNode.addListener(listener);
@@ -63,9 +61,7 @@ class Bip39PassphraseSheet extends HookConsumerWidget {
 
     useEffect(() {
       void listener() {
-        confirmHint.value = confirmFocusNode.hasFocus
-            ? ''
-            : l10n.bip39PassphraseConfirm;
+        confirmHint.value = confirmFocusNode.hasFocus ? '' : l10n.bip39PassphraseConfirm;
       }
 
       confirmFocusNode.addListener(listener);
@@ -124,11 +120,8 @@ class Bip39PassphraseSheet extends HookConsumerWidget {
             hintText: enterHint.value,
             onChanged: inputChanged,
             prefixButton: TextFieldButton(
-              icon: passphraseVisible.value
-                  ? Icons.visibility_off
-                  : Icons.visibility,
-              onPressed: () =>
-                  passphraseVisible.value = !passphraseVisible.value,
+              icon: passphraseVisible.value ? Icons.visibility_off : Icons.visibility,
+              onPressed: () => passphraseVisible.value = !passphraseVisible.value,
             ),
             suffixButton: TextFieldButton(
               icon: Icons.clear,

@@ -14,6 +14,5 @@ sealed class AddressSettings with _$AddressSettings {
     @Default(AddressFilter.all) AddressFilter addressFilter,
   }) = _AddressSettings;
 
-  factory AddressSettings.fromJson(Map<String, dynamic> json) =>
-      _$AddressSettingsFromJson(json);
+  factory AddressSettings.fromJson(Map<String, dynamic> json) => _$AddressSettingsFromJson(json);
 }

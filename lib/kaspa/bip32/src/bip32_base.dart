@@ -44,8 +44,7 @@ class BIP32 {
   }
 
   String toBase58() {
-    final version =
-        (!isNeutered()) ? network.bip32.private : network.bip32.public;
+    final version = (!isNeutered()) ? network.bip32.private : network.bip32.public;
     Uint8List buffer = Uint8List(78);
     ByteData bytes = buffer.buffer.asByteData();
     bytes.setUint32(0, version);

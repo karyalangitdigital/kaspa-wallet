@@ -6,8 +6,7 @@ import 'contact.dart';
 import 'contact_labels.dart';
 
 const defaultContacts = {
-  'kaspa:qp0qnczz5jc8vpujuyqrjw5eey73paqfgxks7505pqdz9eqwmwftxg44gu00z':
-      '@KaspiumTeam',
+  'kaspa:qp0qnczz5jc8vpujuyqrjw5eey73paqfgxks7505pqdz9eqwmwftxg44gu00z': '@KaspiumTeam',
 };
 
 class ContactsNotifier extends ChangeNotifier {
@@ -80,8 +79,7 @@ class ContactsNotifier extends ChangeNotifier {
     String address, {
     bool includeLabels = false,
   }) {
-    return _addressMap[address] ??
-        (includeLabels ? labeledAddresses[address] : null);
+    return _addressMap[address] ?? (includeLabels ? labeledAddresses[address] : null);
   }
 
   Contact? getLabelForAddress(String address) => labeledAddresses[address];

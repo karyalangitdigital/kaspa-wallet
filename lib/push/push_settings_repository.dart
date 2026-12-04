@@ -8,8 +8,7 @@ class PushSettingsRepository {
 
   PushSettingsRepository(this.box);
 
-  bool get anyPushEnabled =>
-      box.getAll().values.any((pushInfo) => pushInfo.pushEnabled);
+  bool get anyPushEnabled => box.getAll().values.any((pushInfo) => pushInfo.pushEnabled);
 
   bool anyPushEnabledForWalletId(String walletId) => box.getAll().values.any(
     (pushInfo) => pushInfo.pushEnabled && pushInfo.walletId == walletId,
@@ -48,8 +47,7 @@ class PushSettingsRepository {
         return pushInfo;
       }();
 
-  Future<void> setPushInfo(PushSettings pushInfo, {required String id}) =>
-      box.set(id, pushInfo);
+  Future<void> setPushInfo(PushSettings pushInfo, {required String id}) => box.set(id, pushInfo);
 
   Future<void> clear() => box.clear();
 }

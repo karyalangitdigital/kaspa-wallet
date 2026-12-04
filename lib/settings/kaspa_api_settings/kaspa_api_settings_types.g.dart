@@ -14,5 +14,6 @@ _KaspaApiSettings _$KaspaApiSettingsFromJson(Map json) => _KaspaApiSettings(
       const {},
 );
 
-Map<String, dynamic> _$KaspaApiSettingsToJson(_KaspaApiSettings instance) =>
-    <String, dynamic>{'apiUrlByNetworkId': instance.apiUrlByNetworkId};
+Map<String, dynamic> _$KaspaApiSettingsToJson(_KaspaApiSettings instance) => <String, dynamic>{
+  'apiUrlByNetworkId': instance.apiUrlByNetworkId,
+};
