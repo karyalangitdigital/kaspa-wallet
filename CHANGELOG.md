@@ -4,7 +4,10 @@ All notable changes to Kaspium Wallet are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow [Semantic Versioning](https://semver.org/).
 
-## [Unreleased]
+## [1.3.2] - 2026-12-04
+
+Released so the signed APK on GitHub actually contains the fixes below; the
+v1.3.1 artifacts predate them.
 
 ### Added
 
