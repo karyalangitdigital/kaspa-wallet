@@ -1,4 +1,4 @@
-<p align="center">
+﻿<p align="center">
   <img src="assets/icon/kaspium_logo.png" alt="Kaspium Logo" width="120" height="120">
 </p>
 
@@ -19,7 +19,7 @@
     <img src="https://img.shields.io/github/license/karyalangitdigital/kaspa-wallet" alt="License">
   </a>
   <a href="https://flutter.dev">
-    <img src="https://img.shields.io/badge/Flutter-3.27%2B-blue?logo=flutter" alt="Flutter Version">
+    <img src="https://img.shields.io/badge/Flutter-3.50%2B-blue?logo=flutter" alt="Flutter Version">
   </a>
   <a href="https://dart.dev">
     <img src="https://img.shields.io/badge/Dart-3.4%2B-blue?logo=dart" alt="Dart Version">
@@ -30,39 +30,39 @@
 </p>
 
 <p align="center">
-  <a href="https://kaspium.io"><strong>Website</strong></a> •
-  <a href="https://github.com/karyalangitdigital/kaspa-wallet/blob/main/CONTRIBUTING.md"><strong>Contributing</strong></a> •
-  <a href="https://github.com/karyalangitdigital/kaspa-wallet/blob/main/docs/architecture.md"><strong>Architecture</strong></a> •
-  <a href="https://github.com/karyalangitdigital/kaspa-wallet/blob/main/SECURITY.md"><strong>Security</strong></a> •
+  <a href="https://kaspium.io"><strong>Website</strong></a> â€¢
+  <a href="https://github.com/karyalangitdigital/kaspa-wallet/blob/main/CONTRIBUTING.md"><strong>Contributing</strong></a> â€¢
+  <a href="https://github.com/karyalangitdigital/kaspa-wallet/blob/main/docs/architecture.md"><strong>Architecture</strong></a> â€¢
+  <a href="https://github.com/karyalangitdigital/kaspa-wallet/blob/main/SECURITY.md"><strong>Security</strong></a> â€¢
   <a href="https://github.com/karyalangitdigital/kaspa-wallet/releases"><strong>Releases</strong></a>
 </p>
 
 ---
 
-## 📱 Overview
+## ðŸ“± Overview
 
-Kaspium is a **non-custodial**, **open-source** wallet for the **Kaspa (KAS)** blockchain. Built with Flutter for Android, it gives you full control over your keys and funds — no third party can access your assets.
+Kaspium is a **non-custodial**, **open-source** wallet for the **Kaspa (KAS)** blockchain. Built with Flutter for Android, it gives you full control over your keys and funds â€” no third party can access your assets.
 
 | Feature | Description |
 |---------|-------------|
-| 🔐 **Non-Custodial** | Your keys, your coins. Seed phrases never leave your device. |
-| 🛡️ **Hardware-Backed Security** | Encrypted storage via Android Keystore / `flutter_secure_storage`. |
-| ⚡ **Fast & Lightweight** | Native Flutter performance, no bloat. |
-| 🌐 **Multi-Language** | 42 locales supported. |
-| 💰 **Advanced Features** | UTXO management, RBF, compounding, custom fee rates. |
-| 🤖 **AI Assistant** | Built-in Kaspa knowledge base (optional). |
+| ðŸ” **Non-Custodial** | Your keys, your coins. Seed phrases never leave your device. |
+| ðŸ›¡ï¸ **Hardware-Backed Security** | Encrypted storage via Android Keystore / `flutter_secure_storage`. |
+| âš¡ **Fast & Lightweight** | Native Flutter performance, no bloat. |
+| ðŸŒ **Multi-Language** | 42 locales supported. |
+| ðŸ’° **Advanced Features** | UTXO management, RBF, compounding, custom fee rates. |
+| ðŸ¤– **AI Assistant** | Built-in Kaspa knowledge base (optional). |
 
 > **Note:** iOS/macOS targets are currently not maintained. Android is the primary platform.
 
 ---
 
-## 🚀 Quick Start
+## ðŸš€ Quick Start
 
 ### Prerequisites
 
 | Tool | Version | Install |
 |------|---------|---------|
-| Flutter SDK | `>=3.27.0 <4.0.0` | [FVM](https://fvm.app) recommended |
+| Flutter SDK | `>=3.44.0 <4.0.0` | [FVM](https://fvm.app) recommended |
 | Android Studio | Latest stable | [Download](https://developer.android.com/studio) |
 | JDK | 17 | Bundled with Android Studio |
 | Git | Latest | [Download](https://git-scm.com/) |
@@ -91,7 +91,7 @@ fvm flutter run
 
 ---
 
-## 🏗️ Building
+## ðŸ—ï¸ Building
 
 ### Debug APK
 ```bash
@@ -128,7 +128,7 @@ Place your `google-services.json` from Firebase Console into `android/app/`. Wit
 
 ---
 
-## 🧪 Testing
+## ðŸ§ª Testing
 
 ```bash
 # Unit + Widget tests (630+ tests)
@@ -144,21 +144,21 @@ fvm flutter test --coverage
 
 ---
 
-## 🔄 CI/CD Pipeline
+## ðŸ”„ CI/CD Pipeline
 
 This project uses **GitHub Actions** for automated quality gates and releases.
 
 | Workflow | Trigger | Jobs |
 |----------|---------|------|
-| **[CI](.github/workflows/ci.yml)** | Push/PR to `main` | `analyze` → `test` → `build-android` → `format` |
-| **[Release](.github/workflows/release.yml)** | Tag `v*` | `build-android` → `generate-changelog` → `create-release` |
+| **[CI](.github/workflows/ci.yml)** | Push/PR to `main` | `analyze` â†’ `test` â†’ `build-android` â†’ `format` |
+| **[Release](.github/workflows/release.yml)** | Tag `v*` | `build-android` â†’ `generate-changelog` â†’ `create-release` |
 | **[Dependabot](.github/dependabot.yml)** | Weekly (Mon 06:00 UTC) | Auto-PR for pub & GitHub Actions updates |
 
 ### CI Checks (must pass)
-- ✅ `flutter analyze` — zero errors
-- ✅ `flutter test` — all 630+ tests pass
-- ✅ `flutter build apk --debug` — successful build
-- ✅ `dart format --set-exit-if-changed` — consistent formatting
+- âœ… `flutter analyze` â€” zero errors
+- âœ… `flutter test` â€” all 630+ tests pass
+- âœ… `flutter build apk --debug` â€” successful build
+- âœ… `dart format --set-exit-if-changed` â€” consistent formatting
 
 ### Release Process
 ```bash
@@ -177,7 +177,7 @@ GitHub Actions will automatically:
 
 ---
 
-## 🔒 Security
+## ðŸ”’ Security
 
 **Kaspium takes security seriously.** See [SECURITY.md](SECURITY.md) for our vulnerability disclosure policy.
 
@@ -198,7 +198,7 @@ GitHub Actions will automatically:
 
 ---
 
-## 📚 Documentation
+## ðŸ“š Documentation
 
 | Document | Description |
 |----------|-------------|
@@ -210,7 +210,7 @@ GitHub Actions will automatically:
 
 ---
 
-## 🛠️ Scripts
+## ðŸ› ï¸ Scripts
 
 | Script | Purpose |
 |--------|---------|
@@ -220,58 +220,58 @@ GitHub Actions will automatically:
 
 ---
 
-## 🏗️ Architecture Snapshot
+## ðŸ—ï¸ Architecture Snapshot
 
 ```
 lib/
-├── app/                    # Router, theme, bootstrap, DI
-├── core/
-│   ├── crypto/             # BIP39, BIP32, BIP340, encryption (AUDITED)
-│   ├── network/            # RPC/WebSocket clients
-│   ├── storage/            # Vault, WalletVault, Hive boxes
-│   └── error/              # Error types & handling
-├── features/
-│   ├── onboarding/         # Create/import wallet, backup, PIN
-│   ├── wallet/             # Balance, addresses, accounts
-│   ├── send/               # UTXO selection, fee, confirm, RBF
-│   ├── receive/            # Address display, QR, payment URI
-│   ├── history/            # Transaction list, sync status
-│   ├── settings/           # Currency, language, lock, nodes
-│   ├── contacts/           # Address book
-│   └── utxos/              # Custom UTXO selection, compounding
-├── shared/                 # Cross-feature widgets/models
-└── l10n/                   # Generated localizations (42 locales)
+â”œâ”€â”€ app/                    # Router, theme, bootstrap, DI
+â”œâ”€â”€ core/
+â”‚   â”œâ”€â”€ crypto/             # BIP39, BIP32, BIP340, encryption (AUDITED)
+â”‚   â”œâ”€â”€ network/            # RPC/WebSocket clients
+â”‚   â”œâ”€â”€ storage/            # Vault, WalletVault, Hive boxes
+â”‚   â””â”€â”€ error/              # Error types & handling
+â”œâ”€â”€ features/
+â”‚   â”œâ”€â”€ onboarding/         # Create/import wallet, backup, PIN
+â”‚   â”œâ”€â”€ wallet/             # Balance, addresses, accounts
+â”‚   â”œâ”€â”€ send/               # UTXO selection, fee, confirm, RBF
+â”‚   â”œâ”€â”€ receive/            # Address display, QR, payment URI
+â”‚   â”œâ”€â”€ history/            # Transaction list, sync status
+â”‚   â”œâ”€â”€ settings/           # Currency, language, lock, nodes
+â”‚   â”œâ”€â”€ contacts/           # Address book
+â”‚   â””â”€â”€ utxos/              # Custom UTXO selection, compounding
+â”œâ”€â”€ shared/                 # Cross-feature widgets/models
+â””â”€â”€ l10n/                   # Generated localizations (42 locales)
 ```
 
 **State Management:** Riverpod (`flutter_riverpod`, `riverpod_generator`, `hooks_riverpod`)  
 **Immutable Models:** Freezed + json_serializable  
-**Code Gen:** `build_runner` → `flutter pub run build_runner build --delete-conflicting-outputs`
+**Code Gen:** `build_runner` â†’ `flutter pub run build_runner build --delete-conflicting-outputs`
 
 ---
 
-## 🤝 Contributing
+## ðŸ¤ Contributing
 
 We welcome contributions! Please read [CONTRIBUTING.md](CONTRIBUTING.md) first.
 
 ### Quick Checklist
-- [ ] `flutter analyze` — zero errors
-- [ ] `flutter test` — all pass
-- [ ] `dart format` — clean
+- [ ] `flutter analyze` â€” zero errors
+- [ ] `flutter test` â€” all pass
+- [ ] `dart format` â€” clean
 - [ ] No secrets in diff
 - [ ] Conventional commit message (`feat:`, `fix:`, `refactor:`, etc.)
 - [ ] Branch rebased on `main`
 - [ ] Changelog entry (if user-facing)
 
 ### Community
-- 💬 Discord: [discord.gg/kaspium](https://discord.gg/kaspium)
-- 📢 Telegram: [t.me/kaspium](https://t.me/kaspium)
-- 🐛 Issues: [GitHub Issues](https://github.com/karyalangitdigital/kaspa-wallet/issues)
+- ðŸ’¬ Discord: [discord.gg/kaspium](https://discord.gg/kaspium)
+- ðŸ“¢ Telegram: [t.me/kaspium](https://t.me/kaspium)
+- ðŸ› Issues: [GitHub Issues](https://github.com/karyalangitdigital/kaspa-wallet/issues)
 
 ---
 
-## 📄 License
+## ðŸ“„ License
 
-MIT License — see [LICENSE](LICENSE)
+MIT License â€” see [LICENSE](LICENSE)
 
 ```
 Copyright (c) 2018-2021 Appditto LLC
@@ -281,22 +281,22 @@ Copyright (c) 2025 PT. KARYA LANGIT DIGITAL
 
 ---
 
-## 🙏 Acknowledgments
+## ðŸ™ Acknowledgments
 
-- **Kaspa** — The fastest, most scalable Layer-1 PoW blockchain
-- **Flutter** — Beautiful native apps from a single codebase
-- **Riverpod** — Compile-safe reactive state management
-- **PointyCastle** — Dart cryptography library
-- **Natrium** — Original Nano wallet (Kaspium's ancestor)
+- **Kaspa** â€” The fastest, most scalable Layer-1 PoW blockchain
+- **Flutter** â€” Beautiful native apps from a single codebase
+- **Riverpod** â€” Compile-safe reactive state management
+- **PointyCastle** â€” Dart cryptography library
+- **Natrium** â€” Original Nano wallet (Kaspium's ancestor)
 
 ---
 
 <p align="center">
-  <strong>Built with ❤️ for the Kaspa community</strong>
+  <strong>Built with â¤ï¸ for the Kaspa community</strong>
 </p>
 
 <p align="center">
-  <a href="https://kaspium.io">kaspium.io</a> •
-  <a href="https://kaspa.org">kaspa.org</a> •
+  <a href="https://kaspium.io">kaspium.io</a> â€¢
+  <a href="https://kaspa.org">kaspa.org</a> â€¢
   <a href="https://github.com/karyalangitdigital/kaspa-wallet">GitHub</a>
 </p>

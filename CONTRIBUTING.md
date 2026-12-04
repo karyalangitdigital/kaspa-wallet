@@ -1,4 +1,4 @@
-# Contributing to Kaspium Wallet
+﻿# Contributing to Kaspium Wallet
 
 Thank you for contributing! This document covers setup, workflow, and standards.
 
@@ -8,7 +8,7 @@ Thank you for contributing! This document covers setup, workflow, and standards.
 
 | Tool | Version | Notes |
 |------|---------|-------|
-| Flutter SDK | `>=3.44.0 <4.0.0` | Use [FVM](https://fvm.app) to pin: `fvm use 3.27.0` |
+| Flutter SDK | `>=3.44.0 <4.0.0` | Use [FVM](https://fvm.app) to pin: `fvm use 3.50.1` |
 | Dart SDK | Bundled with Flutter | |
 | Android Studio | Latest stable | For Android emulator, Gradle, signing |
 | Java | 17 (JDK) | Required by Gradle 8+ |
@@ -42,8 +42,8 @@ fvm flutter run
 ### Environment Variables
 
 No `.env` required for development. Release builds need:
-- `android/key.properties` (keystore passwords) — **never commit**
-- `android/app/google-services.json` (Firebase) — **never commit**
+- `android/key.properties` (keystore passwords) â€” **never commit**
+- `android/app/google-services.json` (Firebase) â€” **never commit**
 
 See `RELEASE.md` for release build setup.
 
@@ -100,27 +100,27 @@ fvm flutter test integration_test/
 
 ```
 lib/
-├── app/              # Router, theme, bootstrap, DI
-├── core/
-│   ├── crypto/       # Keys, mnemonic, signing (AUDITED)
-│   ├── network/      # RPC/REST clients
-│   ├── storage/      # Secure storage, local DB
-│   ├── error/        # Error types, handling
-│   ├── utils/        # Shared utilities
-│   └── constants/    # App-wide constants
-├── features/
-│   ├── onboarding/   # data/ domain/ presentation/
-│   ├── wallet/
-│   ├── send/
-│   ├── receive/
-│   ├── history/
-│   └── settings/
-├── shared/           # Cross-feature widgets/models
-└── l10n/             # Generated localizations
+â”œâ”€â”€ app/              # Router, theme, bootstrap, DI
+â”œâ”€â”€ core/
+â”‚   â”œâ”€â”€ crypto/       # Keys, mnemonic, signing (AUDITED)
+â”‚   â”œâ”€â”€ network/      # RPC/REST clients
+â”‚   â”œâ”€â”€ storage/      # Secure storage, local DB
+â”‚   â”œâ”€â”€ error/        # Error types, handling
+â”‚   â”œâ”€â”€ utils/        # Shared utilities
+â”‚   â””â”€â”€ constants/    # App-wide constants
+â”œâ”€â”€ features/
+â”‚   â”œâ”€â”€ onboarding/   # data/ domain/ presentation/
+â”‚   â”œâ”€â”€ wallet/
+â”‚   â”œâ”€â”€ send/
+â”‚   â”œâ”€â”€ receive/
+â”‚   â”œâ”€â”€ history/
+â”‚   â””â”€â”€ settings/
+â”œâ”€â”€ shared/           # Cross-feature widgets/models
+â””â”€â”€ l10n/             # Generated localizations
 ```
 
 **Rules:**
-- Crypto code (`core/crypto/`) — **minimal surface, max test coverage, no external deps**
+- Crypto code (`core/crypto/`) â€” **minimal surface, max test coverage, no external deps**
 - Feature modules own their data/domain/presentation
 - Riverpod for state; `freezed` for immutable models
 - No business logic in widgets
@@ -162,7 +162,7 @@ refactor(wallet): extract address generator to core/crypto
 
 ### Pull Requests
 
-1. **One logical change per PR** — split large refactors
+1. **One logical change per PR** â€” split large refactors
 2. **Rebase on `main`** before opening (no merge commits)
 3. **CI must pass** (analyze, test, build)
 4. **Self-review** your diff before requesting review
