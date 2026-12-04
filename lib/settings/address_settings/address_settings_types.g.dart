@@ -8,14 +8,12 @@ part of 'address_settings_types.dart';
 
 _AddressSettings _$AddressSettingsFromJson(Map json) => _AddressSettings(
   addressFilter:
-      $enumDecodeNullable(_$AddressFilterEnumMap, json['addressFilter']) ??
-      AddressFilter.all,
+      $enumDecodeNullable(_$AddressFilterEnumMap, json['addressFilter']) ?? AddressFilter.all,
 );
 
-Map<String, dynamic> _$AddressSettingsToJson(_AddressSettings instance) =>
-    <String, dynamic>{
-      'addressFilter': _$AddressFilterEnumMap[instance.addressFilter]!,
-    };
+Map<String, dynamic> _$AddressSettingsToJson(_AddressSettings instance) => <String, dynamic>{
+  'addressFilter': _$AddressFilterEnumMap[instance.addressFilter]!,
+};
 
 const _$AddressFilterEnumMap = {
   AddressFilter.all: 'all',

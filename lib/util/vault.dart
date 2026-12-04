@@ -39,8 +39,7 @@ class Vault {
   }
 
   /// Used to keep the seed in-memory in the session without being plaintext
-  Future<String> getSessionKey() async =>
-      await get(_sessionKey) ?? await updateSessionKey();
+  Future<String> getSessionKey() async => await get(_sessionKey) ?? await updateSessionKey();
 
   Future<String> updateSessionKey() async {
     final key = RandomUtil.generateEncryptionSecret(25);

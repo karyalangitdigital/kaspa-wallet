@@ -19,18 +19,18 @@ class TxNoteWidget extends ConsumerWidget {
       mainAxisSize: .min,
       children: [
         RichText(
-          text: TextSpan(children: [
-            TextSpan(
-              text: '${l10n.noteLabel} ',
-              style: styles.textStyleTransactionAmountSmall
-                  .copyWith(color: theme.primary),
-            ),
-            TextSpan(
-              text: note,
-              style: styles.textStyleTransactionAmountSmall
-                  .copyWith(color: theme.text60),
-            ),
-          ]),
+          text: TextSpan(
+            children: [
+              TextSpan(
+                text: '${l10n.noteLabel} ',
+                style: styles.textStyleTransactionAmountSmall.copyWith(color: theme.primary),
+              ),
+              TextSpan(
+                text: note,
+                style: styles.textStyleTransactionAmountSmall.copyWith(color: theme.text60),
+              ),
+            ],
+          ),
           maxLines: 1,
           overflow: .ellipsis,
         ),

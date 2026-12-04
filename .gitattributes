@@ -1,0 +1,23 @@
+# Normalize line endings for cross-platform checkouts
+* text=auto eol=lf
+
+# Shell scripts must stay LF so they run on Linux CI runners
+*.sh text eol=lf
+
+# Windows scripts
+*.bat text eol=crlf
+*.ps1 text eol=crlf
+
+# Binary assets
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ttf binary
+*.otf binary
+*.jks binary
+*.keystore binary
+*.apk binary
+*.aab binary
+
+# Avoid diffs for generated files
+pubspec.lock linguist-generated=true

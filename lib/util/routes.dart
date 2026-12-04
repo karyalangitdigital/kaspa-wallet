@@ -89,8 +89,7 @@ class BarrierRoute<T> extends NoTransitionRoute<T> {
 class RouteUtils {
   static RoutePredicate withNameLike(String name) {
     return (Route<dynamic> route) {
-      if (route.settings.name != null &&
-          route.settings.name!.contains('/home')) {}
+      if (route.settings.name != null && route.settings.name!.contains('/home')) {}
 
       final result =
           route.willHandlePopInternally ||

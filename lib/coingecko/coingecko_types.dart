@@ -15,8 +15,7 @@ sealed class CoinGeckoPrice with _$CoinGeckoPrice {
     @Default(0) int timestamp, // in milliseconds since epoch
   }) = _CoinGeckoPrice;
 
-  factory CoinGeckoPrice.fromJson(Map<String, dynamic> json) =>
-      _$CoinGeckoPriceFromJson(json);
+  factory CoinGeckoPrice.fromJson(Map<String, dynamic> json) => _$CoinGeckoPriceFromJson(json);
 
   static CoinGeckoPrice empty = CoinGeckoPrice(
     currency: .USD,

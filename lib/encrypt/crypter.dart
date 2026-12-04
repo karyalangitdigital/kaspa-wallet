@@ -39,8 +39,7 @@ class NanoCrypt {
 
     KeyIV keyInfo = kdf.deriveKey(password, salt: salt);
 
-    Uint8List seedEncrypted =
-        AesCbcPkcs7.encrypt(valBytes, key: keyInfo.key, iv: keyInfo.iv);
+    Uint8List seedEncrypted = AesCbcPkcs7.encrypt(valBytes, key: keyInfo.key, iv: keyInfo.iv);
 
     return Uint8List.fromList(utf8.encode('Salted__') + salt + seedEncrypted);
   }

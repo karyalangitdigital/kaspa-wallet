@@ -11,7 +11,9 @@ class AesCbcPkcs7 {
     required Uint8List iv,
   }) {
     CipherParameters params = PaddedBlockCipherParameters(
-        ParametersWithIV(KeyParameter(key), iv), null);
+      ParametersWithIV(KeyParameter(key), iv),
+      null,
+    );
     BlockCipher encryptionCipher = PaddedBlockCipher("AES/CBC/PKCS7");
     encryptionCipher.init(true, params);
     return encryptionCipher.process(value);
@@ -24,7 +26,9 @@ class AesCbcPkcs7 {
     required Uint8List iv,
   }) {
     CipherParameters params = PaddedBlockCipherParameters(
-        ParametersWithIV(KeyParameter(key), iv), null);
+      ParametersWithIV(KeyParameter(key), iv),
+      null,
+    );
     BlockCipher decryptionCipher = PaddedBlockCipher("AES/CBC/PKCS7");
     decryptionCipher.init(false, params);
     return decryptionCipher.process(encrypted);

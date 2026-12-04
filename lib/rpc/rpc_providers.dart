@@ -8,9 +8,7 @@ final kaspaRpcProvider = Provider.autoDispose((ref) {
   final config = ref.watch(kaspaNodeConfigProvider);
   final inBackground = ref.watch(inBackgroundProvider);
 
-  final rpc = inBackground
-      ? VoidRpcService()
-      : GrpcService.url(config.url, tls: config.isSecure);
+  final rpc = inBackground ? VoidRpcService() : GrpcService.url(config.url, tls: config.isSecure);
   rpc.connect();
 
   ref.onDispose(() => Future.microtask(rpc.disconnect));
@@ -30,7 +28,5 @@ final pendingTxsProvider = FutureProvider.autoDispose((ref) async {
     includeOrphanPool: false,
   );
 
-  return pendingTxs
-      .expand((entries) => entries.sending.map((e) => e.transaction))
-      .toSet();
+  return pendingTxs.expand((entries) => entries.sending.map((e) => e.transaction)).toSet();
 });

@@ -39,8 +39,7 @@ class TxCacheService {
     final missingIds = <String>{};
     for (final tx in txs) {
       for (final input in tx.inputs) {
-        if (input.previousOutpointAmount != null &&
-            input.previousOutpointAddress != null) {
+        if (input.previousOutpointAmount != null && input.previousOutpointAddress != null) {
           continue;
         }
         final hash = input.previousOutpointHash;
@@ -74,8 +73,7 @@ class TxCacheService {
   Tx _txForApiTx(Transaction apiTx) {
     final inputs = apiTx.inputs.map((input) {
       // use new available input amount and address from apiTx
-      if (input.previousOutpointAmount != null &&
-          input.previousOutpointAddress != null) {
+      if (input.previousOutpointAmount != null && input.previousOutpointAddress != null) {
         return TxInputData(
           address: input.previousOutpointAddress!,
           amount: input.previousOutpointAmount!,
@@ -118,16 +116,14 @@ class TxCacheService {
       return apiTx;
     }
     final cached =
-        memCache[apiTx.transactionId] ??
-        (await txBox.tryGet(apiTx.transactionId))?.apiTx;
+        memCache[apiTx.transactionId] ?? (await txBox.tryGet(apiTx.transactionId))?.apiTx;
     if (cached == null || !cached.isAccepted) {
       return apiTx;
     }
     return apiTx.copyWith(
       isAccepted: true,
       acceptingBlockHash: apiTx.acceptingBlockHash ?? cached.acceptingBlockHash,
-      acceptingBlockBlueScore:
-          apiTx.acceptingBlockBlueScore ?? cached.acceptingBlockBlueScore,
+      acceptingBlockBlueScore: apiTx.acceptingBlockBlueScore ?? cached.acceptingBlockBlueScore,
     );
   }
 
@@ -234,9 +230,7 @@ class TxCacheService {
     final delta = Duration(seconds: 100).inMilliseconds;
     final notFresh = _refreshTimestamp > tx.lastUpdate + 3000;
     final needsRefresh = tx.lastUpdate < tx.apiTx.blockTime + delta;
-    return notFresh &&
-        needsRefresh &&
-        (!tx.apiTx.isAccepted || tx.apiTx.isCoinbase);
+    return notFresh && needsRefresh && (!tx.apiTx.isAccepted || tx.apiTx.isCoinbase);
   }
 
   Future<Iterable<Tx>> getWalletTxsAfter({String? txId, int count = 10}) {
@@ -250,8 +244,7 @@ class TxCacheService {
     final indexes = _txIndex.indexAfter(txId).take(count).toList();
     for (final index in indexes) {
       final tx = await txBox.tryGet(index.txId);
-      if ((tx == null || _needsRefresh(tx)) &&
-          !_fetchingTxIds.contains(index.txId)) {
+      if ((tx == null || _needsRefresh(tx)) && !_fetchingTxIds.contains(index.txId)) {
         missingTxIds[index.txId] = txs.length;
       }
       txs.add(tx);
