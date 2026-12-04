@@ -26,8 +26,10 @@ const kStandardMnemonicLengths = [12, 24];
 
 final _mnemonicProvider = StateProvider.autoDispose((ref) => '');
 
-final _mnemonicIsValidProvider =
-    Provider.autoDispose.family<bool, List<int>>((ref, allowedLengths) {
+final _mnemonicIsValidProvider = Provider.autoDispose.family<bool, List<int>>((
+  ref,
+  allowedLengths,
+) {
   final mnemonic = ref.watch(_mnemonicProvider);
   final trimmed = mnemonic.trim();
   final length = trimmed.split(' ').length;
@@ -36,8 +38,10 @@ final _mnemonicIsValidProvider =
       isValidMnemonic(trimmed, verifyChecksum: false);
 });
 
-final _showInvalidChecksumProvider =
-    Provider.autoDispose.family<bool, List<int>>((ref, allowedLengths) {
+final _showInvalidChecksumProvider = Provider.autoDispose.family<bool, List<int>>((
+  ref,
+  allowedLengths,
+) {
   final mnemonic = ref.watch(_mnemonicProvider).trim();
   final isValid = ref.watch(_mnemonicIsValidProvider(allowedLengths));
   final hasValidChecksum = isValidMnemonic(
@@ -52,8 +56,7 @@ class IntroImportSeed extends HookConsumerWidget {
 
   const IntroImportSeed({super.key, this.isLegacy = false});
 
-  List<int> get allowedLengths =>
-      isLegacy ? kLegacyMnemonicLengths : kStandardMnemonicLengths;
+  List<int> get allowedLengths => isLegacy ? kLegacyMnemonicLengths : kStandardMnemonicLengths;
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -75,7 +78,8 @@ class IntroImportSeed extends HookConsumerWidget {
       final keyboardNotifier = ref.read(keyboardEnabledProvider.notifier);
       final words = next.trim().split(' ');
       final wordsLength = isLegacy ? 12 : 24;
-      keyboardNotifier.state = words.length < wordsLength ||
+      keyboardNotifier.state =
+          words.length < wordsLength ||
           (words.length == wordsLength && !isValidMnemonicWord(words.last));
 
       mnemonicController.text = next;
@@ -95,9 +99,7 @@ class IntroImportSeed extends HookConsumerWidget {
           (word) => !word.startsWith(prefix),
         );
         if (suggestions.length == 1 && suggestions.first == prefix) {
-          ref
-              .read(wordSelectedProvider.notifier)
-              .update((state) => Event(suggestions.first));
+          ref.read(wordSelectedProvider.notifier).update((state) => Event(suggestions.first));
           return;
         }
       }
@@ -109,9 +111,7 @@ class IntroImportSeed extends HookConsumerWidget {
     ref.listen<Event<String>>(wordSelectedProvider, (_, value) {
       final mnemonic = ref.read(_mnemonicProvider.notifier);
       final text = mnemonic.state;
-      final index = value.data.isEmpty
-          ? text.trim().lastIndexOf(' ')
-          : text.lastIndexOf(' ');
+      final index = value.data.isEmpty ? text.trim().lastIndexOf(' ') : text.lastIndexOf(' ');
       final word = value.data.isEmpty ? '' : '${value.data} ';
       mnemonic.state = text.substring(0, index + 1) + word;
 
@@ -133,8 +133,7 @@ class IntroImportSeed extends HookConsumerWidget {
       final data = result!.code!.trim();
       final mData = data.toLowerCase();
       final length = mData.split(' ').length;
-      if (isValidMnemonic(mData, verifyChecksum: false) &&
-          allowedLengths.contains(length)) {
+      if (isValidMnemonic(mData, verifyChecksum: false) && allowedLengths.contains(length)) {
         ref.read(_mnemonicProvider.notifier).state = '$mData ';
         updateFocus(mData.length + 1);
         ref.read(wordPrefixProvider.notifier).update((state) => '');
@@ -156,8 +155,7 @@ class IntroImportSeed extends HookConsumerWidget {
       }
       final text = data.text!.trim().toLowerCase();
       final length = text.split(' ').length;
-      if (isValidMnemonic(text, verifyChecksum: false) &&
-          allowedLengths.contains(length)) {
+      if (isValidMnemonic(text, verifyChecksum: false) && allowedLengths.contains(length)) {
         final mnemonic = ref.read(_mnemonicProvider.notifier);
         mnemonic.state = '$text ';
         updateFocus(text.length + 1);
@@ -211,9 +209,7 @@ class IntroImportSeed extends HookConsumerWidget {
                     mainAxisAlignment: .spaceBetween,
                     children: [
                       const IntroBackButton(),
-                      isLegacy
-                          ? const SizedBox()
-                          : const ImportSeedOptionsButton(),
+                      isLegacy ? const SizedBox() : const ImportSeedOptionsButton(),
                     ],
                   ),
                 ),
@@ -235,9 +231,7 @@ class IntroImportSeed extends HookConsumerWidget {
                   margin: const .only(left: 40, right: 40, top: 15),
                   alignment: .centerLeft,
                   child: Text(
-                    isLegacy
-                        ? l10n.importSecretPhraseHintLegacy
-                        : l10n.importSecretPhraseHintCombo,
+                    isLegacy ? l10n.importSecretPhraseHintLegacy : l10n.importSecretPhraseHintCombo,
                     style: styles.textStyleParagraph,
                     textAlign: .start,
                   ),
@@ -294,8 +288,9 @@ class IntroImportSeed extends HookConsumerWidget {
                           margin: const .only(top: 6),
                           child: Text(
                             invalidChecksumText,
-                            style: styles.textStyleParagraphThinPrimary
-                                .copyWith(color: theme.success),
+                            style: styles.textStyleParagraphThinPrimary.copyWith(
+                              color: theme.success,
+                            ),
                             textAlign: .center,
                           ),
                         );

@@ -101,13 +101,11 @@ class PushSyncNotifier extends AutoDisposeNotifier<PushSyncState> {
         _repository.anyPushEnabled;
   }
 
-  bool get _tokenMissing =>
-      _repository.anyPushEnabled && _tokenNotifier.settings.token.isEmpty;
+  bool get _tokenMissing => _repository.anyPushEnabled && _tokenNotifier.settings.token.isEmpty;
 
-  Iterable<PushSettings> get _pendingSettings =>
-      _repository.unsyncedSettings.where(
-        (settings) => _rejectedSettings[settings.accountId] != settings,
-      );
+  Iterable<PushSettings> get _pendingSettings => _repository.unsyncedSettings.where(
+    (settings) => _rejectedSettings[settings.accountId] != settings,
+  );
 
   Future<void> _publishToken() async {
     if (!_tokenPending) return;
@@ -189,9 +187,7 @@ class PushSyncNotifier extends AutoDisposeNotifier<PushSyncState> {
 
     if (_tokenMissing || _tokenPending || _pendingSettings.isNotEmpty) {
       _retryTimer = Timer(_retryDelay, sync);
-      _retryDelay = _retryDelay * 2 < _kMaxRetryDelay
-          ? _retryDelay * 2
-          : _kMaxRetryDelay;
+      _retryDelay = _retryDelay * 2 < _kMaxRetryDelay ? _retryDelay * 2 : _kMaxRetryDelay;
       _emit(.waitingToRetry);
     } else {
       _retryDelay = _kMinRetryDelay;

@@ -7,6 +7,5 @@ part 'wallet_settings_types.g.dart';
 sealed class WalletSettings with _$WalletSettings {
   const factory WalletSettings() = _WalletSettings;
 
-  factory WalletSettings.fromJson(Map<String, dynamic> json) =>
-      _$WalletSettingsFromJson(json);
+  factory WalletSettings.fromJson(Map<String, dynamic> json) => _$WalletSettingsFromJson(json);
 }

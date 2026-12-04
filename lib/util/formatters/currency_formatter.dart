@@ -19,8 +19,7 @@ class CurrencyFormatter extends TextInputFormatter {
   final symbols = <String>{};
 
   Decimal? tryParse(String text) {
-    final canonical = text.replaceAll(groupSeparator, '')
-      ..replaceAll(decimalSeparator, '.');
+    final canonical = text.replaceAll(groupSeparator, '')..replaceAll(decimalSeparator, '.');
     return .tryParse(canonical);
   }
 
@@ -53,11 +52,9 @@ class CurrencyFormatter extends TextInputFormatter {
     final inputSymbols = workingText.split('');
     if (!symbols.containsAll(inputSymbols)) {
       if (decimalSeparator == ',' && workingText.endsWith('.')) {
-        workingText =
-            workingText.replaceRange(workingText.length - 1, null, ',');
+        workingText = workingText.replaceRange(workingText.length - 1, null, ',');
       } else if (decimalSeparator == '.' && workingText.endsWith(',')) {
-        workingText =
-            workingText.replaceRange(workingText.length - 1, null, '.');
+        workingText = workingText.replaceRange(workingText.length - 1, null, '.');
       } else {
         return oldValue;
       }
@@ -65,7 +62,8 @@ class CurrencyFormatter extends TextInputFormatter {
 
     // Workaround for iOS Number Keyboard missmatch
     if (workingText.endsWith(groupSeparator)) {
-      workingText = workingText.substring(
+      workingText =
+          workingText.substring(
             0,
             workingText.length - groupSeparator.length,
           ) +
@@ -87,8 +85,7 @@ class CurrencyFormatter extends TextInputFormatter {
       return oldValue;
     }
 
-    final value =
-        Decimal.tryParse(workingText.replaceAll(decimalSeparator, '.'));
+    final value = Decimal.tryParse(workingText.replaceAll(decimalSeparator, '.'));
     if (value != null && value > maxAmount) {
       return oldValue;
     }
@@ -103,7 +100,8 @@ class CurrencyFormatter extends TextInputFormatter {
       );
     }
 
-    final newText = _formatNumber(splitStr[0]) +
+    final newText =
+        _formatNumber(splitStr[0]) +
         decimalSeparator +
         splitStr[1].substring(0, min(splitStr[1].length, maxDecimalDigits));
 

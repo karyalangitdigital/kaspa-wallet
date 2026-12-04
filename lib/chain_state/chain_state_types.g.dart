@@ -13,9 +13,7 @@ _ChainState _$ChainStateFromJson(Map json) => _ChainState(
   ),
 );
 
-Map<String, dynamic> _$ChainStateToJson(_ChainState instance) =>
-    <String, dynamic>{
-      'virtualDaaScore': instance.virtualDaaScore.toString(),
-      'virtualSelectedParentBlueScore': instance.virtualSelectedParentBlueScore
-          .toString(),
-    };
+Map<String, dynamic> _$ChainStateToJson(_ChainState instance) => <String, dynamic>{
+  'virtualDaaScore': instance.virtualDaaScore.toString(),
+  'virtualSelectedParentBlueScore': instance.virtualSelectedParentBlueScore.toString(),
+};

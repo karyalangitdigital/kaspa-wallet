@@ -23,8 +23,7 @@ class IndexableSkipList<K, V> {
 
   int _length = 0;
 
-  IndexableSkipList(this._comparator, [Random? random])
-    : _random = random ?? Random();
+  IndexableSkipList(this._comparator, [Random? random]) : _random = random ?? Random();
 
   int get length => _length;
 
@@ -136,9 +135,7 @@ class IndexableSkipList<K, V> {
       }
     }
 
-    if (node.level == _height - 1 &&
-        _height > 1 &&
-        _head.next[node.level] == null) {
+    if (node.level == _height - 1 && _height > 1 && _head.next[node.level] == null) {
       _height--;
     }
 

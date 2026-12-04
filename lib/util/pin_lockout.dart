@@ -4,6 +4,10 @@ import 'package:intl/intl.dart';
 
 import 'vault.dart';
 
+/// Failed PIN attempts tolerated before the lock screen starts enforcing a
+/// cooldown. Shared with [PinScreen] so the two cannot drift apart.
+const int kMaxPinAttempts = 5;
+
 class PinLockout {
   static const _pin_attempts = 'fkaspium_pin_attempts';
   static const _pin_lock_until = 'fkaspium_lock_duraton';
@@ -11,8 +15,7 @@ class PinLockout {
   final Vault vault;
   PinLockout(this.vault);
 
-  Future<int> getUnlockAttempts() async =>
-      int.tryParse(await vault.get(_pin_attempts) ?? '0') ?? 0;
+  Future<int> getUnlockAttempts() async => int.tryParse(await vault.get(_pin_attempts) ?? '0') ?? 0;
 
   Future<int> incrementUnlockAttempts() async {
     final lockAtempts = await getUnlockAttempts() + 1;
@@ -26,19 +29,22 @@ class PinLockout {
   }
 
   Future<bool> shouldLock() async {
-    final lockedUntil = await vault.get(_pin_lock_until);
-    final unlockAttempts = await getUnlockAttempts();
-    return lockedUntil != null || unlockAttempts >= 5;
+    final lockUntil = await getLockDate();
+    if (lockUntil == null) {
+      return false;
+    }
+    return lockUntil.isAfter(DateTime.now().toUtc());
   }
 
-  String _getDateString(int minutes) {
-    final duration = Duration(minutes: minutes);
-    final date = DateTime.now().toUtc().add(duration);
-    return DateFormat.yMd().add_jms().format(date);
-  }
+  /// Lockout deadlines are stored as ISO-8601 UTC so they survive locale and
+  /// timezone changes; the previous implementation used a locale-dependent
+  /// `DateFormat` pattern and could fail to parse after the app language
+  /// changed, leaving the user locked out with no countdown.
+  String _getDateString(int minutes) =>
+      DateTime.now().toUtc().add(Duration(minutes: minutes)).toIso8601String();
 
   Future<void> updateLockDate() async {
-    int attempts = await getUnlockAttempts();
+    final attempts = await getUnlockAttempts();
     if (attempts >= 20) {
       // 4+ failed attempts
       await vault.set(
@@ -66,10 +72,19 @@ class PinLockout {
   }
 
   Future<DateTime?> getLockDate() async {
-    String? lockDateStr = await vault.get(_pin_lock_until, defaultValue: null);
+    final lockDateStr = await vault.get(_pin_lock_until, defaultValue: null);
     if (lockDateStr == null) {
       return null;
     }
-    return DateFormat.yMd().add_jms().parseUtc(lockDateStr);
+    final parsed = DateTime.tryParse(lockDateStr);
+    if (parsed != null) {
+      return parsed.toUtc();
+    }
+    // Legacy format written by earlier versions (locale-dependent pattern).
+    try {
+      return DateFormat.yMd().add_jms().parseUtc(lockDateStr);
+    } on FormatException {
+      return null;
+    }
   }
 }

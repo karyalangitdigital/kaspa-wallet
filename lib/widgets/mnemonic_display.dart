@@ -54,9 +54,7 @@ class MnemonicDisplay extends HookConsumerWidget {
                           style: styles.textStyleNumbersOfMnemonic,
                         ),
                         TextSpan(
-                          text: isObscured.value && obscured
-                              ? '•' * 6
-                              : wordList[wordIndex],
+                          text: isObscured.value && obscured ? '•' * 6 : wordList[wordIndex],
                           style: styles.textStyleMnemonic,
                         ),
                       ],
@@ -84,41 +82,47 @@ class MnemonicDisplay extends HookConsumerWidget {
       return rows;
     }
 
-    return Column(children: [
-      GestureDetector(
-        behavior: .opaque,
-        onTap: () {
-          if (obscured) {
-            isObscured.value = !isObscured.value;
-          }
-        },
-        child: Column(children: [
-          Container(
-            margin: .only(top: 15),
-            child: Column(
-              children: buildMnemonicRows(wordList.length ~/ 3),
-            ),
-          ),
-          // Tap to reveal or hide
-          if (obscured)
-            Consumer(builder: (context, ref, _) {
-              final styles = ref.watch(stylesProvider);
-              final l10n = l10nOf(context);
-
-              final text = isObscured.value ? l10n.tapToReveal : l10n.tapToHide;
-              return Container(
-                margin: EdgeInsetsDirectional.only(top: 8),
-                child: FittedBox(
-                  fit: .scaleDown,
-                  child: Text(
-                    text,
-                    style: styles.textStyleParagraphThinPrimary,
-                  ),
+    return Column(
+      children: [
+        GestureDetector(
+          behavior: .opaque,
+          onTap: () {
+            if (obscured) {
+              isObscured.value = !isObscured.value;
+            }
+          },
+          child: Column(
+            children: [
+              Container(
+                margin: .only(top: 15),
+                child: Column(
+                  children: buildMnemonicRows(wordList.length ~/ 3),
                 ),
-              );
-            }),
-        ]),
-      ),
-    ]);
+              ),
+              // Tap to reveal or hide
+              if (obscured)
+                Consumer(
+                  builder: (context, ref, _) {
+                    final styles = ref.watch(stylesProvider);
+                    final l10n = l10nOf(context);
+
+                    final text = isObscured.value ? l10n.tapToReveal : l10n.tapToHide;
+                    return Container(
+                      margin: EdgeInsetsDirectional.only(top: 8),
+                      child: FittedBox(
+                        fit: .scaleDown,
+                        child: Text(
+                          text,
+                          style: styles.textStyleParagraphThinPrimary,
+                        ),
+                      ),
+                    );
+                  },
+                ),
+            ],
+          ),
+        ),
+      ],
+    );
   }
 }

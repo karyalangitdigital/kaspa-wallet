@@ -81,14 +81,9 @@ class TransactionNotifier extends SafeChangeNotifier {
 
   Future<void> updatePendingTxs(Iterable<Transaction> pendingTxs) async {
     final mempoolIds = Set.of(pendingTxs.map((tx) => tx.transactionId));
-    final cutoff =
-        DateTime.now().millisecondsSinceEpoch -
-        _mempoolRetention.inMilliseconds;
+    final cutoff = DateTime.now().millisecondsSinceEpoch - _mempoolRetention.inMilliseconds;
     final kept = this.pendingTxs.where(
-      (tx) =>
-          !mempoolIds.contains(tx.id) &&
-          !cache.isWalletTxId(tx.id) &&
-          tx.lastUpdate > cutoff,
+      (tx) => !mempoolIds.contains(tx.id) && !cache.isWalletTxId(tx.id) && tx.lastUpdate > cutoff,
     );
 
     final txs = await cache.txsForApiTxs(pendingTxs);
@@ -97,38 +92,35 @@ class TransactionNotifier extends SafeChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> processAcceptedTxs(Iterable<Transaction> txs) =>
-      _synchronized(() async {
-        try {
-          final cached = <Tx>[];
-          for (final tx in txs) {
-            cached.add(await cache.addWalletTx(tx));
-          }
+  Future<void> processAcceptedTxs(Iterable<Transaction> txs) => _synchronized(() async {
+    try {
+      final cached = <Tx>[];
+      for (final tx in txs) {
+        cached.add(await cache.addWalletTx(tx));
+      }
 
-          syncer.markExplained({
-            for (final tx in cached)
-              for (final input in tx.inputData.nonNulls) input.address,
-            for (final apiTx in txs)
-              for (final output in apiTx.outputs)
-                output.scriptPublicKeyAddress,
-          });
-
-          await _run(() async {
-            loadedTxs = await _loadTxs(count: loadedTxs.length + txs.length);
-            _lastLoadedTxId = loadedTxs.lastOrNull?.id;
-
-            notifyListeners();
-          });
-        } catch (e) {
-          log.e('Failed to process accepted transactions', error: e);
-        }
+      syncer.markExplained({
+        for (final tx in cached)
+          for (final input in tx.inputData.nonNulls) input.address,
+        for (final apiTx in txs)
+          for (final output in apiTx.outputs) output.scriptPublicKeyAddress,
       });
 
-  Future<void> processUnacceptedTxs(Iterable<String> txIds) =>
-      _synchronized(() async {
-        await cache.unacceptTxs(txIds);
-        await reload();
+      await _run(() async {
+        loadedTxs = await _loadTxs(count: loadedTxs.length + txs.length);
+        _lastLoadedTxId = loadedTxs.lastOrNull?.id;
+
+        notifyListeners();
       });
+    } catch (e) {
+      log.e('Failed to process accepted transactions', error: e);
+    }
+  });
+
+  Future<void> processUnacceptedTxs(Iterable<String> txIds) => _synchronized(() async {
+    await cache.unacceptTxs(txIds);
+    await reload();
+  });
 
   Future<void> fetchNewTxsForAddresses(Iterable<String> addresses) async {
     syncer.scheduleFetch(addresses);
@@ -199,28 +191,27 @@ class TransactionNotifier extends SafeChangeNotifier {
     return active.toIList();
   }
 
-  Future<void> checkForMissingTxs(Iterable<String> txIds) =>
-      _synchronized(() async {
-        if (txIds.isEmpty) return;
+  Future<void> checkForMissingTxs(Iterable<String> txIds) => _synchronized(() async {
+    if (txIds.isEmpty) return;
 
-        final unresolved = <String>{};
-        for (final txId in txIds) {
-          if (!cache.isWalletTxId(txId)) continue;
+    final unresolved = <String>{};
+    for (final txId in txIds) {
+      if (!cache.isWalletTxId(txId)) continue;
 
-          final tx = await cache.txBox.tryGet(txId);
-          if (tx == null || !tx.isAccepted) unresolved.add(txId);
-        }
+      final tx = await cache.txBox.tryGet(txId);
+      if (tx == null || !tx.isAccepted) unresolved.add(txId);
+    }
 
-        final cached = await cache.cacheMissingWalletTxs(txIds);
+    final cached = await cache.cacheMissingWalletTxs(txIds);
 
-        var refreshed = const <Tx>[];
-        if (unresolved.isNotEmpty) {
-          final txs = await api.getTxsWithIds(unresolved);
-          if (txs.isNotEmpty) refreshed = await cache.cacheWalletTxs(txs);
-        }
+    var refreshed = const <Tx>[];
+    if (unresolved.isNotEmpty) {
+      final txs = await api.getTxsWithIds(unresolved);
+      if (txs.isNotEmpty) refreshed = await cache.cacheWalletTxs(txs);
+    }
 
-        if (cached.isEmpty && refreshed.isEmpty) return;
+    if (cached.isEmpty && refreshed.isEmpty) return;
 
-        await reload();
-      });
+    await reload();
+  });
 }

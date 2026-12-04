@@ -153,9 +153,7 @@ class _SendSheetState extends ConsumerState<SendSheet> {
         );
         if (_addressController.text.startsWith("@")) {
           setState(() {
-            _contacts = ref
-                .read(contactsProvider)
-                .getContactsWithNameLike(_addressController.text);
+            _contacts = ref.read(contactsProvider).getContactsWithNameLike(_addressController.text);
           });
         }
       } else {
@@ -615,411 +613,413 @@ class _SendSheetState extends ConsumerState<SendSheet> {
   }
 
   Widget getEnterAmountContainer() {
-    return HookConsumer(builder: (context, ref, _) {
-      final theme = ref.watch(themeProvider);
-      final styles = ref.watch(stylesProvider);
-      final l10n = l10nOf(context);
+    return HookConsumer(
+      builder: (context, ref, _) {
+        final theme = ref.watch(themeProvider);
+        final styles = ref.watch(stylesProvider);
+        final l10n = l10nOf(context);
 
-      final kaspaFormatter = ref.watch(kaspaFormatterProvider);
-      final fiatFormatter = ref.watch(fiatFormatterProvider);
-      final maxSend = ref.watch(maxSendProvider);
-      final isMaxSend = amountRaw == maxSend.raw || maxSend.raw == .zero;
+        final kaspaFormatter = ref.watch(kaspaFormatterProvider);
+        final fiatFormatter = ref.watch(fiatFormatterProvider);
+        final maxSend = ref.watch(maxSendProvider);
+        final isMaxSend = amountRaw == maxSend.raw || maxSend.raw == .zero;
 
-      final amount = Amount.raw(amountRaw ?? .zero);
+        final amount = Amount.raw(amountRaw ?? .zero);
 
-      final fiatMode = ref.watch(fiatModeProvider);
+        final fiatMode = ref.watch(fiatModeProvider);
 
-      final hintText = (fiatMode ? l10n.enterFiatValue : l10n.enterAmount);
+        final hintText = (fiatMode ? l10n.enterFiatValue : l10n.enterAmount);
 
-      useEffect(() {
-        if (amountRaw != null) {
-          _amountController.text = switch (fiatMode) {
-            true => ref.read(fiatForAmountProvider(amount)),
-            false => NumberUtil.textFieldFormatedAmount(amount),
-          };
-        }
-        return null;
-      }, [fiatMode]);
+        useEffect(() {
+          if (amountRaw != null) {
+            _amountController.text = switch (fiatMode) {
+              true => ref.read(fiatForAmountProvider(amount)),
+              false => NumberUtil.textFieldFormatedAmount(amount),
+            };
+          }
+          return null;
+        }, [fiatMode]);
 
-      void onValueChanged(String text) {
-        final value = switch (fiatMode) {
-          true => () {
+        void onValueChanged(String text) {
+          final value = switch (fiatMode) {
+            true => () {
               final price = ref.read(kaspaPriceProvider);
               final fiatValue = fiatFormatter.tryParse(text);
               if (price.price == .zero || fiatValue == null) {
                 return null;
               }
-              return (fiatValue / price.price)
-                  .toDecimal(scaleOnInfinitePrecision: 8);
+              return (fiatValue / price.price).toDecimal(scaleOnInfinitePrecision: 8);
             }(),
-          false => kaspaFormatter.tryParse(text),
-        };
+            false => kaspaFormatter.tryParse(text),
+          };
 
-        if (value == null) {
-          setState(() => amountRaw = null);
-          return;
-        }
-        amountRaw = Amount.value(value).raw;
-        // Always reset the error message to be less annoying
-        setState(() => _amountValidationText = '');
-      }
-
-      void onMaxPressed() {
-        if (isMaxSend) {
-          return;
-        }
-
-        setState(() => amountRaw = maxSend.raw);
-
-        _amountController.text = switch (fiatMode) {
-          true => ref.read(fiatForAmountProvider(maxSend)),
-          false => NumberUtil.textFieldFormatedAmount(maxSend),
-        };
-
-        if (_addressController.text.isEmpty) {
-          _addressController.selection = TextSelection.fromPosition(
-            TextPosition(offset: _addressController.text.length),
-          );
-          _addressFocusNode.requestFocus();
-        } else {
-          _amountFocusNode.unfocus();
-        }
-      }
-
-      return FiatValueContainer(
-        amount: amount,
-        showAmount: fiatMode,
-        child: AppTextField(
-          focusNode: _amountFocusNode,
-          controller: _amountController,
-          topMargin: 15,
-          cursorColor: theme.primary,
-          style: styles.textStyleParagraphPrimary,
-          inputFormatters: [fiatMode ? fiatFormatter : kaspaFormatter],
-          onChanged: onValueChanged,
-          textInputAction: .done,
-          maxLines: null,
-          autocorrect: false,
-          hintText: _amountHint ?? hintText,
-          prefixButton: TextFieldButton(
-            widget: FiatModeIcon(fiatMode: fiatMode),
-            onPressed: () {
-              final notifier = ref.read(fiatModeProvider.notifier);
-              notifier.update((state) => !state);
-            },
-          ),
-          suffixButton: TextFieldButton(
-            icon: AppIcons.max,
-            onPressed: onMaxPressed,
-          ),
-          fadeSuffixOnCondition: true,
-          suffixShowFirstCondition: !isMaxSend,
-          keyboardType: const TextInputType.numberWithOptions(decimal: true),
-          textAlign: .center,
-          onSubmitted: (text) {
-            //FocusScope.of(context).unfocus();
-            final prefix = ref.read(addressPrefixProvider);
-            final address = Address.tryParse(
-              _addressController.text,
-              expectedPrefix: prefix,
-            );
-            if (address == null) {
-              FocusScope.of(context).requestFocus(_addressFocusNode);
-            }
-          },
-        ),
-      );
-    });
-  }
-
-  Widget getEnterAddressContainer() {
-    return Consumer(builder: (context, ref, _) {
-      final theme = ref.watch(themeProvider);
-      final l10n = l10nOf(context);
-      final styles = ref.watch(stylesProvider);
-
-      return AppTextField(
-        topMargin: 124,
-        padding: _addressValidAndUnfocused
-            ? .symmetric(horizontal: 25, vertical: 15)
-            : .zero,
-        focusNode: _addressFocusNode,
-        controller: _addressController,
-        cursorColor: theme.primary,
-        inputFormatters: [
-          _isContact
-              ? LengthLimitingTextInputFormatter(20)
-              : LengthLimitingTextInputFormatter(74),
-        ],
-        textInputAction: .done,
-        maxLines: null,
-        autocorrect: false,
-        hintText: _addressHint ?? l10n.enterAddress,
-        prefixButton: TextFieldButton(
-          icon: AppIcons.at,
-          onPressed: () {
-            if (_contactButtonVisible && _contacts.isEmpty) {
-              // Show menu
-              FocusScope.of(context).requestFocus(_addressFocusNode);
-              if (_addressController.text.isEmpty) {
-                _addressController.text = "@";
-                _addressController.selection = TextSelection.fromPosition(
-                    TextPosition(offset: _addressController.text.length));
-              }
-              setState(() {
-                _contacts = ref.read(contactsProvider).contacts;
-              });
-            }
-          },
-        ),
-        fadePrefixOnCondition: true,
-        prefixShowFirstCondition:
-            _contactButtonVisible && _contacts.isEmpty,
-        suffixButton: TextFieldButton(
-          icon: AppIcons.paste,
-          onPressed: () {
-            if (!_pasteButtonVisible) {
-              return;
-            }
-            Clipboard.getData("text/plain").then((ClipboardData? data) {
-              if (data == null || data.text == null) {
-                return;
-              }
-              final prefix = ref.read(addressPrefixProvider);
-              final address = Address.tryParse(
-                data.text!,
-                expectedPrefix: prefix,
-              );
-              if (address != null) {
-                final contacts = ref.read(contactsProvider);
-                final contact = contacts.getContactWithAddress(
-                  address.encoded,
-                  includeLabels: true,
-                );
-                if (contact == null) {
-                  setState(() {
-                    _isContact = false;
-                    _addressValidationText = "";
-                    _sendAddressStyle = .TEXT90;
-                    _pasteButtonVisible = false;
-                    _contactButtonVisible = false;
-                  });
-                  _addressController.text = address.encoded;
-                  _addressFocusNode.unfocus();
-                  _noteFocusNode.unfocus();
-                  setState(() {
-                    _addressValidAndUnfocused = true;
-                  });
-                } else {
-                  // Is a contact
-                  setState(() {
-                    _isContact = true;
-                    _addressValidationText = "";
-                    _sendAddressStyle = .PRIMARY;
-                    _pasteButtonVisible = false;
-                    _contactButtonVisible = false;
-                  });
-                  _addressController.text = contact.name;
-                }
-              }
-            });
-          },
-        ),
-        fadeSuffixOnCondition: true,
-        suffixShowFirstCondition: _pasteButtonVisible,
-        style: _sendAddressStyle == .TEXT60
-            ? styles.textStyleAddressText60
-            : _sendAddressStyle == .TEXT90
-                ? styles.textStyleAddressText90
-                : styles.textStyleAddressPrimary,
-        onChanged: (text) {
-          if (text.isNotEmpty) {
-            setState(() {
-              _contactButtonVisible = false;
-            });
-          } else {
-            setState(() {
-              _contactButtonVisible = true;
-            });
+          if (value == null) {
+            setState(() => amountRaw = null);
+            return;
           }
-          bool isContact = text.startsWith("@");
-          // Switch to contact mode if starts with @
-          if (isContact) {
-            setState(() {
-              _isContact = true;
-            });
-            final contacts = ref.read(contactsProvider);
-            final matchedList = contacts.getContactsWithNameLike(text);
-            setState(() => _contacts = matchedList);
-          } else {
-            setState(() {
-              _isContact = false;
-              _contacts = [];
-            });
-          }
+          amountRaw = Amount.value(value).raw;
           // Always reset the error message to be less annoying
-          setState(() {
-            _addressValidationText = '';
-          });
-          final prefix = ref.read(addressPrefixProvider);
-          if (!isContact &&
-              Address.tryParse(text, expectedPrefix: prefix) != null) {
-            FocusManager.instance.primaryFocus?.unfocus();
+          setState(() => _amountValidationText = '');
+        }
 
-            setState(() {
-              _sendAddressStyle = .TEXT90;
-              _addressValidationText = '';
-              _pasteButtonVisible = false;
-            });
-          } else if (!isContact) {
-            setState(() {
-              _sendAddressStyle = .TEXT60;
-              _pasteButtonVisible = true;
-            });
-          } else {
-            final contact = ref.read(contactsProvider).getContactWithName(text);
-            if (contact == null) {
-              setState(() {
-                _sendAddressStyle = .TEXT60;
-              });
-            } else {
-              setState(() {
-                _pasteButtonVisible = false;
-                _sendAddressStyle = .PRIMARY;
-              });
-            }
+        void onMaxPressed() {
+          if (isMaxSend) {
+            return;
           }
-        },
-        overrideTextFieldWidget: hasUri
-            ? AddressThreeLineText(
-                address: widget.uri!.address.encoded,
-              )
-            : _addressValidAndUnfocused
-                ? GestureDetector(
-                    onTap: () {
-                      setState(() => _addressValidAndUnfocused = false);
-                      Future.delayed(Duration(milliseconds: 50), () {
-                        if (!context.mounted) return;
-                        FocusScope.of(context).requestFocus(_addressFocusNode);
-                      });
-                    },
-                    child: AddressThreeLineText(
-                      address: _addressController.text,
-                    ),
-                  )
-                : null,
-      );
-    });
-  }
 
-  Widget getEnterNoteContainer() {
-    return Consumer(builder: (context, ref, _) {
-      final theme = ref.watch(themeProvider);
-      final styles = ref.watch(stylesProvider);
-      final l10n = l10nOf(context);
+          setState(() => amountRaw = maxSend.raw);
 
-      return Stack(
-        alignment: .bottomCenter,
-        children: [
-          AppTextField(
-            padding: _noteValidAndUnfocused
-                ? const .symmetric(horizontal: 25, vertical: 15)
-                : .zero,
-            focusNode: _noteFocusNode,
-            controller: _noteController,
+          _amountController.text = switch (fiatMode) {
+            true => ref.read(fiatForAmountProvider(maxSend)),
+            false => NumberUtil.textFieldFormatedAmount(maxSend),
+          };
+
+          if (_addressController.text.isEmpty) {
+            _addressController.selection = TextSelection.fromPosition(
+              TextPosition(offset: _addressController.text.length),
+            );
+            _addressFocusNode.requestFocus();
+          } else {
+            _amountFocusNode.unfocus();
+          }
+        }
+
+        return FiatValueContainer(
+          amount: amount,
+          showAmount: fiatMode,
+          child: AppTextField(
+            focusNode: _amountFocusNode,
+            controller: _amountController,
+            topMargin: 15,
             cursorColor: theme.primary,
             style: styles.textStyleParagraphPrimary,
-            inputFormatters: [
-              LengthLimitingTextInputFormatter(120),
-            ],
+            inputFormatters: [fiatMode ? fiatFormatter : kaspaFormatter],
+            onChanged: onValueChanged,
             textInputAction: .done,
             maxLines: null,
             autocorrect: false,
-            hintText: _noteHint ?? l10n.enterNote,
-            // prefixButton: TextFieldButton(
-            //   icon: AppIcons.scan,
-            //   onPressed: () async {
-            //     FocusManager.instance.primaryFocus?.unfocus();
-
-            //     final qr = await UserDataUtil.scanQrCode(context);
-            //     final data = qr?.code;
-            //     if (data == null) {
-            //       return;
-            //     }
-
-            //     _noteController.text = data;
-            //     _notePasteButtonVisible = false;
-            //     _noteQrButtonVisible = false;
-
-            //     setState(() => _noteValidAndUnfocused = true);
-            //   },
-            // ),
-            fadePrefixOnCondition: true,
-            prefixShowFirstCondition: _noteQrButtonVisible,
-            suffixButton: TextFieldButton(
-              icon: AppIcons.paste,
+            hintText: _amountHint ?? hintText,
+            prefixButton: TextFieldButton(
+              widget: FiatModeIcon(fiatMode: fiatMode),
               onPressed: () {
-                if (!_notePasteButtonVisible) {
-                  return;
-                }
-
-                Clipboard.getData("text/plain").then((ClipboardData? data) {
-                  final text = data?.text;
-                  if (text == null || text.isEmpty) {
-                    return;
-                  }
-                  FocusManager.instance.primaryFocus?.unfocus();
-                  _noteController.text = text;
-                  _notePasteButtonVisible = false;
-                  _noteQrButtonVisible = false;
-
-                  setState(() => _noteValidAndUnfocused = true);
-                });
+                final notifier = ref.read(fiatModeProvider.notifier);
+                notifier.update((state) => !state);
               },
             ),
+            suffixButton: TextFieldButton(
+              icon: AppIcons.max,
+              onPressed: onMaxPressed,
+            ),
             fadeSuffixOnCondition: true,
-            suffixShowFirstCondition: _notePasteButtonVisible,
-            onChanged: (text) {
-              if (text.isNotEmpty) {
+            suffixShowFirstCondition: !isMaxSend,
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            textAlign: .center,
+            onSubmitted: (text) {
+              //FocusScope.of(context).unfocus();
+              final prefix = ref.read(addressPrefixProvider);
+              final address = Address.tryParse(
+                _addressController.text,
+                expectedPrefix: prefix,
+              );
+              if (address == null) {
+                FocusScope.of(context).requestFocus(_addressFocusNode);
+              }
+            },
+          ),
+        );
+      },
+    );
+  }
+
+  Widget getEnterAddressContainer() {
+    return Consumer(
+      builder: (context, ref, _) {
+        final theme = ref.watch(themeProvider);
+        final l10n = l10nOf(context);
+        final styles = ref.watch(stylesProvider);
+
+        return AppTextField(
+          topMargin: 124,
+          padding: _addressValidAndUnfocused ? .symmetric(horizontal: 25, vertical: 15) : .zero,
+          focusNode: _addressFocusNode,
+          controller: _addressController,
+          cursorColor: theme.primary,
+          inputFormatters: [
+            _isContact
+                ? LengthLimitingTextInputFormatter(20)
+                : LengthLimitingTextInputFormatter(74),
+          ],
+          textInputAction: .done,
+          maxLines: null,
+          autocorrect: false,
+          hintText: _addressHint ?? l10n.enterAddress,
+          prefixButton: TextFieldButton(
+            icon: AppIcons.at,
+            onPressed: () {
+              if (_contactButtonVisible && _contacts.isEmpty) {
+                // Show menu
+                FocusScope.of(context).requestFocus(_addressFocusNode);
+                if (_addressController.text.isEmpty) {
+                  _addressController.text = "@";
+                  _addressController.selection = TextSelection.fromPosition(
+                    TextPosition(offset: _addressController.text.length),
+                  );
+                }
                 setState(() {
-                  _noteQrButtonVisible = false;
-                  _notePasteButtonVisible = false;
-                });
-              } else {
-                setState(() {
-                  _noteQrButtonVisible = true;
-                  _notePasteButtonVisible = true;
+                  _contacts = ref.read(contactsProvider).contacts;
                 });
               }
             },
-            overrideTextFieldWidget: _noteValidAndUnfocused
-                ? GestureDetector(
-                    onTap: () {
-                      setState(() => _noteValidAndUnfocused = false);
-                      Future.delayed(Duration(milliseconds: 50), () {
-                        if (!context.mounted) return;
-                        FocusScope.of(context).requestFocus(_noteFocusNode);
-                      });
-                    },
-                    child: Text(
-                      _noteController.text,
-                      style: styles.textStyleParagraphPrimary,
-                    ),
-                  )
-                : null,
           ),
-          Visibility(
-            visible: _noteHint == null && _noteController.text.isEmpty,
+          fadePrefixOnCondition: true,
+          prefixShowFirstCondition: _contactButtonVisible && _contacts.isEmpty,
+          suffixButton: TextFieldButton(
+            icon: AppIcons.paste,
+            onPressed: () {
+              if (!_pasteButtonVisible) {
+                return;
+              }
+              Clipboard.getData("text/plain").then((ClipboardData? data) {
+                if (data == null || data.text == null) {
+                  return;
+                }
+                final prefix = ref.read(addressPrefixProvider);
+                final address = Address.tryParse(
+                  data.text!,
+                  expectedPrefix: prefix,
+                );
+                if (address != null) {
+                  final contacts = ref.read(contactsProvider);
+                  final contact = contacts.getContactWithAddress(
+                    address.encoded,
+                    includeLabels: true,
+                  );
+                  if (contact == null) {
+                    setState(() {
+                      _isContact = false;
+                      _addressValidationText = "";
+                      _sendAddressStyle = .TEXT90;
+                      _pasteButtonVisible = false;
+                      _contactButtonVisible = false;
+                    });
+                    _addressController.text = address.encoded;
+                    _addressFocusNode.unfocus();
+                    _noteFocusNode.unfocus();
+                    setState(() {
+                      _addressValidAndUnfocused = true;
+                    });
+                  } else {
+                    // Is a contact
+                    setState(() {
+                      _isContact = true;
+                      _addressValidationText = "";
+                      _sendAddressStyle = .PRIMARY;
+                      _pasteButtonVisible = false;
+                      _contactButtonVisible = false;
+                    });
+                    _addressController.text = contact.name;
+                  }
+                }
+              });
+            },
+          ),
+          fadeSuffixOnCondition: true,
+          suffixShowFirstCondition: _pasteButtonVisible,
+          style: _sendAddressStyle == .TEXT60
+              ? styles.textStyleAddressText60
+              : _sendAddressStyle == .TEXT90
+              ? styles.textStyleAddressText90
+              : styles.textStyleAddressPrimary,
+          onChanged: (text) {
+            if (text.isNotEmpty) {
+              setState(() {
+                _contactButtonVisible = false;
+              });
+            } else {
+              setState(() {
+                _contactButtonVisible = true;
+              });
+            }
+            bool isContact = text.startsWith("@");
+            // Switch to contact mode if starts with @
+            if (isContact) {
+              setState(() {
+                _isContact = true;
+              });
+              final contacts = ref.read(contactsProvider);
+              final matchedList = contacts.getContactsWithNameLike(text);
+              setState(() => _contacts = matchedList);
+            } else {
+              setState(() {
+                _isContact = false;
+                _contacts = [];
+              });
+            }
+            // Always reset the error message to be less annoying
+            setState(() {
+              _addressValidationText = '';
+            });
+            final prefix = ref.read(addressPrefixProvider);
+            if (!isContact && Address.tryParse(text, expectedPrefix: prefix) != null) {
+              FocusManager.instance.primaryFocus?.unfocus();
+
+              setState(() {
+                _sendAddressStyle = .TEXT90;
+                _addressValidationText = '';
+                _pasteButtonVisible = false;
+              });
+            } else if (!isContact) {
+              setState(() {
+                _sendAddressStyle = .TEXT60;
+                _pasteButtonVisible = true;
+              });
+            } else {
+              final contact = ref.read(contactsProvider).getContactWithName(text);
+              if (contact == null) {
+                setState(() {
+                  _sendAddressStyle = .TEXT60;
+                });
+              } else {
+                setState(() {
+                  _pasteButtonVisible = false;
+                  _sendAddressStyle = .PRIMARY;
+                });
+              }
+            }
+          },
+          overrideTextFieldWidget: hasUri
+              ? AddressThreeLineText(
+                  address: widget.uri!.address.encoded,
+                )
+              : _addressValidAndUnfocused
+              ? GestureDetector(
+                  onTap: () {
+                    setState(() => _addressValidAndUnfocused = false);
+                    Future.delayed(Duration(milliseconds: 50), () {
+                      if (!context.mounted) return;
+                      FocusScope.of(context).requestFocus(_addressFocusNode);
+                    });
+                  },
+                  child: AddressThreeLineText(
+                    address: _addressController.text,
+                  ),
+                )
+              : null,
+        );
+      },
+    );
+  }
+
+  Widget getEnterNoteContainer() {
+    return Consumer(
+      builder: (context, ref, _) {
+        final theme = ref.watch(themeProvider);
+        final styles = ref.watch(stylesProvider);
+        final l10n = l10nOf(context);
+
+        return Stack(
+          alignment: .bottomCenter,
+          children: [
+            AppTextField(
+              padding: _noteValidAndUnfocused
+                  ? const .symmetric(horizontal: 25, vertical: 15)
+                  : .zero,
+              focusNode: _noteFocusNode,
+              controller: _noteController,
+              cursorColor: theme.primary,
+              style: styles.textStyleParagraphPrimary,
+              inputFormatters: [
+                LengthLimitingTextInputFormatter(120),
+              ],
+              textInputAction: .done,
+              maxLines: null,
+              autocorrect: false,
+              hintText: _noteHint ?? l10n.enterNote,
+              // prefixButton: TextFieldButton(
+              //   icon: AppIcons.scan,
+              //   onPressed: () async {
+              //     FocusManager.instance.primaryFocus?.unfocus();
+
+              //     final qr = await UserDataUtil.scanQrCode(context);
+              //     final data = qr?.code;
+              //     if (data == null) {
+              //       return;
+              //     }
+
+              //     _noteController.text = data;
+              //     _notePasteButtonVisible = false;
+              //     _noteQrButtonVisible = false;
+
+              //     setState(() => _noteValidAndUnfocused = true);
+              //   },
+              // ),
+              fadePrefixOnCondition: true,
+              prefixShowFirstCondition: _noteQrButtonVisible,
+              suffixButton: TextFieldButton(
+                icon: AppIcons.paste,
+                onPressed: () {
+                  if (!_notePasteButtonVisible) {
+                    return;
+                  }
+
+                  Clipboard.getData("text/plain").then((ClipboardData? data) {
+                    final text = data?.text;
+                    if (text == null || text.isEmpty) {
+                      return;
+                    }
+                    FocusManager.instance.primaryFocus?.unfocus();
+                    _noteController.text = text;
+                    _notePasteButtonVisible = false;
+                    _noteQrButtonVisible = false;
+
+                    setState(() => _noteValidAndUnfocused = true);
+                  });
+                },
+              ),
+              fadeSuffixOnCondition: true,
+              suffixShowFirstCondition: _notePasteButtonVisible,
+              onChanged: (text) {
+                if (text.isNotEmpty) {
+                  setState(() {
+                    _noteQrButtonVisible = false;
+                    _notePasteButtonVisible = false;
+                  });
+                } else {
+                  setState(() {
+                    _noteQrButtonVisible = true;
+                    _notePasteButtonVisible = true;
+                  });
+                }
+              },
+              overrideTextFieldWidget: _noteValidAndUnfocused
+                  ? GestureDetector(
+                      onTap: () {
+                        setState(() => _noteValidAndUnfocused = false);
+                        Future.delayed(Duration(milliseconds: 50), () {
+                          if (!context.mounted) return;
+                          FocusScope.of(context).requestFocus(_noteFocusNode);
+                        });
+                      },
+                      child: Text(
+                        _noteController.text,
+                        style: styles.textStyleParagraphPrimary,
+                      ),
+                    )
+                  : null,
+            ),
+            Visibility(
+              visible: _noteHint == null && _noteController.text.isEmpty,
               child: Text(
                 l10n.optionalLabel,
                 style: styles.textStyleTransactionAmount.copyWith(
                   color: theme.text30,
                   fontWeight: .w100,
+                ),
               ),
             ),
-          ),
-        ],
-      );
-    });
+          ],
+        );
+      },
+    );
   }
 }

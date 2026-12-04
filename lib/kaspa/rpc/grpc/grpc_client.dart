@@ -49,8 +49,7 @@ class GrpcClient {
     return switch (payload) {
       .notifyBlockAddedRequest => .blockAddedNotification,
       .notifyUtxosChangedRequest => .utxosChangedNotification,
-      .notifyVirtualDaaScoreChangedRequest =>
-        .virtualDaaScoreChangedNotification,
+      .notifyVirtualDaaScoreChangedRequest => .virtualDaaScoreChangedNotification,
       .notifySinkBlueScoreChangedRequest => .sinkBlueScoreChangedNotification,
       .notifyVirtualChainChangedRequest => .virtualChainChangedNotification,
       _ => throw Exception('Unsuported payload: $payload'),

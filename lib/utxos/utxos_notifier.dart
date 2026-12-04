@@ -6,8 +6,7 @@ import '../database/boxes.dart';
 import '../kaspa/kaspa.dart';
 import '../util/safe_change_notifier.dart';
 
-String _outpointKey(Outpoint outpoint) =>
-    '${outpoint.transactionId}:${outpoint.index}';
+String _outpointKey(Outpoint outpoint) => '${outpoint.transactionId}:${outpoint.index}';
 
 String _utxoKey(Utxo utxo) => _outpointKey(utxo.outpoint);
 
@@ -26,8 +25,7 @@ class UtxosNotifier extends SafeChangeNotifier {
     _utxoList ??= ListSet.of(
       _utxosByAddress.values.flattened,
       sort: true,
-      compare: (a, b) =>
-          b.utxoEntry.blockDaaScore.compareTo(a.utxoEntry.blockDaaScore),
+      compare: (a, b) => b.utxoEntry.blockDaaScore.compareTo(a.utxoEntry.blockDaaScore),
     );
     return _utxoList!;
   }
@@ -56,8 +54,7 @@ class UtxosNotifier extends SafeChangeNotifier {
     return _utxoIds.contains(key);
   }
 
-  Utxo? utxoForOutpoint(Outpoint outpoint) =>
-      _utxoBox.tryGet(_outpointKey(outpoint));
+  Utxo? utxoForOutpoint(Outpoint outpoint) => _utxoBox.tryGet(_outpointKey(outpoint));
 
   Future<void> refreshWithBalances({
     required IMap<String, BigInt> balances,
@@ -108,9 +105,11 @@ class UtxosNotifier extends SafeChangeNotifier {
       }
       if (addSet.isNotEmpty) {
         await _utxoBox.setAll(
-          Map.fromEntries(addSet.map(
-            (utxo) => MapEntry(_utxoKey(utxo), utxo),
-          )),
+          Map.fromEntries(
+            addSet.map(
+              (utxo) => MapEntry(_utxoKey(utxo), utxo),
+            ),
+          ),
         );
         // update id set
         _utxoIds.addAll(addSet.map((utxo) => _utxoKey(utxo)));

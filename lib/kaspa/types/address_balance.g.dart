@@ -11,8 +11,7 @@ _AddressBalance _$AddressBalanceFromJson(Map json) => _AddressBalance(
   balance: BigInt.parse(json['balance'] as String),
 );
 
-Map<String, dynamic> _$AddressBalanceToJson(_AddressBalance instance) =>
-    <String, dynamic>{
-      'address': instance.address,
-      'balance': instance.balance.toString(),
-    };
+Map<String, dynamic> _$AddressBalanceToJson(_AddressBalance instance) => <String, dynamic>{
+  'address': instance.address,
+  'balance': instance.balance.toString(),
+};

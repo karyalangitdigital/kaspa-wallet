@@ -39,18 +39,21 @@ class NoticeDialog extends HookConsumerWidget {
               ),
             ),
             const SizedBox(height: 12),
-            Row(mainAxisAlignment: .start, children: [
-              Checkbox(
-                value: isChecked.value,
-                visualDensity: .compact,
-                checkColor: theme.text,
-                activeColor: theme.primary,
-                onChanged: (value) {
-                  isChecked.value = value!;
-                },
-              ),
-              Text(l10n.dontShowAgain)
-            ]),
+            Row(
+              mainAxisAlignment: .start,
+              children: [
+                Checkbox(
+                  value: isChecked.value,
+                  visualDensity: .compact,
+                  checkColor: theme.text,
+                  activeColor: theme.primary,
+                  onChanged: (value) {
+                    isChecked.value = value!;
+                  },
+                ),
+                Text(l10n.dontShowAgain),
+              ],
+            ),
           ],
         ),
       ),

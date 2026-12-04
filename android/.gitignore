@@ -1,8 +1,7 @@
-gradle-wrapper.jar
+# The Gradle wrapper is committed on purpose so CI and fresh clones use the
+# exact Gradle version pinned in gradle-wrapper.properties.
 /.gradle
 /captures/
-/gradlew
-/gradlew.bat
 /local.properties
 GeneratedPluginRegistrant.java
 .cxx/

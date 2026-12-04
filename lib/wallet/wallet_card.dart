@@ -12,8 +12,7 @@ import '../widgets/dialog.dart';
 import '../widgets/reicon_chevron.dart';
 import 'wallet_types.dart';
 
-final walletItemProvider =
-    Provider<WalletInfo>((ref) => throw UnimplementedError());
+final walletItemProvider = Provider<WalletInfo>((ref) => throw UnimplementedError());
 
 class WalletCard extends ConsumerWidget {
   const WalletCard({super.key});

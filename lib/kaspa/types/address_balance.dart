@@ -11,6 +11,5 @@ sealed class AddressBalance with _$AddressBalance {
     required BigInt balance,
   }) = _AddressBalance;
 
-  factory AddressBalance.fromJson(Map<String, dynamic> json) =>
-      _$AddressBalanceFromJson(json);
+  factory AddressBalance.fromJson(Map<String, dynamic> json) => _$AddressBalanceFromJson(json);
 }

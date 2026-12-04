@@ -7,8 +7,10 @@ const kKasplexSettingsKey = '_kKasplexSettingsKey';
 
 extension KasplexSettingsExtension on SettingsRepository {
   KasplexSettings getKasplexSettings() {
-    return box.tryGet<KasplexSettings>(kKasplexSettingsKey,
-            typeFactory: KasplexSettings.fromJson) ??
+    return box.tryGet<KasplexSettings>(
+          kKasplexSettingsKey,
+          typeFactory: KasplexSettings.fromJson,
+        ) ??
         const KasplexSettings();
   }
 
@@ -20,8 +22,7 @@ extension KasplexSettingsExtension on SettingsRepository {
 class KasplexSettingsNotifier extends StateNotifier<KasplexSettings> {
   final SettingsRepository repository;
 
-  KasplexSettingsNotifier(this.repository)
-      : super(repository.getKasplexSettings());
+  KasplexSettingsNotifier(this.repository) : super(repository.getKasplexSettings());
 
   Future<void> setKrc20Enabled(
     bool krc20Enabled, {

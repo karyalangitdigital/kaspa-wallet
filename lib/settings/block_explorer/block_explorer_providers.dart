@@ -7,9 +7,9 @@ import 'block_explorer_settings.dart';
 
 final blockExplorerSettingsProvider =
     StateNotifierProvider<BlockExplorerNotifier, BlockExplorerSettings>((ref) {
-  final repository = ref.watch(settingsRepositoryProvider);
-  return BlockExplorerNotifier(repository);
-});
+      final repository = ref.watch(settingsRepositoryProvider);
+      return BlockExplorerNotifier(repository);
+    });
 
 final blockExplorerProvider = Provider((ref) {
   final settings = ref.watch(blockExplorerSettingsProvider);

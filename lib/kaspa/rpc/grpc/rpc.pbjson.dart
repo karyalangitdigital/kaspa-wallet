@@ -25,8 +25,8 @@ const RpcNotifyCommand$json = {
 };
 
 /// Descriptor for `RpcNotifyCommand`. Decode as a `google.protobuf.EnumDescriptorProto`.
-final $typed_data.Uint8List rpcNotifyCommandDescriptor = $convert.base64Decode(
-    'ChBScGNOb3RpZnlDb21tYW5kEhAKDE5PVElGWV9TVEFSVBAAEg8KC05PVElGWV9TVE9QEAE=');
+final $typed_data.Uint8List rpcNotifyCommandDescriptor = $convert
+    .base64Decode('ChBScGNOb3RpZnlDb21tYW5kEhAKDE5PVElGWV9TVEFSVBAAEg8KC05PVElGWV9TVE9QEAE=');
 
 @$core.Deprecated('Use rpcDataVerbosityLevelDescriptor instead')
 const RpcDataVerbosityLevel$json = {
@@ -40,9 +40,9 @@ const RpcDataVerbosityLevel$json = {
 };
 
 /// Descriptor for `RpcDataVerbosityLevel`. Decode as a `google.protobuf.EnumDescriptorProto`.
-final $typed_data.Uint8List rpcDataVerbosityLevelDescriptor = $convert.base64Decode(
-    'ChVScGNEYXRhVmVyYm9zaXR5TGV2ZWwSCAoETk9ORRAAEgcKA0xPVxABEggKBEhJR0gQAhIICg'
-    'RGVUxMEAM=');
+final $typed_data.Uint8List rpcDataVerbosityLevelDescriptor = $convert
+    .base64Decode('ChVScGNEYXRhVmVyYm9zaXR5TGV2ZWwSCAoETk9ORRAAEgcKA0xPVxABEggKBEhJR0gQAhIICg'
+        'RGVUxMEAM=');
 
 @$core.Deprecated('Use blockColorDescriptor instead')
 const BlockColor$json = {
@@ -55,8 +55,8 @@ const BlockColor$json = {
 };
 
 /// Descriptor for `BlockColor`. Decode as a `google.protobuf.EnumDescriptorProto`.
-final $typed_data.Uint8List blockColorDescriptor = $convert.base64Decode(
-    'CgpCbG9ja0NvbG9yEgsKB1VOS05PV04QABIICgRCTFVFEAESBwoDUkVEEAI=');
+final $typed_data.Uint8List blockColorDescriptor =
+    $convert.base64Decode('CgpCbG9ja0NvbG9yEgsKB1VOS05PV04QABIICgRCTFVFEAESBwoDUkVEEAI=');
 
 @$core.Deprecated('Use rPCErrorDescriptor instead')
 const RPCError$json = {
@@ -74,14 +74,7 @@ final $typed_data.Uint8List rPCErrorDescriptor =
 const RpcBlock$json = {
   '1': 'RpcBlock',
   '2': [
-    {
-      '1': 'header',
-      '3': 1,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RpcBlockHeader',
-      '10': 'header'
-    },
+    {'1': 'header', '3': 1, '4': 1, '5': 11, '6': '.protowire.RpcBlockHeader', '10': 'header'},
     {
       '1': 'transactions',
       '3': 2,
@@ -102,11 +95,11 @@ const RpcBlock$json = {
 };
 
 /// Descriptor for `RpcBlock`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List rpcBlockDescriptor = $convert.base64Decode(
-    'CghScGNCbG9jaxIxCgZoZWFkZXIYASABKAsyGS5wcm90b3dpcmUuUnBjQmxvY2tIZWFkZXJSBm'
-    'hlYWRlchI9Cgx0cmFuc2FjdGlvbnMYAiADKAsyGS5wcm90b3dpcmUuUnBjVHJhbnNhY3Rpb25S'
-    'DHRyYW5zYWN0aW9ucxJACgt2ZXJib3NlRGF0YRgDIAEoCzIeLnByb3Rvd2lyZS5ScGNCbG9ja1'
-    'ZlcmJvc2VEYXRhUgt2ZXJib3NlRGF0YQ==');
+final $typed_data.Uint8List rpcBlockDescriptor = $convert
+    .base64Decode('CghScGNCbG9jaxIxCgZoZWFkZXIYASABKAsyGS5wcm90b3dpcmUuUnBjQmxvY2tIZWFkZXJSBm'
+        'hlYWRlchI9Cgx0cmFuc2FjdGlvbnMYAiADKAsyGS5wcm90b3dpcmUuUnBjVHJhbnNhY3Rpb25S'
+        'DHRyYW5zYWN0aW9ucxJACgt2ZXJib3NlRGF0YRgDIAEoCzIeLnByb3Rvd2lyZS5ScGNCbG9ja1'
+        'ZlcmJvc2VEYXRhUgt2ZXJib3NlRGF0YQ==');
 
 @$core.Deprecated('Use rpcBlockHeaderDescriptor instead')
 const RpcBlockHeader$json = {
@@ -122,13 +115,7 @@ const RpcBlockHeader$json = {
       '10': 'parents'
     },
     {'1': 'hashMerkleRoot', '3': 3, '4': 1, '5': 9, '10': 'hashMerkleRoot'},
-    {
-      '1': 'acceptedIdMerkleRoot',
-      '3': 4,
-      '4': 1,
-      '5': 9,
-      '10': 'acceptedIdMerkleRoot'
-    },
+    {'1': 'acceptedIdMerkleRoot', '3': 4, '4': 1, '5': 9, '10': 'acceptedIdMerkleRoot'},
     {'1': 'utxoCommitment', '3': 5, '4': 1, '5': 9, '10': 'utxoCommitment'},
     {'1': 'timestamp', '3': 6, '4': 1, '5': 3, '10': 'timestamp'},
     {'1': 'bits', '3': 7, '4': 1, '5': 13, '10': 'bits'},
@@ -142,16 +129,16 @@ const RpcBlockHeader$json = {
 };
 
 /// Descriptor for `RpcBlockHeader`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List rpcBlockHeaderDescriptor = $convert.base64Decode(
-    'Cg5ScGNCbG9ja0hlYWRlchIYCgd2ZXJzaW9uGAEgASgNUgd2ZXJzaW9uEjkKB3BhcmVudHMYDC'
-    'ADKAsyHy5wcm90b3dpcmUuUnBjQmxvY2tMZXZlbFBhcmVudHNSB3BhcmVudHMSJgoOaGFzaE1l'
-    'cmtsZVJvb3QYAyABKAlSDmhhc2hNZXJrbGVSb290EjIKFGFjY2VwdGVkSWRNZXJrbGVSb290GA'
-    'QgASgJUhRhY2NlcHRlZElkTWVya2xlUm9vdBImCg51dHhvQ29tbWl0bWVudBgFIAEoCVIOdXR4'
-    'b0NvbW1pdG1lbnQSHAoJdGltZXN0YW1wGAYgASgDUgl0aW1lc3RhbXASEgoEYml0cxgHIAEoDV'
-    'IEYml0cxIUCgVub25jZRgIIAEoBFIFbm9uY2USGgoIZGFhU2NvcmUYCSABKARSCGRhYVNjb3Jl'
-    'EhoKCGJsdWVXb3JrGAogASgJUghibHVlV29yaxIcCglibHVlU2NvcmUYDSABKARSCWJsdWVTY2'
-    '9yZRIiCgxwcnVuaW5nUG9pbnQYDiABKAlSDHBydW5pbmdQb2ludBISCgRoYXNoGA8gASgJUgRo'
-    'YXNo');
+final $typed_data.Uint8List rpcBlockHeaderDescriptor = $convert
+    .base64Decode('Cg5ScGNCbG9ja0hlYWRlchIYCgd2ZXJzaW9uGAEgASgNUgd2ZXJzaW9uEjkKB3BhcmVudHMYDC'
+        'ADKAsyHy5wcm90b3dpcmUuUnBjQmxvY2tMZXZlbFBhcmVudHNSB3BhcmVudHMSJgoOaGFzaE1l'
+        'cmtsZVJvb3QYAyABKAlSDmhhc2hNZXJrbGVSb290EjIKFGFjY2VwdGVkSWRNZXJrbGVSb290GA'
+        'QgASgJUhRhY2NlcHRlZElkTWVya2xlUm9vdBImCg51dHhvQ29tbWl0bWVudBgFIAEoCVIOdXR4'
+        'b0NvbW1pdG1lbnQSHAoJdGltZXN0YW1wGAYgASgDUgl0aW1lc3RhbXASEgoEYml0cxgHIAEoDV'
+        'IEYml0cxIUCgVub25jZRgIIAEoBFIFbm9uY2USGgoIZGFhU2NvcmUYCSABKARSCGRhYVNjb3Jl'
+        'EhoKCGJsdWVXb3JrGAogASgJUghibHVlV29yaxIcCglibHVlU2NvcmUYDSABKARSCWJsdWVTY2'
+        '9yZRIiCgxwcnVuaW5nUG9pbnQYDiABKAlSDHBydW5pbmdQb2ludBISCgRoYXNoGA8gASgJUgRo'
+        'YXNo');
 
 @$core.Deprecated('Use rpcBlockLevelParentsDescriptor instead')
 const RpcBlockLevelParents$json = {
@@ -162,9 +149,9 @@ const RpcBlockLevelParents$json = {
 };
 
 /// Descriptor for `RpcBlockLevelParents`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List rpcBlockLevelParentsDescriptor = $convert.base64Decode(
-    'ChRScGNCbG9ja0xldmVsUGFyZW50cxIiCgxwYXJlbnRIYXNoZXMYASADKAlSDHBhcmVudEhhc2'
-    'hlcw==');
+final $typed_data.Uint8List rpcBlockLevelParentsDescriptor = $convert
+    .base64Decode('ChRScGNCbG9ja0xldmVsUGFyZW50cxIiCgxwYXJlbnRIYXNoZXMYASADKAlSDHBhcmVudEhhc2'
+        'hlcw==');
 
 @$core.Deprecated('Use rpcBlockLevelRunDescriptor instead')
 const RpcBlockLevelRun$json = {
@@ -176,9 +163,9 @@ const RpcBlockLevelRun$json = {
 };
 
 /// Descriptor for `RpcBlockLevelRun`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List rpcBlockLevelRunDescriptor = $convert.base64Decode(
-    'ChBScGNCbG9ja0xldmVsUnVuEiIKDHBhcmVudEhhc2hlcxgBIAMoCVIMcGFyZW50SGFzaGVzEi'
-    'gKD2N1bXVsYXRpdmVMZXZlbBgCIAEoDVIPY3VtdWxhdGl2ZUxldmVs');
+final $typed_data.Uint8List rpcBlockLevelRunDescriptor = $convert
+    .base64Decode('ChBScGNCbG9ja0xldmVsUnVuEiIKDHBhcmVudEhhc2hlcxgBIAMoCVIMcGFyZW50SGFzaGVzEi'
+        'gKD2N1bXVsYXRpdmVMZXZlbBgCIAEoDVIPY3VtdWxhdGl2ZUxldmVs');
 
 @$core.Deprecated('Use rpcBlockVerboseDataDescriptor instead')
 const RpcBlockVerboseData$json = {
@@ -186,59 +173,34 @@ const RpcBlockVerboseData$json = {
   '2': [
     {'1': 'hash', '3': 1, '4': 1, '5': 9, '10': 'hash'},
     {'1': 'difficulty', '3': 11, '4': 1, '5': 1, '10': 'difficulty'},
-    {
-      '1': 'selectedParentHash',
-      '3': 13,
-      '4': 1,
-      '5': 9,
-      '10': 'selectedParentHash'
-    },
+    {'1': 'selectedParentHash', '3': 13, '4': 1, '5': 9, '10': 'selectedParentHash'},
     {'1': 'transactionIds', '3': 14, '4': 3, '5': 9, '10': 'transactionIds'},
     {'1': 'isHeaderOnly', '3': 15, '4': 1, '5': 8, '10': 'isHeaderOnly'},
     {'1': 'blueScore', '3': 16, '4': 1, '5': 4, '10': 'blueScore'},
     {'1': 'childrenHashes', '3': 17, '4': 3, '5': 9, '10': 'childrenHashes'},
-    {
-      '1': 'mergeSetBluesHashes',
-      '3': 18,
-      '4': 3,
-      '5': 9,
-      '10': 'mergeSetBluesHashes'
-    },
-    {
-      '1': 'mergeSetRedsHashes',
-      '3': 19,
-      '4': 3,
-      '5': 9,
-      '10': 'mergeSetRedsHashes'
-    },
+    {'1': 'mergeSetBluesHashes', '3': 18, '4': 3, '5': 9, '10': 'mergeSetBluesHashes'},
+    {'1': 'mergeSetRedsHashes', '3': 19, '4': 3, '5': 9, '10': 'mergeSetRedsHashes'},
     {'1': 'isChainBlock', '3': 20, '4': 1, '5': 8, '10': 'isChainBlock'},
   ],
 };
 
 /// Descriptor for `RpcBlockVerboseData`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List rpcBlockVerboseDataDescriptor = $convert.base64Decode(
-    'ChNScGNCbG9ja1ZlcmJvc2VEYXRhEhIKBGhhc2gYASABKAlSBGhhc2gSHgoKZGlmZmljdWx0eR'
-    'gLIAEoAVIKZGlmZmljdWx0eRIuChJzZWxlY3RlZFBhcmVudEhhc2gYDSABKAlSEnNlbGVjdGVk'
-    'UGFyZW50SGFzaBImCg50cmFuc2FjdGlvbklkcxgOIAMoCVIOdHJhbnNhY3Rpb25JZHMSIgoMaX'
-    'NIZWFkZXJPbmx5GA8gASgIUgxpc0hlYWRlck9ubHkSHAoJYmx1ZVNjb3JlGBAgASgEUglibHVl'
-    'U2NvcmUSJgoOY2hpbGRyZW5IYXNoZXMYESADKAlSDmNoaWxkcmVuSGFzaGVzEjAKE21lcmdlU2'
-    'V0Qmx1ZXNIYXNoZXMYEiADKAlSE21lcmdlU2V0Qmx1ZXNIYXNoZXMSLgoSbWVyZ2VTZXRSZWRz'
-    'SGFzaGVzGBMgAygJUhJtZXJnZVNldFJlZHNIYXNoZXMSIgoMaXNDaGFpbkJsb2NrGBQgASgIUg'
-    'xpc0NoYWluQmxvY2s=');
+final $typed_data.Uint8List rpcBlockVerboseDataDescriptor = $convert
+    .base64Decode('ChNScGNCbG9ja1ZlcmJvc2VEYXRhEhIKBGhhc2gYASABKAlSBGhhc2gSHgoKZGlmZmljdWx0eR'
+        'gLIAEoAVIKZGlmZmljdWx0eRIuChJzZWxlY3RlZFBhcmVudEhhc2gYDSABKAlSEnNlbGVjdGVk'
+        'UGFyZW50SGFzaBImCg50cmFuc2FjdGlvbklkcxgOIAMoCVIOdHJhbnNhY3Rpb25JZHMSIgoMaX'
+        'NIZWFkZXJPbmx5GA8gASgIUgxpc0hlYWRlck9ubHkSHAoJYmx1ZVNjb3JlGBAgASgEUglibHVl'
+        'U2NvcmUSJgoOY2hpbGRyZW5IYXNoZXMYESADKAlSDmNoaWxkcmVuSGFzaGVzEjAKE21lcmdlU2'
+        'V0Qmx1ZXNIYXNoZXMYEiADKAlSE21lcmdlU2V0Qmx1ZXNIYXNoZXMSLgoSbWVyZ2VTZXRSZWRz'
+        'SGFzaGVzGBMgAygJUhJtZXJnZVNldFJlZHNIYXNoZXMSIgoMaXNDaGFpbkJsb2NrGBQgASgIUg'
+        'xpc0NoYWluQmxvY2s=');
 
 @$core.Deprecated('Use rpcTransactionDescriptor instead')
 const RpcTransaction$json = {
   '1': 'RpcTransaction',
   '2': [
     {'1': 'version', '3': 1, '4': 1, '5': 13, '10': 'version'},
-    {
-      '1': 'inputs',
-      '3': 2,
-      '4': 3,
-      '5': 11,
-      '6': '.protowire.RpcTransactionInput',
-      '10': 'inputs'
-    },
+    {'1': 'inputs', '3': 2, '4': 3, '5': 11, '6': '.protowire.RpcTransactionInput', '10': 'inputs'},
     {
       '1': 'outputs',
       '3': 3,
@@ -264,14 +226,14 @@ const RpcTransaction$json = {
 };
 
 /// Descriptor for `RpcTransaction`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List rpcTransactionDescriptor = $convert.base64Decode(
-    'Cg5ScGNUcmFuc2FjdGlvbhIYCgd2ZXJzaW9uGAEgASgNUgd2ZXJzaW9uEjYKBmlucHV0cxgCIA'
-    'MoCzIeLnByb3Rvd2lyZS5ScGNUcmFuc2FjdGlvbklucHV0UgZpbnB1dHMSOQoHb3V0cHV0cxgD'
-    'IAMoCzIfLnByb3Rvd2lyZS5ScGNUcmFuc2FjdGlvbk91dHB1dFIHb3V0cHV0cxIaCghsb2NrVG'
-    'ltZRgEIAEoBFIIbG9ja1RpbWUSIgoMc3VibmV0d29ya0lkGAUgASgJUgxzdWJuZXR3b3JrSWQS'
-    'EAoDZ2FzGAYgASgEUgNnYXMSGAoHcGF5bG9hZBgIIAEoCVIHcGF5bG9hZBJGCgt2ZXJib3NlRG'
-    'F0YRgJIAEoCzIkLnByb3Rvd2lyZS5ScGNUcmFuc2FjdGlvblZlcmJvc2VEYXRhUgt2ZXJib3Nl'
-    'RGF0YRIhCgxzdG9yYWdlX21hc3MYCiABKARSC3N0b3JhZ2VNYXNz');
+final $typed_data.Uint8List rpcTransactionDescriptor = $convert
+    .base64Decode('Cg5ScGNUcmFuc2FjdGlvbhIYCgd2ZXJzaW9uGAEgASgNUgd2ZXJzaW9uEjYKBmlucHV0cxgCIA'
+        'MoCzIeLnByb3Rvd2lyZS5ScGNUcmFuc2FjdGlvbklucHV0UgZpbnB1dHMSOQoHb3V0cHV0cxgD'
+        'IAMoCzIfLnByb3Rvd2lyZS5ScGNUcmFuc2FjdGlvbk91dHB1dFIHb3V0cHV0cxIaCghsb2NrVG'
+        'ltZRgEIAEoBFIIbG9ja1RpbWUSIgoMc3VibmV0d29ya0lkGAUgASgJUgxzdWJuZXR3b3JrSWQS'
+        'EAoDZ2FzGAYgASgEUgNnYXMSGAoHcGF5bG9hZBgIIAEoCVIHcGF5bG9hZBJGCgt2ZXJib3NlRG'
+        'F0YRgJIAEoCzIkLnByb3Rvd2lyZS5ScGNUcmFuc2FjdGlvblZlcmJvc2VEYXRhUgt2ZXJib3Nl'
+        'RGF0YRIhCgxzdG9yYWdlX21hc3MYCiABKARSC3N0b3JhZ2VNYXNz');
 
 @$core.Deprecated('Use rpcTransactionVerboseDataDescriptor instead')
 const RpcTransactionVerboseData$json = {
@@ -286,11 +248,11 @@ const RpcTransactionVerboseData$json = {
 };
 
 /// Descriptor for `RpcTransactionVerboseData`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List rpcTransactionVerboseDataDescriptor = $convert.base64Decode(
-    'ChlScGNUcmFuc2FjdGlvblZlcmJvc2VEYXRhEiQKDXRyYW5zYWN0aW9uSWQYASABKAlSDXRyYW'
-    '5zYWN0aW9uSWQSEgoEaGFzaBgCIAEoCVIEaGFzaBIgCgtjb21wdXRlTWFzcxgEIAEoBFILY29t'
-    'cHV0ZU1hc3MSHAoJYmxvY2tIYXNoGAwgASgJUglibG9ja0hhc2gSHAoJYmxvY2tUaW1lGA4gAS'
-    'gEUglibG9ja1RpbWU=');
+final $typed_data.Uint8List rpcTransactionVerboseDataDescriptor = $convert
+    .base64Decode('ChlScGNUcmFuc2FjdGlvblZlcmJvc2VEYXRhEiQKDXRyYW5zYWN0aW9uSWQYASABKAlSDXRyYW'
+        '5zYWN0aW9uSWQSEgoEaGFzaBgCIAEoCVIEaGFzaBIgCgtjb21wdXRlTWFzcxgEIAEoBFILY29t'
+        'cHV0ZU1hc3MSHAoJYmxvY2tIYXNoGAwgASgJUglibG9ja0hhc2gSHAoJYmxvY2tUaW1lGA4gAS'
+        'gEUglibG9ja1RpbWU=');
 
 @$core.Deprecated('Use rpcTransactionInputDescriptor instead')
 const RpcTransactionInput$json = {
@@ -320,33 +282,25 @@ const RpcTransactionInput$json = {
 };
 
 /// Descriptor for `RpcTransactionInput`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List rpcTransactionInputDescriptor = $convert.base64Decode(
-    'ChNScGNUcmFuc2FjdGlvbklucHV0EkIKEHByZXZpb3VzT3V0cG9pbnQYASABKAsyFi5wcm90b3'
-    'dpcmUuUnBjT3V0cG9pbnRSEHByZXZpb3VzT3V0cG9pbnQSKAoPc2lnbmF0dXJlU2NyaXB0GAIg'
-    'ASgJUg9zaWduYXR1cmVTY3JpcHQSGgoIc2VxdWVuY2UYAyABKARSCHNlcXVlbmNlEh4KCnNpZ0'
-    '9wQ291bnQYBSABKA1SCnNpZ09wQ291bnQSSwoLdmVyYm9zZURhdGEYBCABKAsyKS5wcm90b3dp'
-    'cmUuUnBjVHJhbnNhY3Rpb25JbnB1dFZlcmJvc2VEYXRhUgt2ZXJib3NlRGF0YRIkCg1jb21wdX'
-    'RlQnVkZ2V0GAYgASgNUg1jb21wdXRlQnVkZ2V0');
+final $typed_data.Uint8List rpcTransactionInputDescriptor = $convert
+    .base64Decode('ChNScGNUcmFuc2FjdGlvbklucHV0EkIKEHByZXZpb3VzT3V0cG9pbnQYASABKAsyFi5wcm90b3'
+        'dpcmUuUnBjT3V0cG9pbnRSEHByZXZpb3VzT3V0cG9pbnQSKAoPc2lnbmF0dXJlU2NyaXB0GAIg'
+        'ASgJUg9zaWduYXR1cmVTY3JpcHQSGgoIc2VxdWVuY2UYAyABKARSCHNlcXVlbmNlEh4KCnNpZ0'
+        '9wQ291bnQYBSABKA1SCnNpZ09wQ291bnQSSwoLdmVyYm9zZURhdGEYBCABKAsyKS5wcm90b3dp'
+        'cmUuUnBjVHJhbnNhY3Rpb25JbnB1dFZlcmJvc2VEYXRhUgt2ZXJib3NlRGF0YRIkCg1jb21wdX'
+        'RlQnVkZ2V0GAYgASgNUg1jb21wdXRlQnVkZ2V0');
 
 @$core.Deprecated('Use rpcTransactionInputVerboseDataDescriptor instead')
 const RpcTransactionInputVerboseData$json = {
   '1': 'RpcTransactionInputVerboseData',
   '2': [
-    {
-      '1': 'utxoEntry',
-      '3': 1,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RpcUtxoEntry',
-      '10': 'utxoEntry'
-    },
+    {'1': 'utxoEntry', '3': 1, '4': 1, '5': 11, '6': '.protowire.RpcUtxoEntry', '10': 'utxoEntry'},
   ],
 };
 
 /// Descriptor for `RpcTransactionInputVerboseData`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List rpcTransactionInputVerboseDataDescriptor =
-    $convert.base64Decode(
-        'Ch5ScGNUcmFuc2FjdGlvbklucHV0VmVyYm9zZURhdGESNQoJdXR4b0VudHJ5GAEgASgLMhcucH'
+final $typed_data.Uint8List rpcTransactionInputVerboseDataDescriptor = $convert
+    .base64Decode('Ch5ScGNUcmFuc2FjdGlvbklucHV0VmVyYm9zZURhdGESNQoJdXR4b0VudHJ5GAEgASgLMhcucH'
         'JvdG93aXJlLlJwY1V0eG9FbnRyeVIJdXR4b0VudHJ5');
 
 @$core.Deprecated('Use rpcUtxoEntryDescriptor instead')
@@ -377,40 +331,28 @@ const RpcUtxoEntry$json = {
 };
 
 /// Descriptor for `RpcUtxoEntry`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List rpcUtxoEntryDescriptor = $convert.base64Decode(
-    'CgxScGNVdHhvRW50cnkSFgoGYW1vdW50GAEgASgEUgZhbW91bnQSRwoPc2NyaXB0UHVibGljS2'
-    'V5GAIgASgLMh0ucHJvdG93aXJlLlJwY1NjcmlwdFB1YmxpY0tleVIPc2NyaXB0UHVibGljS2V5'
-    'EiQKDWJsb2NrRGFhU2NvcmUYAyABKARSDWJsb2NrRGFhU2NvcmUSHgoKaXNDb2luYmFzZRgEIA'
-    'EoCFIKaXNDb2luYmFzZRJECgt2ZXJib3NlRGF0YRgFIAEoCzIiLnByb3Rvd2lyZS5ScGNVdHhv'
-    'RW50cnlWZXJib3NlRGF0YVILdmVyYm9zZURhdGESHwoLY292ZW5hbnRfaWQYBiABKAlSCmNvdm'
-    'VuYW50SWQ=');
+final $typed_data.Uint8List rpcUtxoEntryDescriptor = $convert
+    .base64Decode('CgxScGNVdHhvRW50cnkSFgoGYW1vdW50GAEgASgEUgZhbW91bnQSRwoPc2NyaXB0UHVibGljS2'
+        'V5GAIgASgLMh0ucHJvdG93aXJlLlJwY1NjcmlwdFB1YmxpY0tleVIPc2NyaXB0UHVibGljS2V5'
+        'EiQKDWJsb2NrRGFhU2NvcmUYAyABKARSDWJsb2NrRGFhU2NvcmUSHgoKaXNDb2luYmFzZRgEIA'
+        'EoCFIKaXNDb2luYmFzZRJECgt2ZXJib3NlRGF0YRgFIAEoCzIiLnByb3Rvd2lyZS5ScGNVdHhv'
+        'RW50cnlWZXJib3NlRGF0YVILdmVyYm9zZURhdGESHwoLY292ZW5hbnRfaWQYBiABKAlSCmNvdm'
+        'VuYW50SWQ=');
 
 @$core.Deprecated('Use rpcUtxoEntryVerboseDataDescriptor instead')
 const RpcUtxoEntryVerboseData$json = {
   '1': 'RpcUtxoEntryVerboseData',
   '2': [
-    {
-      '1': 'scriptPublicKeyType',
-      '3': 5,
-      '4': 1,
-      '5': 9,
-      '10': 'scriptPublicKeyType'
-    },
-    {
-      '1': 'scriptPublicKeyAddress',
-      '3': 6,
-      '4': 1,
-      '5': 9,
-      '10': 'scriptPublicKeyAddress'
-    },
+    {'1': 'scriptPublicKeyType', '3': 5, '4': 1, '5': 9, '10': 'scriptPublicKeyType'},
+    {'1': 'scriptPublicKeyAddress', '3': 6, '4': 1, '5': 9, '10': 'scriptPublicKeyAddress'},
   ],
 };
 
 /// Descriptor for `RpcUtxoEntryVerboseData`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List rpcUtxoEntryVerboseDataDescriptor = $convert.base64Decode(
-    'ChdScGNVdHhvRW50cnlWZXJib3NlRGF0YRIwChNzY3JpcHRQdWJsaWNLZXlUeXBlGAUgASgJUh'
-    'NzY3JpcHRQdWJsaWNLZXlUeXBlEjYKFnNjcmlwdFB1YmxpY0tleUFkZHJlc3MYBiABKAlSFnNj'
-    'cmlwdFB1YmxpY0tleUFkZHJlc3M=');
+final $typed_data.Uint8List rpcUtxoEntryVerboseDataDescriptor = $convert
+    .base64Decode('ChdScGNVdHhvRW50cnlWZXJib3NlRGF0YRIwChNzY3JpcHRQdWJsaWNLZXlUeXBlGAUgASgJUh'
+        'NzY3JpcHRQdWJsaWNLZXlUeXBlEjYKFnNjcmlwdFB1YmxpY0tleUFkZHJlc3MYBiABKAlSFnNj'
+        'cmlwdFB1YmxpY0tleUFkZHJlc3M=');
 
 @$core.Deprecated('Use rpcScriptPublicKeyDescriptor instead')
 const RpcScriptPublicKey$json = {
@@ -422,9 +364,9 @@ const RpcScriptPublicKey$json = {
 };
 
 /// Descriptor for `RpcScriptPublicKey`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List rpcScriptPublicKeyDescriptor = $convert.base64Decode(
-    'ChJScGNTY3JpcHRQdWJsaWNLZXkSGAoHdmVyc2lvbhgBIAEoDVIHdmVyc2lvbhIoCg9zY3JpcH'
-    'RQdWJsaWNLZXkYAiABKAlSD3NjcmlwdFB1YmxpY0tleQ==');
+final $typed_data.Uint8List rpcScriptPublicKeyDescriptor = $convert
+    .base64Decode('ChJScGNTY3JpcHRQdWJsaWNLZXkSGAoHdmVyc2lvbhgBIAEoDVIHdmVyc2lvbhIoCg9zY3JpcH'
+        'RQdWJsaWNLZXkYAiABKAlSD3NjcmlwdFB1YmxpY0tleQ==');
 
 @$core.Deprecated('Use rpcTransactionOutputDescriptor instead')
 const RpcTransactionOutput$json = {
@@ -464,32 +406,26 @@ const RpcTransactionOutput$json = {
 };
 
 /// Descriptor for `RpcTransactionOutput`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List rpcTransactionOutputDescriptor = $convert.base64Decode(
-    'ChRScGNUcmFuc2FjdGlvbk91dHB1dBIWCgZhbW91bnQYASABKARSBmFtb3VudBJHCg9zY3JpcH'
-    'RQdWJsaWNLZXkYAiABKAsyHS5wcm90b3dpcmUuUnBjU2NyaXB0UHVibGljS2V5Ug9zY3JpcHRQ'
-    'dWJsaWNLZXkSTAoLdmVyYm9zZURhdGEYAyABKAsyKi5wcm90b3dpcmUuUnBjVHJhbnNhY3Rpb2'
-    '5PdXRwdXRWZXJib3NlRGF0YVILdmVyYm9zZURhdGESPgoIY292ZW5hbnQYBCABKAsyHS5wcm90'
-    'b3dpcmUuUnBjQ292ZW5hbnRCaW5kaW5nSABSCGNvdmVuYW50iAEBQgsKCV9jb3ZlbmFudA==');
+final $typed_data.Uint8List rpcTransactionOutputDescriptor = $convert
+    .base64Decode('ChRScGNUcmFuc2FjdGlvbk91dHB1dBIWCgZhbW91bnQYASABKARSBmFtb3VudBJHCg9zY3JpcH'
+        'RQdWJsaWNLZXkYAiABKAsyHS5wcm90b3dpcmUuUnBjU2NyaXB0UHVibGljS2V5Ug9zY3JpcHRQ'
+        'dWJsaWNLZXkSTAoLdmVyYm9zZURhdGEYAyABKAsyKi5wcm90b3dpcmUuUnBjVHJhbnNhY3Rpb2'
+        '5PdXRwdXRWZXJib3NlRGF0YVILdmVyYm9zZURhdGESPgoIY292ZW5hbnQYBCABKAsyHS5wcm90'
+        'b3dpcmUuUnBjQ292ZW5hbnRCaW5kaW5nSABSCGNvdmVuYW50iAEBQgsKCV9jb3ZlbmFudA==');
 
 @$core.Deprecated('Use rpcCovenantBindingDescriptor instead')
 const RpcCovenantBinding$json = {
   '1': 'RpcCovenantBinding',
   '2': [
-    {
-      '1': 'authorizing_input',
-      '3': 1,
-      '4': 1,
-      '5': 13,
-      '10': 'authorizingInput'
-    },
+    {'1': 'authorizing_input', '3': 1, '4': 1, '5': 13, '10': 'authorizingInput'},
     {'1': 'covenant_id', '3': 2, '4': 1, '5': 9, '10': 'covenantId'},
   ],
 };
 
 /// Descriptor for `RpcCovenantBinding`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List rpcCovenantBindingDescriptor = $convert.base64Decode(
-    'ChJScGNDb3ZlbmFudEJpbmRpbmcSKwoRYXV0aG9yaXppbmdfaW5wdXQYASABKA1SEGF1dGhvcm'
-    'l6aW5nSW5wdXQSHwoLY292ZW5hbnRfaWQYAiABKAlSCmNvdmVuYW50SWQ=');
+final $typed_data.Uint8List rpcCovenantBindingDescriptor = $convert
+    .base64Decode('ChJScGNDb3ZlbmFudEJpbmRpbmcSKwoRYXV0aG9yaXppbmdfaW5wdXQYASABKA1SEGF1dGhvcm'
+        'l6aW5nSW5wdXQSHwoLY292ZW5hbnRfaWQYAiABKAlSCmNvdmVuYW50SWQ=');
 
 @$core.Deprecated('Use rpcOutpointDescriptor instead')
 const RpcOutpoint$json = {
@@ -501,35 +437,22 @@ const RpcOutpoint$json = {
 };
 
 /// Descriptor for `RpcOutpoint`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List rpcOutpointDescriptor = $convert.base64Decode(
-    'CgtScGNPdXRwb2ludBIkCg10cmFuc2FjdGlvbklkGAEgASgJUg10cmFuc2FjdGlvbklkEhQKBW'
-    'luZGV4GAIgASgNUgVpbmRleA==');
+final $typed_data.Uint8List rpcOutpointDescriptor = $convert
+    .base64Decode('CgtScGNPdXRwb2ludBIkCg10cmFuc2FjdGlvbklkGAEgASgJUg10cmFuc2FjdGlvbklkEhQKBW'
+        'luZGV4GAIgASgNUgVpbmRleA==');
 
 @$core.Deprecated('Use rpcTransactionOutputVerboseDataDescriptor instead')
 const RpcTransactionOutputVerboseData$json = {
   '1': 'RpcTransactionOutputVerboseData',
   '2': [
-    {
-      '1': 'scriptPublicKeyType',
-      '3': 5,
-      '4': 1,
-      '5': 9,
-      '10': 'scriptPublicKeyType'
-    },
-    {
-      '1': 'scriptPublicKeyAddress',
-      '3': 6,
-      '4': 1,
-      '5': 9,
-      '10': 'scriptPublicKeyAddress'
-    },
+    {'1': 'scriptPublicKeyType', '3': 5, '4': 1, '5': 9, '10': 'scriptPublicKeyType'},
+    {'1': 'scriptPublicKeyAddress', '3': 6, '4': 1, '5': 9, '10': 'scriptPublicKeyAddress'},
   ],
 };
 
 /// Descriptor for `RpcTransactionOutputVerboseData`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List rpcTransactionOutputVerboseDataDescriptor =
-    $convert.base64Decode(
-        'Ch9ScGNUcmFuc2FjdGlvbk91dHB1dFZlcmJvc2VEYXRhEjAKE3NjcmlwdFB1YmxpY0tleVR5cG'
+final $typed_data.Uint8List rpcTransactionOutputVerboseDataDescriptor = $convert
+    .base64Decode('Ch9ScGNUcmFuc2FjdGlvbk91dHB1dFZlcmJvc2VEYXRhEjAKE3NjcmlwdFB1YmxpY0tleVR5cG'
         'UYBSABKAlSE3NjcmlwdFB1YmxpY0tleVR5cGUSNgoWc2NyaXB0UHVibGljS2V5QWRkcmVzcxgG'
         'IAEoCVIWc2NyaXB0UHVibGljS2V5QWRkcmVzcw==');
 
@@ -547,21 +470,13 @@ const GetCurrentNetworkResponseMessage$json = {
   '1': 'GetCurrentNetworkResponseMessage',
   '2': [
     {'1': 'currentNetwork', '3': 1, '4': 1, '5': 9, '10': 'currentNetwork'},
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `GetCurrentNetworkResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getCurrentNetworkResponseMessageDescriptor =
-    $convert.base64Decode(
-        'CiBHZXRDdXJyZW50TmV0d29ya1Jlc3BvbnNlTWVzc2FnZRImCg5jdXJyZW50TmV0d29yaxgBIA'
+final $typed_data.Uint8List getCurrentNetworkResponseMessageDescriptor = $convert
+    .base64Decode('CiBHZXRDdXJyZW50TmV0d29ya1Jlc3BvbnNlTWVzc2FnZRImCg5jdXJyZW50TmV0d29yaxgBIA'
         'EoCVIOY3VycmVudE5ldHdvcmsSKgoFZXJyb3IY6AcgASgLMhMucHJvdG93aXJlLlJQQ0Vycm9y'
         'UgVlcnJvcg==');
 
@@ -569,29 +484,16 @@ final $typed_data.Uint8List getCurrentNetworkResponseMessageDescriptor =
 const SubmitBlockRequestMessage$json = {
   '1': 'SubmitBlockRequestMessage',
   '2': [
-    {
-      '1': 'block',
-      '3': 2,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RpcBlock',
-      '10': 'block'
-    },
-    {
-      '1': 'allowNonDAABlocks',
-      '3': 3,
-      '4': 1,
-      '5': 8,
-      '10': 'allowNonDAABlocks'
-    },
+    {'1': 'block', '3': 2, '4': 1, '5': 11, '6': '.protowire.RpcBlock', '10': 'block'},
+    {'1': 'allowNonDAABlocks', '3': 3, '4': 1, '5': 8, '10': 'allowNonDAABlocks'},
   ],
 };
 
 /// Descriptor for `SubmitBlockRequestMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List submitBlockRequestMessageDescriptor = $convert.base64Decode(
-    'ChlTdWJtaXRCbG9ja1JlcXVlc3RNZXNzYWdlEikKBWJsb2NrGAIgASgLMhMucHJvdG93aXJlLl'
-    'JwY0Jsb2NrUgVibG9jaxIsChFhbGxvd05vbkRBQUJsb2NrcxgDIAEoCFIRYWxsb3dOb25EQUFC'
-    'bG9ja3M=');
+final $typed_data.Uint8List submitBlockRequestMessageDescriptor = $convert
+    .base64Decode('ChlTdWJtaXRCbG9ja1JlcXVlc3RNZXNzYWdlEikKBWJsb2NrGAIgASgLMhMucHJvdG93aXJlLl'
+        'JwY0Jsb2NrUgVibG9jaxIsChFhbGxvd05vbkRBQUJsb2NrcxgDIAEoCFIRYWxsb3dOb25EQUFC'
+        'bG9ja3M=');
 
 @$core.Deprecated('Use submitBlockResponseMessageDescriptor instead')
 const SubmitBlockResponseMessage$json = {
@@ -605,14 +507,7 @@ const SubmitBlockResponseMessage$json = {
       '6': '.protowire.SubmitBlockResponseMessage.RejectReason',
       '10': 'rejectReason'
     },
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
   '4': [SubmitBlockResponseMessage_RejectReason$json],
 };
@@ -628,11 +523,11 @@ const SubmitBlockResponseMessage_RejectReason$json = {
 };
 
 /// Descriptor for `SubmitBlockResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List submitBlockResponseMessageDescriptor = $convert.base64Decode(
-    'ChpTdWJtaXRCbG9ja1Jlc3BvbnNlTWVzc2FnZRJWCgxyZWplY3RSZWFzb24YASABKA4yMi5wcm'
-    '90b3dpcmUuU3VibWl0QmxvY2tSZXNwb25zZU1lc3NhZ2UuUmVqZWN0UmVhc29uUgxyZWplY3RS'
-    'ZWFzb24SKgoFZXJyb3IY6AcgASgLMhMucHJvdG93aXJlLlJQQ0Vycm9yUgVlcnJvciI6CgxSZW'
-    'plY3RSZWFzb24SCAoETk9ORRAAEhEKDUJMT0NLX0lOVkFMSUQQARINCglJU19JTl9JQkQQAg==');
+final $typed_data.Uint8List submitBlockResponseMessageDescriptor = $convert
+    .base64Decode('ChpTdWJtaXRCbG9ja1Jlc3BvbnNlTWVzc2FnZRJWCgxyZWplY3RSZWFzb24YASABKA4yMi5wcm'
+        '90b3dpcmUuU3VibWl0QmxvY2tSZXNwb25zZU1lc3NhZ2UuUmVqZWN0UmVhc29uUgxyZWplY3RS'
+        'ZWFzb24SKgoFZXJyb3IY6AcgASgLMhMucHJvdG93aXJlLlJQQ0Vycm9yUgVlcnJvciI6CgxSZW'
+        'plY3RSZWFzb24SCAoETk9ORRAAEhEKDUJMT0NLX0lOVkFMSUQQARINCglJU19JTl9JQkQQAg==');
 
 @$core.Deprecated('Use getBlockTemplateRequestMessageDescriptor instead')
 const GetBlockTemplateRequestMessage$json = {
@@ -644,39 +539,23 @@ const GetBlockTemplateRequestMessage$json = {
 };
 
 /// Descriptor for `GetBlockTemplateRequestMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getBlockTemplateRequestMessageDescriptor =
-    $convert.base64Decode(
-        'Ch5HZXRCbG9ja1RlbXBsYXRlUmVxdWVzdE1lc3NhZ2USHgoKcGF5QWRkcmVzcxgBIAEoCVIKcG'
+final $typed_data.Uint8List getBlockTemplateRequestMessageDescriptor = $convert
+    .base64Decode('Ch5HZXRCbG9ja1RlbXBsYXRlUmVxdWVzdE1lc3NhZ2USHgoKcGF5QWRkcmVzcxgBIAEoCVIKcG'
         'F5QWRkcmVzcxIcCglleHRyYURhdGEYAiABKAlSCWV4dHJhRGF0YQ==');
 
 @$core.Deprecated('Use getBlockTemplateResponseMessageDescriptor instead')
 const GetBlockTemplateResponseMessage$json = {
   '1': 'GetBlockTemplateResponseMessage',
   '2': [
-    {
-      '1': 'block',
-      '3': 3,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RpcBlock',
-      '10': 'block'
-    },
+    {'1': 'block', '3': 3, '4': 1, '5': 11, '6': '.protowire.RpcBlock', '10': 'block'},
     {'1': 'isSynced', '3': 2, '4': 1, '5': 8, '10': 'isSynced'},
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `GetBlockTemplateResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getBlockTemplateResponseMessageDescriptor =
-    $convert.base64Decode(
-        'Ch9HZXRCbG9ja1RlbXBsYXRlUmVzcG9uc2VNZXNzYWdlEikKBWJsb2NrGAMgASgLMhMucHJvdG'
+final $typed_data.Uint8List getBlockTemplateResponseMessageDescriptor = $convert
+    .base64Decode('Ch9HZXRCbG9ja1RlbXBsYXRlUmVzcG9uc2VNZXNzYWdlEikKBWJsb2NrGAMgASgLMhMucHJvdG'
         '93aXJlLlJwY0Jsb2NrUgVibG9jaxIaCghpc1N5bmNlZBgCIAEoCFIIaXNTeW5jZWQSKgoFZXJy'
         'b3IY6AcgASgLMhMucHJvdG93aXJlLlJQQ0Vycm9yUgVlcnJvcg==');
 
@@ -696,51 +575,34 @@ const NotifyBlockAddedRequestMessage$json = {
 };
 
 /// Descriptor for `NotifyBlockAddedRequestMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List notifyBlockAddedRequestMessageDescriptor =
-    $convert.base64Decode(
-        'Ch5Ob3RpZnlCbG9ja0FkZGVkUmVxdWVzdE1lc3NhZ2USNQoHY29tbWFuZBhlIAEoDjIbLnByb3'
+final $typed_data.Uint8List notifyBlockAddedRequestMessageDescriptor = $convert
+    .base64Decode('Ch5Ob3RpZnlCbG9ja0FkZGVkUmVxdWVzdE1lc3NhZ2USNQoHY29tbWFuZBhlIAEoDjIbLnByb3'
         'Rvd2lyZS5ScGNOb3RpZnlDb21tYW5kUgdjb21tYW5k');
 
 @$core.Deprecated('Use notifyBlockAddedResponseMessageDescriptor instead')
 const NotifyBlockAddedResponseMessage$json = {
   '1': 'NotifyBlockAddedResponseMessage',
   '2': [
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `NotifyBlockAddedResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List notifyBlockAddedResponseMessageDescriptor =
-    $convert.base64Decode(
-        'Ch9Ob3RpZnlCbG9ja0FkZGVkUmVzcG9uc2VNZXNzYWdlEioKBWVycm9yGOgHIAEoCzITLnByb3'
+final $typed_data.Uint8List notifyBlockAddedResponseMessageDescriptor = $convert
+    .base64Decode('Ch9Ob3RpZnlCbG9ja0FkZGVkUmVzcG9uc2VNZXNzYWdlEioKBWVycm9yGOgHIAEoCzITLnByb3'
         'Rvd2lyZS5SUENFcnJvclIFZXJyb3I=');
 
 @$core.Deprecated('Use blockAddedNotificationMessageDescriptor instead')
 const BlockAddedNotificationMessage$json = {
   '1': 'BlockAddedNotificationMessage',
   '2': [
-    {
-      '1': 'block',
-      '3': 3,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RpcBlock',
-      '10': 'block'
-    },
+    {'1': 'block', '3': 3, '4': 1, '5': 11, '6': '.protowire.RpcBlock', '10': 'block'},
   ],
 };
 
 /// Descriptor for `BlockAddedNotificationMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List blockAddedNotificationMessageDescriptor =
-    $convert.base64Decode(
-        'Ch1CbG9ja0FkZGVkTm90aWZpY2F0aW9uTWVzc2FnZRIpCgVibG9jaxgDIAEoCzITLnByb3Rvd2'
+final $typed_data.Uint8List blockAddedNotificationMessageDescriptor = $convert
+    .base64Decode('Ch1CbG9ja0FkZGVkTm90aWZpY2F0aW9uTWVzc2FnZRIpCgVibG9jaxgDIAEoCzITLnByb3Rvd2'
         'lyZS5ScGNCbG9ja1IFYmxvY2s=');
 
 @$core.Deprecated('Use getPeerAddressesRequestMessageDescriptor instead')
@@ -772,24 +634,17 @@ const GetPeerAddressesResponseMessage$json = {
       '6': '.protowire.GetPeerAddressesKnownAddressMessage',
       '10': 'bannedAddresses'
     },
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `GetPeerAddressesResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getPeerAddressesResponseMessageDescriptor = $convert.base64Decode(
-    'Ch9HZXRQZWVyQWRkcmVzc2VzUmVzcG9uc2VNZXNzYWdlEkwKCWFkZHJlc3NlcxgBIAMoCzIuLn'
-    'Byb3Rvd2lyZS5HZXRQZWVyQWRkcmVzc2VzS25vd25BZGRyZXNzTWVzc2FnZVIJYWRkcmVzc2Vz'
-    'ElgKD2Jhbm5lZEFkZHJlc3NlcxgCIAMoCzIuLnByb3Rvd2lyZS5HZXRQZWVyQWRkcmVzc2VzS2'
-    '5vd25BZGRyZXNzTWVzc2FnZVIPYmFubmVkQWRkcmVzc2VzEioKBWVycm9yGOgHIAEoCzITLnBy'
-    'b3Rvd2lyZS5SUENFcnJvclIFZXJyb3I=');
+final $typed_data.Uint8List getPeerAddressesResponseMessageDescriptor = $convert
+    .base64Decode('Ch9HZXRQZWVyQWRkcmVzc2VzUmVzcG9uc2VNZXNzYWdlEkwKCWFkZHJlc3NlcxgBIAMoCzIuLn'
+        'Byb3Rvd2lyZS5HZXRQZWVyQWRkcmVzc2VzS25vd25BZGRyZXNzTWVzc2FnZVIJYWRkcmVzc2Vz'
+        'ElgKD2Jhbm5lZEFkZHJlc3NlcxgCIAMoCzIuLnByb3Rvd2lyZS5HZXRQZWVyQWRkcmVzc2VzS2'
+        '5vd25BZGRyZXNzTWVzc2FnZVIPYmFubmVkQWRkcmVzc2VzEioKBWVycm9yGOgHIAEoCzITLnBy'
+        'b3Rvd2lyZS5SUENFcnJvclIFZXJyb3I=');
 
 @$core.Deprecated('Use getPeerAddressesKnownAddressMessageDescriptor instead')
 const GetPeerAddressesKnownAddressMessage$json = {
@@ -800,9 +655,8 @@ const GetPeerAddressesKnownAddressMessage$json = {
 };
 
 /// Descriptor for `GetPeerAddressesKnownAddressMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getPeerAddressesKnownAddressMessageDescriptor =
-    $convert.base64Decode(
-        'CiNHZXRQZWVyQWRkcmVzc2VzS25vd25BZGRyZXNzTWVzc2FnZRISCgRBZGRyGAEgASgJUgRBZG'
+final $typed_data.Uint8List getPeerAddressesKnownAddressMessageDescriptor = $convert
+    .base64Decode('CiNHZXRQZWVyQWRkcmVzc2VzS25vd25BZGRyZXNzTWVzc2FnZRISCgRBZGRyGAEgASgJUgRBZG'
         'Ry');
 
 @$core.Deprecated('Use getSinkRequestMessageDescriptor instead')
@@ -819,21 +673,13 @@ const GetSinkResponseMessage$json = {
   '1': 'GetSinkResponseMessage',
   '2': [
     {'1': 'sink', '3': 1, '4': 1, '5': 9, '10': 'sink'},
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `GetSinkResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getSinkResponseMessageDescriptor =
-    $convert.base64Decode(
-        'ChZHZXRTaW5rUmVzcG9uc2VNZXNzYWdlEhIKBHNpbmsYASABKAlSBHNpbmsSKgoFZXJyb3IY6A'
+final $typed_data.Uint8List getSinkResponseMessageDescriptor = $convert
+    .base64Decode('ChZHZXRTaW5rUmVzcG9uc2VNZXNzYWdlEhIKBHNpbmsYASABKAlSBHNpbmsSKgoFZXJyb3IY6A'
         'cgASgLMhMucHJvdG93aXJlLlJQQ0Vycm9yUgVlcnJvcg==');
 
 @$core.Deprecated('Use getMempoolEntryRequestMessageDescriptor instead')
@@ -841,27 +687,14 @@ const GetMempoolEntryRequestMessage$json = {
   '1': 'GetMempoolEntryRequestMessage',
   '2': [
     {'1': 'txId', '3': 1, '4': 1, '5': 9, '10': 'txId'},
-    {
-      '1': 'includeOrphanPool',
-      '3': 2,
-      '4': 1,
-      '5': 8,
-      '10': 'includeOrphanPool'
-    },
-    {
-      '1': 'filterTransactionPool',
-      '3': 3,
-      '4': 1,
-      '5': 8,
-      '10': 'filterTransactionPool'
-    },
+    {'1': 'includeOrphanPool', '3': 2, '4': 1, '5': 8, '10': 'includeOrphanPool'},
+    {'1': 'filterTransactionPool', '3': 3, '4': 1, '5': 8, '10': 'filterTransactionPool'},
   ],
 };
 
 /// Descriptor for `GetMempoolEntryRequestMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getMempoolEntryRequestMessageDescriptor =
-    $convert.base64Decode(
-        'Ch1HZXRNZW1wb29sRW50cnlSZXF1ZXN0TWVzc2FnZRISCgR0eElkGAEgASgJUgR0eElkEiwKEW'
+final $typed_data.Uint8List getMempoolEntryRequestMessageDescriptor = $convert
+    .base64Decode('Ch1HZXRNZW1wb29sRW50cnlSZXF1ZXN0TWVzc2FnZRISCgR0eElkGAEgASgJUgR0eElkEiwKEW'
         'luY2x1ZGVPcnBoYW5Qb29sGAIgASgIUhFpbmNsdWRlT3JwaGFuUG9vbBI0ChVmaWx0ZXJUcmFu'
         'c2FjdGlvblBvb2wYAyABKAhSFWZpbHRlclRyYW5zYWN0aW9uUG9vbA==');
 
@@ -869,29 +702,14 @@ final $typed_data.Uint8List getMempoolEntryRequestMessageDescriptor =
 const GetMempoolEntryResponseMessage$json = {
   '1': 'GetMempoolEntryResponseMessage',
   '2': [
-    {
-      '1': 'entry',
-      '3': 1,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RpcMempoolEntry',
-      '10': 'entry'
-    },
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'entry', '3': 1, '4': 1, '5': 11, '6': '.protowire.RpcMempoolEntry', '10': 'entry'},
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `GetMempoolEntryResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getMempoolEntryResponseMessageDescriptor =
-    $convert.base64Decode(
-        'Ch5HZXRNZW1wb29sRW50cnlSZXNwb25zZU1lc3NhZ2USMAoFZW50cnkYASABKAsyGi5wcm90b3'
+final $typed_data.Uint8List getMempoolEntryResponseMessageDescriptor = $convert
+    .base64Decode('Ch5HZXRNZW1wb29sRW50cnlSZXNwb25zZU1lc3NhZ2USMAoFZW50cnkYASABKAsyGi5wcm90b3'
         'dpcmUuUnBjTWVtcG9vbEVudHJ5UgVlbnRyeRIqCgVlcnJvchjoByABKAsyEy5wcm90b3dpcmUu'
         'UlBDRXJyb3JSBWVycm9y');
 
@@ -899,27 +717,14 @@ final $typed_data.Uint8List getMempoolEntryResponseMessageDescriptor =
 const GetMempoolEntriesRequestMessage$json = {
   '1': 'GetMempoolEntriesRequestMessage',
   '2': [
-    {
-      '1': 'includeOrphanPool',
-      '3': 1,
-      '4': 1,
-      '5': 8,
-      '10': 'includeOrphanPool'
-    },
-    {
-      '1': 'filterTransactionPool',
-      '3': 2,
-      '4': 1,
-      '5': 8,
-      '10': 'filterTransactionPool'
-    },
+    {'1': 'includeOrphanPool', '3': 1, '4': 1, '5': 8, '10': 'includeOrphanPool'},
+    {'1': 'filterTransactionPool', '3': 2, '4': 1, '5': 8, '10': 'filterTransactionPool'},
   ],
 };
 
 /// Descriptor for `GetMempoolEntriesRequestMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getMempoolEntriesRequestMessageDescriptor =
-    $convert.base64Decode(
-        'Ch9HZXRNZW1wb29sRW50cmllc1JlcXVlc3RNZXNzYWdlEiwKEWluY2x1ZGVPcnBoYW5Qb29sGA'
+final $typed_data.Uint8List getMempoolEntriesRequestMessageDescriptor = $convert
+    .base64Decode('Ch9HZXRNZW1wb29sRW50cmllc1JlcXVlc3RNZXNzYWdlEiwKEWluY2x1ZGVPcnBoYW5Qb29sGA'
         'EgASgIUhFpbmNsdWRlT3JwaGFuUG9vbBI0ChVmaWx0ZXJUcmFuc2FjdGlvblBvb2wYAiABKAhS'
         'FWZpbHRlclRyYW5zYWN0aW9uUG9vbA==');
 
@@ -927,29 +732,14 @@ final $typed_data.Uint8List getMempoolEntriesRequestMessageDescriptor =
 const GetMempoolEntriesResponseMessage$json = {
   '1': 'GetMempoolEntriesResponseMessage',
   '2': [
-    {
-      '1': 'entries',
-      '3': 1,
-      '4': 3,
-      '5': 11,
-      '6': '.protowire.RpcMempoolEntry',
-      '10': 'entries'
-    },
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'entries', '3': 1, '4': 3, '5': 11, '6': '.protowire.RpcMempoolEntry', '10': 'entries'},
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `GetMempoolEntriesResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getMempoolEntriesResponseMessageDescriptor =
-    $convert.base64Decode(
-        'CiBHZXRNZW1wb29sRW50cmllc1Jlc3BvbnNlTWVzc2FnZRI0CgdlbnRyaWVzGAEgAygLMhoucH'
+final $typed_data.Uint8List getMempoolEntriesResponseMessageDescriptor = $convert
+    .base64Decode('CiBHZXRNZW1wb29sRW50cmllc1Jlc3BvbnNlTWVzc2FnZRI0CgdlbnRyaWVzGAEgAygLMhoucH'
         'JvdG93aXJlLlJwY01lbXBvb2xFbnRyeVIHZW50cmllcxIqCgVlcnJvchjoByABKAsyEy5wcm90'
         'b3dpcmUuUlBDRXJyb3JSBWVycm9y');
 
@@ -971,10 +761,10 @@ const RpcMempoolEntry$json = {
 };
 
 /// Descriptor for `RpcMempoolEntry`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List rpcMempoolEntryDescriptor = $convert.base64Decode(
-    'Cg9ScGNNZW1wb29sRW50cnkSEAoDZmVlGAEgASgEUgNmZWUSOwoLdHJhbnNhY3Rpb24YAyABKA'
-    'syGS5wcm90b3dpcmUuUnBjVHJhbnNhY3Rpb25SC3RyYW5zYWN0aW9uEhoKCGlzT3JwaGFuGAQg'
-    'ASgIUghpc09ycGhhbg==');
+final $typed_data.Uint8List rpcMempoolEntryDescriptor = $convert
+    .base64Decode('Cg9ScGNNZW1wb29sRW50cnkSEAoDZmVlGAEgASgEUgNmZWUSOwoLdHJhbnNhY3Rpb24YAyABKA'
+        'syGS5wcm90b3dpcmUuUnBjVHJhbnNhY3Rpb25SC3RyYW5zYWN0aW9uEhoKCGlzT3JwaGFuGAQg'
+        'ASgIUghpc09ycGhhbg==');
 
 @$core.Deprecated('Use getConnectedPeerInfoRequestMessageDescriptor instead')
 const GetConnectedPeerInfoRequestMessage$json = {
@@ -997,21 +787,13 @@ const GetConnectedPeerInfoResponseMessage$json = {
       '6': '.protowire.GetConnectedPeerInfoMessage',
       '10': 'infos'
     },
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `GetConnectedPeerInfoResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getConnectedPeerInfoResponseMessageDescriptor =
-    $convert.base64Decode(
-        'CiNHZXRDb25uZWN0ZWRQZWVySW5mb1Jlc3BvbnNlTWVzc2FnZRI8CgVpbmZvcxgBIAMoCzImLn'
+final $typed_data.Uint8List getConnectedPeerInfoResponseMessageDescriptor = $convert
+    .base64Decode('CiNHZXRDb25uZWN0ZWRQZWVySW5mb1Jlc3BvbnNlTWVzc2FnZRI8CgVpbmZvcxgBIAMoCzImLn'
         'Byb3Rvd2lyZS5HZXRDb25uZWN0ZWRQZWVySW5mb01lc3NhZ2VSBWluZm9zEioKBWVycm9yGOgH'
         'IAEoCzITLnByb3Rvd2lyZS5SUENFcnJvclIFZXJyb3I=');
 
@@ -1025,27 +807,21 @@ const GetConnectedPeerInfoMessage$json = {
     {'1': 'isOutbound', '3': 6, '4': 1, '5': 8, '10': 'isOutbound'},
     {'1': 'timeOffset', '3': 7, '4': 1, '5': 3, '10': 'timeOffset'},
     {'1': 'userAgent', '3': 8, '4': 1, '5': 9, '10': 'userAgent'},
-    {
-      '1': 'advertisedProtocolVersion',
-      '3': 9,
-      '4': 1,
-      '5': 13,
-      '10': 'advertisedProtocolVersion'
-    },
+    {'1': 'advertisedProtocolVersion', '3': 9, '4': 1, '5': 13, '10': 'advertisedProtocolVersion'},
     {'1': 'timeConnected', '3': 10, '4': 1, '5': 3, '10': 'timeConnected'},
     {'1': 'isIbdPeer', '3': 11, '4': 1, '5': 8, '10': 'isIbdPeer'},
   ],
 };
 
 /// Descriptor for `GetConnectedPeerInfoMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getConnectedPeerInfoMessageDescriptor = $convert.base64Decode(
-    'ChtHZXRDb25uZWN0ZWRQZWVySW5mb01lc3NhZ2USDgoCaWQYASABKAlSAmlkEhgKB2FkZHJlc3'
-    'MYAiABKAlSB2FkZHJlc3MSKgoQbGFzdFBpbmdEdXJhdGlvbhgDIAEoA1IQbGFzdFBpbmdEdXJh'
-    'dGlvbhIeCgppc091dGJvdW5kGAYgASgIUgppc091dGJvdW5kEh4KCnRpbWVPZmZzZXQYByABKA'
-    'NSCnRpbWVPZmZzZXQSHAoJdXNlckFnZW50GAggASgJUgl1c2VyQWdlbnQSPAoZYWR2ZXJ0aXNl'
-    'ZFByb3RvY29sVmVyc2lvbhgJIAEoDVIZYWR2ZXJ0aXNlZFByb3RvY29sVmVyc2lvbhIkCg10aW'
-    '1lQ29ubmVjdGVkGAogASgDUg10aW1lQ29ubmVjdGVkEhwKCWlzSWJkUGVlchgLIAEoCFIJaXNJ'
-    'YmRQZWVy');
+final $typed_data.Uint8List getConnectedPeerInfoMessageDescriptor = $convert
+    .base64Decode('ChtHZXRDb25uZWN0ZWRQZWVySW5mb01lc3NhZ2USDgoCaWQYASABKAlSAmlkEhgKB2FkZHJlc3'
+        'MYAiABKAlSB2FkZHJlc3MSKgoQbGFzdFBpbmdEdXJhdGlvbhgDIAEoA1IQbGFzdFBpbmdEdXJh'
+        'dGlvbhIeCgppc091dGJvdW5kGAYgASgIUgppc091dGJvdW5kEh4KCnRpbWVPZmZzZXQYByABKA'
+        'NSCnRpbWVPZmZzZXQSHAoJdXNlckFnZW50GAggASgJUgl1c2VyQWdlbnQSPAoZYWR2ZXJ0aXNl'
+        'ZFByb3RvY29sVmVyc2lvbhgJIAEoDVIZYWR2ZXJ0aXNlZFByb3RvY29sVmVyc2lvbhIkCg10aW'
+        '1lQ29ubmVjdGVkGAogASgDUg10aW1lQ29ubmVjdGVkEhwKCWlzSWJkUGVlchgLIAEoCFIJaXNJ'
+        'YmRQZWVy');
 
 @$core.Deprecated('Use addPeerRequestMessageDescriptor instead')
 const AddPeerRequestMessage$json = {
@@ -1057,29 +833,21 @@ const AddPeerRequestMessage$json = {
 };
 
 /// Descriptor for `AddPeerRequestMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List addPeerRequestMessageDescriptor = $convert.base64Decode(
-    'ChVBZGRQZWVyUmVxdWVzdE1lc3NhZ2USGAoHYWRkcmVzcxgBIAEoCVIHYWRkcmVzcxIgCgtpc1'
-    'Blcm1hbmVudBgCIAEoCFILaXNQZXJtYW5lbnQ=');
+final $typed_data.Uint8List addPeerRequestMessageDescriptor = $convert
+    .base64Decode('ChVBZGRQZWVyUmVxdWVzdE1lc3NhZ2USGAoHYWRkcmVzcxgBIAEoCVIHYWRkcmVzcxIgCgtpc1'
+        'Blcm1hbmVudBgCIAEoCFILaXNQZXJtYW5lbnQ=');
 
 @$core.Deprecated('Use addPeerResponseMessageDescriptor instead')
 const AddPeerResponseMessage$json = {
   '1': 'AddPeerResponseMessage',
   '2': [
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `AddPeerResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List addPeerResponseMessageDescriptor =
-    $convert.base64Decode(
-        'ChZBZGRQZWVyUmVzcG9uc2VNZXNzYWdlEioKBWVycm9yGOgHIAEoCzITLnByb3Rvd2lyZS5SUE'
+final $typed_data.Uint8List addPeerResponseMessageDescriptor = $convert
+    .base64Decode('ChZBZGRQZWVyUmVzcG9uc2VNZXNzYWdlEioKBWVycm9yGOgHIAEoCzITLnByb3Rvd2lyZS5SUE'
         'NFcnJvclIFZXJyb3I=');
 
 @$core.Deprecated('Use submitTransactionRequestMessageDescriptor instead')
@@ -1099,9 +867,8 @@ const SubmitTransactionRequestMessage$json = {
 };
 
 /// Descriptor for `SubmitTransactionRequestMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List submitTransactionRequestMessageDescriptor =
-    $convert.base64Decode(
-        'Ch9TdWJtaXRUcmFuc2FjdGlvblJlcXVlc3RNZXNzYWdlEjsKC3RyYW5zYWN0aW9uGAEgASgLMh'
+final $typed_data.Uint8List submitTransactionRequestMessageDescriptor = $convert
+    .base64Decode('Ch9TdWJtaXRUcmFuc2FjdGlvblJlcXVlc3RNZXNzYWdlEjsKC3RyYW5zYWN0aW9uGAEgASgLMh'
         'kucHJvdG93aXJlLlJwY1RyYW5zYWN0aW9uUgt0cmFuc2FjdGlvbhIgCgthbGxvd09ycGhhbhgC'
         'IAEoCFILYWxsb3dPcnBoYW4=');
 
@@ -1110,26 +877,17 @@ const SubmitTransactionResponseMessage$json = {
   '1': 'SubmitTransactionResponseMessage',
   '2': [
     {'1': 'transactionId', '3': 1, '4': 1, '5': 9, '10': 'transactionId'},
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `SubmitTransactionResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List submitTransactionResponseMessageDescriptor =
-    $convert.base64Decode(
-        'CiBTdWJtaXRUcmFuc2FjdGlvblJlc3BvbnNlTWVzc2FnZRIkCg10cmFuc2FjdGlvbklkGAEgAS'
+final $typed_data.Uint8List submitTransactionResponseMessageDescriptor = $convert
+    .base64Decode('CiBTdWJtaXRUcmFuc2FjdGlvblJlc3BvbnNlTWVzc2FnZRIkCg10cmFuc2FjdGlvbklkGAEgAS'
         'gJUg10cmFuc2FjdGlvbklkEioKBWVycm9yGOgHIAEoCzITLnByb3Rvd2lyZS5SUENFcnJvclIF'
         'ZXJyb3I=');
 
-@$core.Deprecated(
-    'Use submitTransactionReplacementRequestMessageDescriptor instead')
+@$core.Deprecated('Use submitTransactionReplacementRequestMessageDescriptor instead')
 const SubmitTransactionReplacementRequestMessage$json = {
   '1': 'SubmitTransactionReplacementRequestMessage',
   '2': [
@@ -1145,14 +903,11 @@ const SubmitTransactionReplacementRequestMessage$json = {
 };
 
 /// Descriptor for `SubmitTransactionReplacementRequestMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List
-    submitTransactionReplacementRequestMessageDescriptor =
-    $convert.base64Decode(
-        'CipTdWJtaXRUcmFuc2FjdGlvblJlcGxhY2VtZW50UmVxdWVzdE1lc3NhZ2USOwoLdHJhbnNhY3'
+final $typed_data.Uint8List submitTransactionReplacementRequestMessageDescriptor = $convert
+    .base64Decode('CipTdWJtaXRUcmFuc2FjdGlvblJlcGxhY2VtZW50UmVxdWVzdE1lc3NhZ2USOwoLdHJhbnNhY3'
         'Rpb24YASABKAsyGS5wcm90b3dpcmUuUnBjVHJhbnNhY3Rpb25SC3RyYW5zYWN0aW9u');
 
-@$core.Deprecated(
-    'Use submitTransactionReplacementResponseMessageDescriptor instead')
+@$core.Deprecated('Use submitTransactionReplacementResponseMessageDescriptor instead')
 const SubmitTransactionReplacementResponseMessage$json = {
   '1': 'SubmitTransactionReplacementResponseMessage',
   '2': [
@@ -1165,28 +920,18 @@ const SubmitTransactionReplacementResponseMessage$json = {
       '6': '.protowire.RpcTransaction',
       '10': 'replacedTransaction'
     },
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `SubmitTransactionReplacementResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List
-    submitTransactionReplacementResponseMessageDescriptor =
-    $convert.base64Decode(
-        'CitTdWJtaXRUcmFuc2FjdGlvblJlcGxhY2VtZW50UmVzcG9uc2VNZXNzYWdlEiQKDXRyYW5zYW'
+final $typed_data.Uint8List submitTransactionReplacementResponseMessageDescriptor = $convert
+    .base64Decode('CitTdWJtaXRUcmFuc2FjdGlvblJlcGxhY2VtZW50UmVzcG9uc2VNZXNzYWdlEiQKDXRyYW5zYW'
         'N0aW9uSWQYASABKAlSDXRyYW5zYWN0aW9uSWQSSwoTcmVwbGFjZWRUcmFuc2FjdGlvbhgCIAEo'
         'CzIZLnByb3Rvd2lyZS5ScGNUcmFuc2FjdGlvblITcmVwbGFjZWRUcmFuc2FjdGlvbhIqCgVlcn'
         'JvchjoByABKAsyEy5wcm90b3dpcmUuUlBDRXJyb3JSBWVycm9y');
 
-@$core
-    .Deprecated('Use notifyVirtualChainChangedRequestMessageDescriptor instead')
+@$core.Deprecated('Use notifyVirtualChainChangedRequestMessageDescriptor instead')
 const NotifyVirtualChainChangedRequestMessage$json = {
   '1': 'NotifyVirtualChainChangedRequestMessage',
   '2': [
@@ -1209,54 +954,31 @@ const NotifyVirtualChainChangedRequestMessage$json = {
 };
 
 /// Descriptor for `NotifyVirtualChainChangedRequestMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List notifyVirtualChainChangedRequestMessageDescriptor =
-    $convert.base64Decode(
-        'CidOb3RpZnlWaXJ0dWFsQ2hhaW5DaGFuZ2VkUmVxdWVzdE1lc3NhZ2USRAodaW5jbHVkZUFjY2'
+final $typed_data.Uint8List notifyVirtualChainChangedRequestMessageDescriptor = $convert
+    .base64Decode('CidOb3RpZnlWaXJ0dWFsQ2hhaW5DaGFuZ2VkUmVxdWVzdE1lc3NhZ2USRAodaW5jbHVkZUFjY2'
         'VwdGVkVHJhbnNhY3Rpb25JZHMYASABKAhSHWluY2x1ZGVBY2NlcHRlZFRyYW5zYWN0aW9uSWRz'
         'EjUKB2NvbW1hbmQYZSABKA4yGy5wcm90b3dpcmUuUnBjTm90aWZ5Q29tbWFuZFIHY29tbWFuZA'
         '==');
 
-@$core.Deprecated(
-    'Use notifyVirtualChainChangedResponseMessageDescriptor instead')
+@$core.Deprecated('Use notifyVirtualChainChangedResponseMessageDescriptor instead')
 const NotifyVirtualChainChangedResponseMessage$json = {
   '1': 'NotifyVirtualChainChangedResponseMessage',
   '2': [
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `NotifyVirtualChainChangedResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List notifyVirtualChainChangedResponseMessageDescriptor =
-    $convert.base64Decode(
-        'CihOb3RpZnlWaXJ0dWFsQ2hhaW5DaGFuZ2VkUmVzcG9uc2VNZXNzYWdlEioKBWVycm9yGOgHIA'
+final $typed_data.Uint8List notifyVirtualChainChangedResponseMessageDescriptor = $convert
+    .base64Decode('CihOb3RpZnlWaXJ0dWFsQ2hhaW5DaGFuZ2VkUmVzcG9uc2VNZXNzYWdlEioKBWVycm9yGOgHIA'
         'EoCzITLnByb3Rvd2lyZS5SUENFcnJvclIFZXJyb3I=');
 
-@$core
-    .Deprecated('Use virtualChainChangedNotificationMessageDescriptor instead')
+@$core.Deprecated('Use virtualChainChangedNotificationMessageDescriptor instead')
 const VirtualChainChangedNotificationMessage$json = {
   '1': 'VirtualChainChangedNotificationMessage',
   '2': [
-    {
-      '1': 'removedChainBlockHashes',
-      '3': 1,
-      '4': 3,
-      '5': 9,
-      '10': 'removedChainBlockHashes'
-    },
-    {
-      '1': 'addedChainBlockHashes',
-      '3': 3,
-      '4': 3,
-      '5': 9,
-      '10': 'addedChainBlockHashes'
-    },
+    {'1': 'removedChainBlockHashes', '3': 1, '4': 3, '5': 9, '10': 'removedChainBlockHashes'},
+    {'1': 'addedChainBlockHashes', '3': 3, '4': 3, '5': 9, '10': 'addedChainBlockHashes'},
     {
       '1': 'acceptedTransactionIds',
       '3': 2,
@@ -1269,9 +991,8 @@ const VirtualChainChangedNotificationMessage$json = {
 };
 
 /// Descriptor for `VirtualChainChangedNotificationMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List virtualChainChangedNotificationMessageDescriptor =
-    $convert.base64Decode(
-        'CiZWaXJ0dWFsQ2hhaW5DaGFuZ2VkTm90aWZpY2F0aW9uTWVzc2FnZRI4ChdyZW1vdmVkQ2hhaW'
+final $typed_data.Uint8List virtualChainChangedNotificationMessageDescriptor = $convert
+    .base64Decode('CiZWaXJ0dWFsQ2hhaW5DaGFuZ2VkTm90aWZpY2F0aW9uTWVzc2FnZRI4ChdyZW1vdmVkQ2hhaW'
         '5CbG9ja0hhc2hlcxgBIAMoCVIXcmVtb3ZlZENoYWluQmxvY2tIYXNoZXMSNAoVYWRkZWRDaGFp'
         'bkJsb2NrSGFzaGVzGAMgAygJUhVhZGRlZENoYWluQmxvY2tIYXNoZXMSXAoWYWNjZXB0ZWRUcm'
         'Fuc2FjdGlvbklkcxgCIAMoCzIkLnByb3Rvd2lyZS5ScGNBY2NlcHRlZFRyYW5zYWN0aW9uSWRz'
@@ -1282,50 +1003,29 @@ const GetBlockRequestMessage$json = {
   '1': 'GetBlockRequestMessage',
   '2': [
     {'1': 'hash', '3': 1, '4': 1, '5': 9, '10': 'hash'},
-    {
-      '1': 'includeTransactions',
-      '3': 3,
-      '4': 1,
-      '5': 8,
-      '10': 'includeTransactions'
-    },
+    {'1': 'includeTransactions', '3': 3, '4': 1, '5': 8, '10': 'includeTransactions'},
   ],
 };
 
 /// Descriptor for `GetBlockRequestMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getBlockRequestMessageDescriptor =
-    $convert.base64Decode(
-        'ChZHZXRCbG9ja1JlcXVlc3RNZXNzYWdlEhIKBGhhc2gYASABKAlSBGhhc2gSMAoTaW5jbHVkZV'
+final $typed_data.Uint8List getBlockRequestMessageDescriptor = $convert
+    .base64Decode('ChZHZXRCbG9ja1JlcXVlc3RNZXNzYWdlEhIKBGhhc2gYASABKAlSBGhhc2gSMAoTaW5jbHVkZV'
         'RyYW5zYWN0aW9ucxgDIAEoCFITaW5jbHVkZVRyYW5zYWN0aW9ucw==');
 
 @$core.Deprecated('Use getBlockResponseMessageDescriptor instead')
 const GetBlockResponseMessage$json = {
   '1': 'GetBlockResponseMessage',
   '2': [
-    {
-      '1': 'block',
-      '3': 3,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RpcBlock',
-      '10': 'block'
-    },
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'block', '3': 3, '4': 1, '5': 11, '6': '.protowire.RpcBlock', '10': 'block'},
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `GetBlockResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getBlockResponseMessageDescriptor = $convert.base64Decode(
-    'ChdHZXRCbG9ja1Jlc3BvbnNlTWVzc2FnZRIpCgVibG9jaxgDIAEoCzITLnByb3Rvd2lyZS5ScG'
-    'NCbG9ja1IFYmxvY2sSKgoFZXJyb3IY6AcgASgLMhMucHJvdG93aXJlLlJQQ0Vycm9yUgVlcnJv'
-    'cg==');
+final $typed_data.Uint8List getBlockResponseMessageDescriptor = $convert
+    .base64Decode('ChdHZXRCbG9ja1Jlc3BvbnNlTWVzc2FnZRIpCgVibG9jaxgDIAEoCzITLnByb3Rvd2lyZS5ScG'
+        'NCbG9ja1IFYmxvY2sSKgoFZXJyb3IY6AcgASgLMhMucHJvdG93aXJlLlJQQ0Vycm9yUgVlcnJv'
+        'cg==');
 
 @$core.Deprecated('Use getSubnetworkRequestMessageDescriptor instead')
 const GetSubnetworkRequestMessage$json = {
@@ -1336,9 +1036,8 @@ const GetSubnetworkRequestMessage$json = {
 };
 
 /// Descriptor for `GetSubnetworkRequestMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getSubnetworkRequestMessageDescriptor =
-    $convert.base64Decode(
-        'ChtHZXRTdWJuZXR3b3JrUmVxdWVzdE1lc3NhZ2USIgoMc3VibmV0d29ya0lkGAEgASgJUgxzdW'
+final $typed_data.Uint8List getSubnetworkRequestMessageDescriptor = $convert
+    .base64Decode('ChtHZXRTdWJuZXR3b3JrUmVxdWVzdE1lc3NhZ2USIgoMc3VibmV0d29ya0lkGAEgASgJUgxzdW'
         'JuZXR3b3JrSWQ=');
 
 @$core.Deprecated('Use getSubnetworkResponseMessageDescriptor instead')
@@ -1346,25 +1045,16 @@ const GetSubnetworkResponseMessage$json = {
   '1': 'GetSubnetworkResponseMessage',
   '2': [
     {'1': 'gasLimit', '3': 1, '4': 1, '5': 4, '10': 'gasLimit'},
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `GetSubnetworkResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getSubnetworkResponseMessageDescriptor =
-    $convert.base64Decode(
-        'ChxHZXRTdWJuZXR3b3JrUmVzcG9uc2VNZXNzYWdlEhoKCGdhc0xpbWl0GAEgASgEUghnYXNMaW'
+final $typed_data.Uint8List getSubnetworkResponseMessageDescriptor = $convert
+    .base64Decode('ChxHZXRTdWJuZXR3b3JrUmVzcG9uc2VNZXNzYWdlEhoKCGdhc0xpbWl0GAEgASgEUghnYXNMaW'
         '1pdBIqCgVlcnJvchjoByABKAsyEy5wcm90b3dpcmUuUlBDRXJyb3JSBWVycm9y');
 
-@$core
-    .Deprecated('Use getVirtualChainFromBlockRequestMessageDescriptor instead')
+@$core.Deprecated('Use getVirtualChainFromBlockRequestMessageDescriptor instead')
 const GetVirtualChainFromBlockRequestMessage$json = {
   '1': 'GetVirtualChainFromBlockRequestMessage',
   '2': [
@@ -1392,9 +1082,8 @@ const GetVirtualChainFromBlockRequestMessage$json = {
 };
 
 /// Descriptor for `GetVirtualChainFromBlockRequestMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getVirtualChainFromBlockRequestMessageDescriptor =
-    $convert.base64Decode(
-        'CiZHZXRWaXJ0dWFsQ2hhaW5Gcm9tQmxvY2tSZXF1ZXN0TWVzc2FnZRIcCglzdGFydEhhc2gYAS'
+final $typed_data.Uint8List getVirtualChainFromBlockRequestMessageDescriptor = $convert
+    .base64Decode('CiZHZXRWaXJ0dWFsQ2hhaW5Gcm9tQmxvY2tSZXF1ZXN0TWVzc2FnZRIcCglzdGFydEhhc2gYAS'
         'ABKAlSCXN0YXJ0SGFzaBJECh1pbmNsdWRlQWNjZXB0ZWRUcmFuc2FjdGlvbklkcxgCIAEoCFId'
         'aW5jbHVkZUFjY2VwdGVkVHJhbnNhY3Rpb25JZHMSNwoUbWluQ29uZmlybWF0aW9uQ291bnQYAy'
         'ABKARIAFIUbWluQ29uZmlybWF0aW9uQ291bnSIAQFCFwoVX21pbkNvbmZpcm1hdGlvbkNvdW50');
@@ -1403,48 +1092,23 @@ final $typed_data.Uint8List getVirtualChainFromBlockRequestMessageDescriptor =
 const RpcAcceptedTransactionIds$json = {
   '1': 'RpcAcceptedTransactionIds',
   '2': [
-    {
-      '1': 'acceptingBlockHash',
-      '3': 1,
-      '4': 1,
-      '5': 9,
-      '10': 'acceptingBlockHash'
-    },
-    {
-      '1': 'acceptedTransactionIds',
-      '3': 2,
-      '4': 3,
-      '5': 9,
-      '10': 'acceptedTransactionIds'
-    },
+    {'1': 'acceptingBlockHash', '3': 1, '4': 1, '5': 9, '10': 'acceptingBlockHash'},
+    {'1': 'acceptedTransactionIds', '3': 2, '4': 3, '5': 9, '10': 'acceptedTransactionIds'},
   ],
 };
 
 /// Descriptor for `RpcAcceptedTransactionIds`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List rpcAcceptedTransactionIdsDescriptor = $convert.base64Decode(
-    'ChlScGNBY2NlcHRlZFRyYW5zYWN0aW9uSWRzEi4KEmFjY2VwdGluZ0Jsb2NrSGFzaBgBIAEoCV'
-    'ISYWNjZXB0aW5nQmxvY2tIYXNoEjYKFmFjY2VwdGVkVHJhbnNhY3Rpb25JZHMYAiADKAlSFmFj'
-    'Y2VwdGVkVHJhbnNhY3Rpb25JZHM=');
+final $typed_data.Uint8List rpcAcceptedTransactionIdsDescriptor = $convert
+    .base64Decode('ChlScGNBY2NlcHRlZFRyYW5zYWN0aW9uSWRzEi4KEmFjY2VwdGluZ0Jsb2NrSGFzaBgBIAEoCV'
+        'ISYWNjZXB0aW5nQmxvY2tIYXNoEjYKFmFjY2VwdGVkVHJhbnNhY3Rpb25JZHMYAiADKAlSFmFj'
+        'Y2VwdGVkVHJhbnNhY3Rpb25JZHM=');
 
-@$core
-    .Deprecated('Use getVirtualChainFromBlockResponseMessageDescriptor instead')
+@$core.Deprecated('Use getVirtualChainFromBlockResponseMessageDescriptor instead')
 const GetVirtualChainFromBlockResponseMessage$json = {
   '1': 'GetVirtualChainFromBlockResponseMessage',
   '2': [
-    {
-      '1': 'removedChainBlockHashes',
-      '3': 1,
-      '4': 3,
-      '5': 9,
-      '10': 'removedChainBlockHashes'
-    },
-    {
-      '1': 'addedChainBlockHashes',
-      '3': 3,
-      '4': 3,
-      '5': 9,
-      '10': 'addedChainBlockHashes'
-    },
+    {'1': 'removedChainBlockHashes', '3': 1, '4': 3, '5': 9, '10': 'removedChainBlockHashes'},
+    {'1': 'addedChainBlockHashes', '3': 3, '4': 3, '5': 9, '10': 'addedChainBlockHashes'},
     {
       '1': 'acceptedTransactionIds',
       '3': 2,
@@ -1453,21 +1117,13 @@ const GetVirtualChainFromBlockResponseMessage$json = {
       '6': '.protowire.RpcAcceptedTransactionIds',
       '10': 'acceptedTransactionIds'
     },
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `GetVirtualChainFromBlockResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getVirtualChainFromBlockResponseMessageDescriptor =
-    $convert.base64Decode(
-        'CidHZXRWaXJ0dWFsQ2hhaW5Gcm9tQmxvY2tSZXNwb25zZU1lc3NhZ2USOAoXcmVtb3ZlZENoYW'
+final $typed_data.Uint8List getVirtualChainFromBlockResponseMessageDescriptor = $convert
+    .base64Decode('CidHZXRWaXJ0dWFsQ2hhaW5Gcm9tQmxvY2tSZXNwb25zZU1lc3NhZ2USOAoXcmVtb3ZlZENoYW'
         'luQmxvY2tIYXNoZXMYASADKAlSF3JlbW92ZWRDaGFpbkJsb2NrSGFzaGVzEjQKFWFkZGVkQ2hh'
         'aW5CbG9ja0hhc2hlcxgDIAMoCVIVYWRkZWRDaGFpbkJsb2NrSGFzaGVzElwKFmFjY2VwdGVkVH'
         'JhbnNhY3Rpb25JZHMYAiADKAsyJC5wcm90b3dpcmUuUnBjQWNjZXB0ZWRUcmFuc2FjdGlvbklk'
@@ -1480,51 +1136,31 @@ const GetBlocksRequestMessage$json = {
   '2': [
     {'1': 'lowHash', '3': 1, '4': 1, '5': 9, '10': 'lowHash'},
     {'1': 'includeBlocks', '3': 2, '4': 1, '5': 8, '10': 'includeBlocks'},
-    {
-      '1': 'includeTransactions',
-      '3': 3,
-      '4': 1,
-      '5': 8,
-      '10': 'includeTransactions'
-    },
+    {'1': 'includeTransactions', '3': 3, '4': 1, '5': 8, '10': 'includeTransactions'},
   ],
 };
 
 /// Descriptor for `GetBlocksRequestMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getBlocksRequestMessageDescriptor = $convert.base64Decode(
-    'ChdHZXRCbG9ja3NSZXF1ZXN0TWVzc2FnZRIYCgdsb3dIYXNoGAEgASgJUgdsb3dIYXNoEiQKDW'
-    'luY2x1ZGVCbG9ja3MYAiABKAhSDWluY2x1ZGVCbG9ja3MSMAoTaW5jbHVkZVRyYW5zYWN0aW9u'
-    'cxgDIAEoCFITaW5jbHVkZVRyYW5zYWN0aW9ucw==');
+final $typed_data.Uint8List getBlocksRequestMessageDescriptor = $convert
+    .base64Decode('ChdHZXRCbG9ja3NSZXF1ZXN0TWVzc2FnZRIYCgdsb3dIYXNoGAEgASgJUgdsb3dIYXNoEiQKDW'
+        'luY2x1ZGVCbG9ja3MYAiABKAhSDWluY2x1ZGVCbG9ja3MSMAoTaW5jbHVkZVRyYW5zYWN0aW9u'
+        'cxgDIAEoCFITaW5jbHVkZVRyYW5zYWN0aW9ucw==');
 
 @$core.Deprecated('Use getBlocksResponseMessageDescriptor instead')
 const GetBlocksResponseMessage$json = {
   '1': 'GetBlocksResponseMessage',
   '2': [
     {'1': 'blockHashes', '3': 4, '4': 3, '5': 9, '10': 'blockHashes'},
-    {
-      '1': 'blocks',
-      '3': 3,
-      '4': 3,
-      '5': 11,
-      '6': '.protowire.RpcBlock',
-      '10': 'blocks'
-    },
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'blocks', '3': 3, '4': 3, '5': 11, '6': '.protowire.RpcBlock', '10': 'blocks'},
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `GetBlocksResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getBlocksResponseMessageDescriptor = $convert.base64Decode(
-    'ChhHZXRCbG9ja3NSZXNwb25zZU1lc3NhZ2USIAoLYmxvY2tIYXNoZXMYBCADKAlSC2Jsb2NrSG'
-    'FzaGVzEisKBmJsb2NrcxgDIAMoCzITLnByb3Rvd2lyZS5ScGNCbG9ja1IGYmxvY2tzEioKBWVy'
-    'cm9yGOgHIAEoCzITLnByb3Rvd2lyZS5SUENFcnJvclIFZXJyb3I=');
+final $typed_data.Uint8List getBlocksResponseMessageDescriptor = $convert
+    .base64Decode('ChhHZXRCbG9ja3NSZXNwb25zZU1lc3NhZ2USIAoLYmxvY2tIYXNoZXMYBCADKAlSC2Jsb2NrSG'
+        'FzaGVzEisKBmJsb2NrcxgDIAMoCzITLnByb3Rvd2lyZS5ScGNCbG9ja1IGYmxvY2tzEioKBWVy'
+        'cm9yGOgHIAEoCzITLnByb3Rvd2lyZS5SUENFcnJvclIFZXJyb3I=');
 
 @$core.Deprecated('Use getBlockCountRequestMessageDescriptor instead')
 const GetBlockCountRequestMessage$json = {
@@ -1541,21 +1177,13 @@ const GetBlockCountResponseMessage$json = {
   '2': [
     {'1': 'blockCount', '3': 1, '4': 1, '5': 4, '10': 'blockCount'},
     {'1': 'headerCount', '3': 2, '4': 1, '5': 4, '10': 'headerCount'},
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `GetBlockCountResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getBlockCountResponseMessageDescriptor =
-    $convert.base64Decode(
-        'ChxHZXRCbG9ja0NvdW50UmVzcG9uc2VNZXNzYWdlEh4KCmJsb2NrQ291bnQYASABKARSCmJsb2'
+final $typed_data.Uint8List getBlockCountResponseMessageDescriptor = $convert
+    .base64Decode('ChxHZXRCbG9ja0NvdW50UmVzcG9uc2VNZXNzYWdlEh4KCmJsb2NrQ291bnQYASABKARSCmJsb2'
         'NrQ291bnQSIAoLaGVhZGVyQ291bnQYAiABKARSC2hlYWRlckNvdW50EioKBWVycm9yGOgHIAEo'
         'CzITLnByb3Rvd2lyZS5SUENFcnJvclIFZXJyb3I=');
 
@@ -1578,78 +1206,49 @@ const GetBlockDagInfoResponseMessage$json = {
     {'1': 'tipHashes', '3': 4, '4': 3, '5': 9, '10': 'tipHashes'},
     {'1': 'difficulty', '3': 5, '4': 1, '5': 1, '10': 'difficulty'},
     {'1': 'pastMedianTime', '3': 6, '4': 1, '5': 3, '10': 'pastMedianTime'},
-    {
-      '1': 'virtualParentHashes',
-      '3': 7,
-      '4': 3,
-      '5': 9,
-      '10': 'virtualParentHashes'
-    },
+    {'1': 'virtualParentHashes', '3': 7, '4': 3, '5': 9, '10': 'virtualParentHashes'},
     {'1': 'pruningPointHash', '3': 8, '4': 1, '5': 9, '10': 'pruningPointHash'},
     {'1': 'virtualDaaScore', '3': 9, '4': 1, '5': 4, '10': 'virtualDaaScore'},
     {'1': 'sink', '3': 10, '4': 1, '5': 9, '10': 'sink'},
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `GetBlockDagInfoResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getBlockDagInfoResponseMessageDescriptor = $convert.base64Decode(
-    'Ch5HZXRCbG9ja0RhZ0luZm9SZXNwb25zZU1lc3NhZ2USIAoLbmV0d29ya05hbWUYASABKAlSC2'
-    '5ldHdvcmtOYW1lEh4KCmJsb2NrQ291bnQYAiABKARSCmJsb2NrQ291bnQSIAoLaGVhZGVyQ291'
-    'bnQYAyABKARSC2hlYWRlckNvdW50EhwKCXRpcEhhc2hlcxgEIAMoCVIJdGlwSGFzaGVzEh4KCm'
-    'RpZmZpY3VsdHkYBSABKAFSCmRpZmZpY3VsdHkSJgoOcGFzdE1lZGlhblRpbWUYBiABKANSDnBh'
-    'c3RNZWRpYW5UaW1lEjAKE3ZpcnR1YWxQYXJlbnRIYXNoZXMYByADKAlSE3ZpcnR1YWxQYXJlbn'
-    'RIYXNoZXMSKgoQcHJ1bmluZ1BvaW50SGFzaBgIIAEoCVIQcHJ1bmluZ1BvaW50SGFzaBIoCg92'
-    'aXJ0dWFsRGFhU2NvcmUYCSABKARSD3ZpcnR1YWxEYWFTY29yZRISCgRzaW5rGAogASgJUgRzaW'
-    '5rEioKBWVycm9yGOgHIAEoCzITLnByb3Rvd2lyZS5SUENFcnJvclIFZXJyb3I=');
+final $typed_data.Uint8List getBlockDagInfoResponseMessageDescriptor = $convert
+    .base64Decode('Ch5HZXRCbG9ja0RhZ0luZm9SZXNwb25zZU1lc3NhZ2USIAoLbmV0d29ya05hbWUYASABKAlSC2'
+        '5ldHdvcmtOYW1lEh4KCmJsb2NrQ291bnQYAiABKARSCmJsb2NrQ291bnQSIAoLaGVhZGVyQ291'
+        'bnQYAyABKARSC2hlYWRlckNvdW50EhwKCXRpcEhhc2hlcxgEIAMoCVIJdGlwSGFzaGVzEh4KCm'
+        'RpZmZpY3VsdHkYBSABKAFSCmRpZmZpY3VsdHkSJgoOcGFzdE1lZGlhblRpbWUYBiABKANSDnBh'
+        'c3RNZWRpYW5UaW1lEjAKE3ZpcnR1YWxQYXJlbnRIYXNoZXMYByADKAlSE3ZpcnR1YWxQYXJlbn'
+        'RIYXNoZXMSKgoQcHJ1bmluZ1BvaW50SGFzaBgIIAEoCVIQcHJ1bmluZ1BvaW50SGFzaBIoCg92'
+        'aXJ0dWFsRGFhU2NvcmUYCSABKARSD3ZpcnR1YWxEYWFTY29yZRISCgRzaW5rGAogASgJUgRzaW'
+        '5rEioKBWVycm9yGOgHIAEoCzITLnByb3Rvd2lyZS5SUENFcnJvclIFZXJyb3I=');
 
 @$core.Deprecated('Use resolveFinalityConflictRequestMessageDescriptor instead')
 const ResolveFinalityConflictRequestMessage$json = {
   '1': 'ResolveFinalityConflictRequestMessage',
   '2': [
-    {
-      '1': 'finalityBlockHash',
-      '3': 1,
-      '4': 1,
-      '5': 9,
-      '10': 'finalityBlockHash'
-    },
+    {'1': 'finalityBlockHash', '3': 1, '4': 1, '5': 9, '10': 'finalityBlockHash'},
   ],
 };
 
 /// Descriptor for `ResolveFinalityConflictRequestMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List resolveFinalityConflictRequestMessageDescriptor =
-    $convert.base64Decode(
-        'CiVSZXNvbHZlRmluYWxpdHlDb25mbGljdFJlcXVlc3RNZXNzYWdlEiwKEWZpbmFsaXR5QmxvY2'
+final $typed_data.Uint8List resolveFinalityConflictRequestMessageDescriptor = $convert
+    .base64Decode('CiVSZXNvbHZlRmluYWxpdHlDb25mbGljdFJlcXVlc3RNZXNzYWdlEiwKEWZpbmFsaXR5QmxvY2'
         'tIYXNoGAEgASgJUhFmaW5hbGl0eUJsb2NrSGFzaA==');
 
-@$core
-    .Deprecated('Use resolveFinalityConflictResponseMessageDescriptor instead')
+@$core.Deprecated('Use resolveFinalityConflictResponseMessageDescriptor instead')
 const ResolveFinalityConflictResponseMessage$json = {
   '1': 'ResolveFinalityConflictResponseMessage',
   '2': [
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `ResolveFinalityConflictResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List resolveFinalityConflictResponseMessageDescriptor =
-    $convert.base64Decode(
-        'CiZSZXNvbHZlRmluYWxpdHlDb25mbGljdFJlc3BvbnNlTWVzc2FnZRIqCgVlcnJvchjoByABKA'
+final $typed_data.Uint8List resolveFinalityConflictResponseMessageDescriptor = $convert
+    .base64Decode('CiZSZXNvbHZlRmluYWxpdHlDb25mbGljdFJlc3BvbnNlTWVzc2FnZRIqCgVlcnJvchjoByABKA'
         'syEy5wcm90b3dpcmUuUlBDRXJyb3JSBWVycm9y');
 
 @$core.Deprecated('Use notifyFinalityConflictRequestMessageDescriptor instead')
@@ -1668,72 +1267,47 @@ const NotifyFinalityConflictRequestMessage$json = {
 };
 
 /// Descriptor for `NotifyFinalityConflictRequestMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List notifyFinalityConflictRequestMessageDescriptor =
-    $convert.base64Decode(
-        'CiROb3RpZnlGaW5hbGl0eUNvbmZsaWN0UmVxdWVzdE1lc3NhZ2USNQoHY29tbWFuZBhlIAEoDj'
+final $typed_data.Uint8List notifyFinalityConflictRequestMessageDescriptor = $convert
+    .base64Decode('CiROb3RpZnlGaW5hbGl0eUNvbmZsaWN0UmVxdWVzdE1lc3NhZ2USNQoHY29tbWFuZBhlIAEoDj'
         'IbLnByb3Rvd2lyZS5ScGNOb3RpZnlDb21tYW5kUgdjb21tYW5k');
 
 @$core.Deprecated('Use notifyFinalityConflictResponseMessageDescriptor instead')
 const NotifyFinalityConflictResponseMessage$json = {
   '1': 'NotifyFinalityConflictResponseMessage',
   '2': [
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `NotifyFinalityConflictResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List notifyFinalityConflictResponseMessageDescriptor =
-    $convert.base64Decode(
-        'CiVOb3RpZnlGaW5hbGl0eUNvbmZsaWN0UmVzcG9uc2VNZXNzYWdlEioKBWVycm9yGOgHIAEoCz'
+final $typed_data.Uint8List notifyFinalityConflictResponseMessageDescriptor = $convert
+    .base64Decode('CiVOb3RpZnlGaW5hbGl0eUNvbmZsaWN0UmVzcG9uc2VNZXNzYWdlEioKBWVycm9yGOgHIAEoCz'
         'ITLnByb3Rvd2lyZS5SUENFcnJvclIFZXJyb3I=');
 
 @$core.Deprecated('Use finalityConflictNotificationMessageDescriptor instead')
 const FinalityConflictNotificationMessage$json = {
   '1': 'FinalityConflictNotificationMessage',
   '2': [
-    {
-      '1': 'violatingBlockHash',
-      '3': 1,
-      '4': 1,
-      '5': 9,
-      '10': 'violatingBlockHash'
-    },
+    {'1': 'violatingBlockHash', '3': 1, '4': 1, '5': 9, '10': 'violatingBlockHash'},
   ],
 };
 
 /// Descriptor for `FinalityConflictNotificationMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List finalityConflictNotificationMessageDescriptor =
-    $convert.base64Decode(
-        'CiNGaW5hbGl0eUNvbmZsaWN0Tm90aWZpY2F0aW9uTWVzc2FnZRIuChJ2aW9sYXRpbmdCbG9ja0'
+final $typed_data.Uint8List finalityConflictNotificationMessageDescriptor = $convert
+    .base64Decode('CiNGaW5hbGl0eUNvbmZsaWN0Tm90aWZpY2F0aW9uTWVzc2FnZRIuChJ2aW9sYXRpbmdCbG9ja0'
         'hhc2gYASABKAlSEnZpb2xhdGluZ0Jsb2NrSGFzaA==');
 
-@$core.Deprecated(
-    'Use finalityConflictResolvedNotificationMessageDescriptor instead')
+@$core.Deprecated('Use finalityConflictResolvedNotificationMessageDescriptor instead')
 const FinalityConflictResolvedNotificationMessage$json = {
   '1': 'FinalityConflictResolvedNotificationMessage',
   '2': [
-    {
-      '1': 'finalityBlockHash',
-      '3': 1,
-      '4': 1,
-      '5': 9,
-      '10': 'finalityBlockHash'
-    },
+    {'1': 'finalityBlockHash', '3': 1, '4': 1, '5': 9, '10': 'finalityBlockHash'},
   ],
 };
 
 /// Descriptor for `FinalityConflictResolvedNotificationMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List
-    finalityConflictResolvedNotificationMessageDescriptor =
-    $convert.base64Decode(
-        'CitGaW5hbGl0eUNvbmZsaWN0UmVzb2x2ZWROb3RpZmljYXRpb25NZXNzYWdlEiwKEWZpbmFsaX'
+final $typed_data.Uint8List finalityConflictResolvedNotificationMessageDescriptor = $convert
+    .base64Decode('CitGaW5hbGl0eUNvbmZsaWN0UmVzb2x2ZWROb3RpZmljYXRpb25NZXNzYWdlEiwKEWZpbmFsaX'
         'R5QmxvY2tIYXNoGAEgASgJUhFmaW5hbGl0eUJsb2NrSGFzaA==');
 
 @$core.Deprecated('Use shutdownRequestMessageDescriptor instead')
@@ -1749,21 +1323,13 @@ final $typed_data.Uint8List shutdownRequestMessageDescriptor =
 const ShutdownResponseMessage$json = {
   '1': 'ShutdownResponseMessage',
   '2': [
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `ShutdownResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List shutdownResponseMessageDescriptor =
-    $convert.base64Decode(
-        'ChdTaHV0ZG93blJlc3BvbnNlTWVzc2FnZRIqCgVlcnJvchjoByABKAsyEy5wcm90b3dpcmUuUl'
+final $typed_data.Uint8List shutdownResponseMessageDescriptor = $convert
+    .base64Decode('ChdTaHV0ZG93blJlc3BvbnNlTWVzc2FnZRIqCgVlcnJvchjoByABKAsyEy5wcm90b3dpcmUuUl'
         'BDRXJyb3JSBWVycm9y');
 
 @$core.Deprecated('Use getHeadersRequestMessageDescriptor instead')
@@ -1777,31 +1343,23 @@ const GetHeadersRequestMessage$json = {
 };
 
 /// Descriptor for `GetHeadersRequestMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getHeadersRequestMessageDescriptor = $convert.base64Decode(
-    'ChhHZXRIZWFkZXJzUmVxdWVzdE1lc3NhZ2USHAoJc3RhcnRIYXNoGAEgASgJUglzdGFydEhhc2'
-    'gSFAoFbGltaXQYAiABKARSBWxpbWl0EiAKC2lzQXNjZW5kaW5nGAMgASgIUgtpc0FzY2VuZGlu'
-    'Zw==');
+final $typed_data.Uint8List getHeadersRequestMessageDescriptor = $convert
+    .base64Decode('ChhHZXRIZWFkZXJzUmVxdWVzdE1lc3NhZ2USHAoJc3RhcnRIYXNoGAEgASgJUglzdGFydEhhc2'
+        'gSFAoFbGltaXQYAiABKARSBWxpbWl0EiAKC2lzQXNjZW5kaW5nGAMgASgIUgtpc0FzY2VuZGlu'
+        'Zw==');
 
 @$core.Deprecated('Use getHeadersResponseMessageDescriptor instead')
 const GetHeadersResponseMessage$json = {
   '1': 'GetHeadersResponseMessage',
   '2': [
     {'1': 'headers', '3': 1, '4': 3, '5': 9, '10': 'headers'},
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `GetHeadersResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getHeadersResponseMessageDescriptor =
-    $convert.base64Decode(
-        'ChlHZXRIZWFkZXJzUmVzcG9uc2VNZXNzYWdlEhgKB2hlYWRlcnMYASADKAlSB2hlYWRlcnMSKg'
+final $typed_data.Uint8List getHeadersResponseMessageDescriptor = $convert
+    .base64Decode('ChlHZXRIZWFkZXJzUmVzcG9uc2VNZXNzYWdlEhgKB2hlYWRlcnMYASADKAlSB2hlYWRlcnMSKg'
         'oFZXJyb3IY6AcgASgLMhMucHJvdG93aXJlLlJQQ0Vycm9yUgVlcnJvcg==');
 
 @$core.Deprecated('Use notifyUtxosChangedRequestMessageDescriptor instead')
@@ -1821,9 +1379,8 @@ const NotifyUtxosChangedRequestMessage$json = {
 };
 
 /// Descriptor for `NotifyUtxosChangedRequestMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List notifyUtxosChangedRequestMessageDescriptor =
-    $convert.base64Decode(
-        'CiBOb3RpZnlVdHhvc0NoYW5nZWRSZXF1ZXN0TWVzc2FnZRIcCglhZGRyZXNzZXMYASADKAlSCW'
+final $typed_data.Uint8List notifyUtxosChangedRequestMessageDescriptor = $convert
+    .base64Decode('CiBOb3RpZnlVdHhvc0NoYW5nZWRSZXF1ZXN0TWVzc2FnZRIcCglhZGRyZXNzZXMYASADKAlSCW'
         'FkZHJlc3NlcxI1Cgdjb21tYW5kGGUgASgOMhsucHJvdG93aXJlLlJwY05vdGlmeUNvbW1hbmRS'
         'B2NvbW1hbmQ=');
 
@@ -1831,21 +1388,13 @@ final $typed_data.Uint8List notifyUtxosChangedRequestMessageDescriptor =
 const NotifyUtxosChangedResponseMessage$json = {
   '1': 'NotifyUtxosChangedResponseMessage',
   '2': [
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `NotifyUtxosChangedResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List notifyUtxosChangedResponseMessageDescriptor =
-    $convert.base64Decode(
-        'CiFOb3RpZnlVdHhvc0NoYW5nZWRSZXNwb25zZU1lc3NhZ2USKgoFZXJyb3IY6AcgASgLMhMucH'
+final $typed_data.Uint8List notifyUtxosChangedResponseMessageDescriptor = $convert
+    .base64Decode('CiFOb3RpZnlVdHhvc0NoYW5nZWRSZXNwb25zZU1lc3NhZ2USKgoFZXJyb3IY6AcgASgLMhMucH'
         'JvdG93aXJlLlJQQ0Vycm9yUgVlcnJvcg==');
 
 @$core.Deprecated('Use utxosChangedNotificationMessageDescriptor instead')
@@ -1872,9 +1421,8 @@ const UtxosChangedNotificationMessage$json = {
 };
 
 /// Descriptor for `UtxosChangedNotificationMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List utxosChangedNotificationMessageDescriptor =
-    $convert.base64Decode(
-        'Ch9VdHhvc0NoYW5nZWROb3RpZmljYXRpb25NZXNzYWdlEjkKBWFkZGVkGAEgAygLMiMucHJvdG'
+final $typed_data.Uint8List utxosChangedNotificationMessageDescriptor = $convert
+    .base64Decode('Ch9VdHhvc0NoYW5nZWROb3RpZmljYXRpb25NZXNzYWdlEjkKBWFkZGVkGAEgAygLMiMucHJvdG'
         '93aXJlLlJwY1V0eG9zQnlBZGRyZXNzZXNFbnRyeVIFYWRkZWQSPQoHcmVtb3ZlZBgCIAMoCzIj'
         'LnByb3Rvd2lyZS5ScGNVdHhvc0J5QWRkcmVzc2VzRW50cnlSB3JlbW92ZWQ=');
 
@@ -1883,33 +1431,18 @@ const RpcUtxosByAddressesEntry$json = {
   '1': 'RpcUtxosByAddressesEntry',
   '2': [
     {'1': 'address', '3': 1, '4': 1, '5': 9, '10': 'address'},
-    {
-      '1': 'outpoint',
-      '3': 2,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RpcOutpoint',
-      '10': 'outpoint'
-    },
-    {
-      '1': 'utxoEntry',
-      '3': 3,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RpcUtxoEntry',
-      '10': 'utxoEntry'
-    },
+    {'1': 'outpoint', '3': 2, '4': 1, '5': 11, '6': '.protowire.RpcOutpoint', '10': 'outpoint'},
+    {'1': 'utxoEntry', '3': 3, '4': 1, '5': 11, '6': '.protowire.RpcUtxoEntry', '10': 'utxoEntry'},
   ],
 };
 
 /// Descriptor for `RpcUtxosByAddressesEntry`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List rpcUtxosByAddressesEntryDescriptor = $convert.base64Decode(
-    'ChhScGNVdHhvc0J5QWRkcmVzc2VzRW50cnkSGAoHYWRkcmVzcxgBIAEoCVIHYWRkcmVzcxIyCg'
-    'hvdXRwb2ludBgCIAEoCzIWLnByb3Rvd2lyZS5ScGNPdXRwb2ludFIIb3V0cG9pbnQSNQoJdXR4'
-    'b0VudHJ5GAMgASgLMhcucHJvdG93aXJlLlJwY1V0eG9FbnRyeVIJdXR4b0VudHJ5');
+final $typed_data.Uint8List rpcUtxosByAddressesEntryDescriptor = $convert
+    .base64Decode('ChhScGNVdHhvc0J5QWRkcmVzc2VzRW50cnkSGAoHYWRkcmVzcxgBIAEoCVIHYWRkcmVzcxIyCg'
+        'hvdXRwb2ludBgCIAEoCzIWLnByb3Rvd2lyZS5ScGNPdXRwb2ludFIIb3V0cG9pbnQSNQoJdXR4'
+        'b0VudHJ5GAMgASgLMhcucHJvdG93aXJlLlJwY1V0eG9FbnRyeVIJdXR4b0VudHJ5');
 
-@$core
-    .Deprecated('Use stopNotifyingUtxosChangedRequestMessageDescriptor instead')
+@$core.Deprecated('Use stopNotifyingUtxosChangedRequestMessageDescriptor instead')
 const StopNotifyingUtxosChangedRequestMessage$json = {
   '1': 'StopNotifyingUtxosChangedRequestMessage',
   '2': [
@@ -1918,31 +1451,21 @@ const StopNotifyingUtxosChangedRequestMessage$json = {
 };
 
 /// Descriptor for `StopNotifyingUtxosChangedRequestMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List stopNotifyingUtxosChangedRequestMessageDescriptor =
-    $convert.base64Decode(
-        'CidTdG9wTm90aWZ5aW5nVXR4b3NDaGFuZ2VkUmVxdWVzdE1lc3NhZ2USHAoJYWRkcmVzc2VzGA'
+final $typed_data.Uint8List stopNotifyingUtxosChangedRequestMessageDescriptor = $convert
+    .base64Decode('CidTdG9wTm90aWZ5aW5nVXR4b3NDaGFuZ2VkUmVxdWVzdE1lc3NhZ2USHAoJYWRkcmVzc2VzGA'
         'EgAygJUglhZGRyZXNzZXM=');
 
-@$core.Deprecated(
-    'Use stopNotifyingUtxosChangedResponseMessageDescriptor instead')
+@$core.Deprecated('Use stopNotifyingUtxosChangedResponseMessageDescriptor instead')
 const StopNotifyingUtxosChangedResponseMessage$json = {
   '1': 'StopNotifyingUtxosChangedResponseMessage',
   '2': [
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `StopNotifyingUtxosChangedResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List stopNotifyingUtxosChangedResponseMessageDescriptor =
-    $convert.base64Decode(
-        'CihTdG9wTm90aWZ5aW5nVXR4b3NDaGFuZ2VkUmVzcG9uc2VNZXNzYWdlEioKBWVycm9yGOgHIA'
+final $typed_data.Uint8List stopNotifyingUtxosChangedResponseMessageDescriptor = $convert
+    .base64Decode('CihTdG9wTm90aWZ5aW5nVXR4b3NDaGFuZ2VkUmVzcG9uc2VNZXNzYWdlEioKBWVycm9yGOgHIA'
         'EoCzITLnByb3Rvd2lyZS5SUENFcnJvclIFZXJyb3I=');
 
 @$core.Deprecated('Use getUtxosByAddressesRequestMessageDescriptor instead')
@@ -1954,9 +1477,8 @@ const GetUtxosByAddressesRequestMessage$json = {
 };
 
 /// Descriptor for `GetUtxosByAddressesRequestMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getUtxosByAddressesRequestMessageDescriptor =
-    $convert.base64Decode(
-        'CiFHZXRVdHhvc0J5QWRkcmVzc2VzUmVxdWVzdE1lc3NhZ2USHAoJYWRkcmVzc2VzGAEgAygJUg'
+final $typed_data.Uint8List getUtxosByAddressesRequestMessageDescriptor = $convert
+    .base64Decode('CiFHZXRVdHhvc0J5QWRkcmVzc2VzUmVxdWVzdE1lc3NhZ2USHAoJYWRkcmVzc2VzGAEgAygJUg'
         'lhZGRyZXNzZXM=');
 
 @$core.Deprecated('Use getUtxosByAddressesResponseMessageDescriptor instead')
@@ -1971,21 +1493,13 @@ const GetUtxosByAddressesResponseMessage$json = {
       '6': '.protowire.RpcUtxosByAddressesEntry',
       '10': 'entries'
     },
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `GetUtxosByAddressesResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getUtxosByAddressesResponseMessageDescriptor =
-    $convert.base64Decode(
-        'CiJHZXRVdHhvc0J5QWRkcmVzc2VzUmVzcG9uc2VNZXNzYWdlEj0KB2VudHJpZXMYASADKAsyIy'
+final $typed_data.Uint8List getUtxosByAddressesResponseMessageDescriptor = $convert
+    .base64Decode('CiJHZXRVdHhvc0J5QWRkcmVzc2VzUmVzcG9uc2VNZXNzYWdlEj0KB2VudHJpZXMYASADKAsyIy'
         '5wcm90b3dpcmUuUnBjVXR4b3NCeUFkZHJlc3Nlc0VudHJ5UgdlbnRyaWVzEioKBWVycm9yGOgH'
         'IAEoCzITLnByb3Rvd2lyZS5SUENFcnJvclIFZXJyb3I=');
 
@@ -1998,9 +1512,8 @@ const GetBalanceByAddressRequestMessage$json = {
 };
 
 /// Descriptor for `GetBalanceByAddressRequestMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getBalanceByAddressRequestMessageDescriptor =
-    $convert.base64Decode(
-        'CiFHZXRCYWxhbmNlQnlBZGRyZXNzUmVxdWVzdE1lc3NhZ2USGAoHYWRkcmVzcxgBIAEoCVIHYW'
+final $typed_data.Uint8List getBalanceByAddressRequestMessageDescriptor = $convert
+    .base64Decode('CiFHZXRCYWxhbmNlQnlBZGRyZXNzUmVxdWVzdE1lc3NhZ2USGAoHYWRkcmVzcxgBIAEoCVIHYW'
         'RkcmVzcw==');
 
 @$core.Deprecated('Use getBalanceByAddressResponseMessageDescriptor instead')
@@ -2008,21 +1521,13 @@ const GetBalanceByAddressResponseMessage$json = {
   '1': 'GetBalanceByAddressResponseMessage',
   '2': [
     {'1': 'balance', '3': 1, '4': 1, '5': 4, '10': 'balance'},
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `GetBalanceByAddressResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getBalanceByAddressResponseMessageDescriptor =
-    $convert.base64Decode(
-        'CiJHZXRCYWxhbmNlQnlBZGRyZXNzUmVzcG9uc2VNZXNzYWdlEhgKB2JhbGFuY2UYASABKARSB2'
+final $typed_data.Uint8List getBalanceByAddressResponseMessageDescriptor = $convert
+    .base64Decode('CiJHZXRCYWxhbmNlQnlBZGRyZXNzUmVzcG9uc2VNZXNzYWdlEhgKB2JhbGFuY2UYASABKARSB2'
         'JhbGFuY2USKgoFZXJyb3IY6AcgASgLMhMucHJvdG93aXJlLlJQQ0Vycm9yUgVlcnJvcg==');
 
 @$core.Deprecated('Use getBalancesByAddressesRequestMessageDescriptor instead')
@@ -2034,9 +1539,8 @@ const GetBalancesByAddressesRequestMessage$json = {
 };
 
 /// Descriptor for `GetBalancesByAddressesRequestMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getBalancesByAddressesRequestMessageDescriptor =
-    $convert.base64Decode(
-        'CiRHZXRCYWxhbmNlc0J5QWRkcmVzc2VzUmVxdWVzdE1lc3NhZ2USHAoJYWRkcmVzc2VzGAEgAy'
+final $typed_data.Uint8List getBalancesByAddressesRequestMessageDescriptor = $convert
+    .base64Decode('CiRHZXRCYWxhbmNlc0J5QWRkcmVzc2VzUmVxdWVzdE1lc3NhZ2USHAoJYWRkcmVzc2VzGAEgAy'
         'gJUglhZGRyZXNzZXM=');
 
 @$core.Deprecated('Use rpcBalancesByAddressesEntryDescriptor instead')
@@ -2045,21 +1549,13 @@ const RpcBalancesByAddressesEntry$json = {
   '2': [
     {'1': 'address', '3': 1, '4': 1, '5': 9, '10': 'address'},
     {'1': 'balance', '3': 2, '4': 1, '5': 4, '10': 'balance'},
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `RpcBalancesByAddressesEntry`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List rpcBalancesByAddressesEntryDescriptor =
-    $convert.base64Decode(
-        'ChtScGNCYWxhbmNlc0J5QWRkcmVzc2VzRW50cnkSGAoHYWRkcmVzcxgBIAEoCVIHYWRkcmVzcx'
+final $typed_data.Uint8List rpcBalancesByAddressesEntryDescriptor = $convert
+    .base64Decode('ChtScGNCYWxhbmNlc0J5QWRkcmVzc2VzRW50cnkSGAoHYWRkcmVzcxgBIAEoCVIHYWRkcmVzcx'
         'IYCgdiYWxhbmNlGAIgASgEUgdiYWxhbmNlEioKBWVycm9yGOgHIAEoCzITLnByb3Rvd2lyZS5S'
         'UENFcnJvclIFZXJyb3I=');
 
@@ -2075,21 +1571,13 @@ const GetBalancesByAddressesResponseMessage$json = {
       '6': '.protowire.RpcBalancesByAddressesEntry',
       '10': 'entries'
     },
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `GetBalancesByAddressesResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getBalancesByAddressesResponseMessageDescriptor =
-    $convert.base64Decode(
-        'CiVHZXRCYWxhbmNlc0J5QWRkcmVzc2VzUmVzcG9uc2VNZXNzYWdlEkAKB2VudHJpZXMYASADKA'
+final $typed_data.Uint8List getBalancesByAddressesResponseMessageDescriptor = $convert
+    .base64Decode('CiVHZXRCYWxhbmNlc0J5QWRkcmVzc2VzUmVzcG9uc2VNZXNzYWdlEkAKB2VudHJpZXMYASADKA'
         'syJi5wcm90b3dpcmUuUnBjQmFsYW5jZXNCeUFkZHJlc3Nlc0VudHJ5UgdlbnRyaWVzEioKBWVy'
         'cm9yGOgHIAEoCzITLnByb3Rvd2lyZS5SUENFcnJvclIFZXJyb3I=');
 
@@ -2107,25 +1595,16 @@ const GetSinkBlueScoreResponseMessage$json = {
   '1': 'GetSinkBlueScoreResponseMessage',
   '2': [
     {'1': 'blueScore', '3': 1, '4': 1, '5': 4, '10': 'blueScore'},
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `GetSinkBlueScoreResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getSinkBlueScoreResponseMessageDescriptor =
-    $convert.base64Decode(
-        'Ch9HZXRTaW5rQmx1ZVNjb3JlUmVzcG9uc2VNZXNzYWdlEhwKCWJsdWVTY29yZRgBIAEoBFIJYm'
+final $typed_data.Uint8List getSinkBlueScoreResponseMessageDescriptor = $convert
+    .base64Decode('Ch9HZXRTaW5rQmx1ZVNjb3JlUmVzcG9uc2VNZXNzYWdlEhwKCWJsdWVTY29yZRgBIAEoBFIJYm'
         'x1ZVNjb3JlEioKBWVycm9yGOgHIAEoCzITLnByb3Rvd2lyZS5SUENFcnJvclIFZXJyb3I=');
 
-@$core.Deprecated(
-    'Use notifySinkBlueScoreChangedRequestMessageDescriptor instead')
+@$core.Deprecated('Use notifySinkBlueScoreChangedRequestMessageDescriptor instead')
 const NotifySinkBlueScoreChangedRequestMessage$json = {
   '1': 'NotifySinkBlueScoreChangedRequestMessage',
   '2': [
@@ -2141,35 +1620,24 @@ const NotifySinkBlueScoreChangedRequestMessage$json = {
 };
 
 /// Descriptor for `NotifySinkBlueScoreChangedRequestMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List notifySinkBlueScoreChangedRequestMessageDescriptor =
-    $convert.base64Decode(
-        'CihOb3RpZnlTaW5rQmx1ZVNjb3JlQ2hhbmdlZFJlcXVlc3RNZXNzYWdlEjUKB2NvbW1hbmQYZS'
+final $typed_data.Uint8List notifySinkBlueScoreChangedRequestMessageDescriptor = $convert
+    .base64Decode('CihOb3RpZnlTaW5rQmx1ZVNjb3JlQ2hhbmdlZFJlcXVlc3RNZXNzYWdlEjUKB2NvbW1hbmQYZS'
         'ABKA4yGy5wcm90b3dpcmUuUnBjTm90aWZ5Q29tbWFuZFIHY29tbWFuZA==');
 
-@$core.Deprecated(
-    'Use notifySinkBlueScoreChangedResponseMessageDescriptor instead')
+@$core.Deprecated('Use notifySinkBlueScoreChangedResponseMessageDescriptor instead')
 const NotifySinkBlueScoreChangedResponseMessage$json = {
   '1': 'NotifySinkBlueScoreChangedResponseMessage',
   '2': [
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `NotifySinkBlueScoreChangedResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List
-    notifySinkBlueScoreChangedResponseMessageDescriptor = $convert.base64Decode(
-        'CilOb3RpZnlTaW5rQmx1ZVNjb3JlQ2hhbmdlZFJlc3BvbnNlTWVzc2FnZRIqCgVlcnJvchjoBy'
+final $typed_data.Uint8List notifySinkBlueScoreChangedResponseMessageDescriptor = $convert
+    .base64Decode('CilOb3RpZnlTaW5rQmx1ZVNjb3JlQ2hhbmdlZFJlc3BvbnNlTWVzc2FnZRIqCgVlcnJvchjoBy'
         'ABKAsyEy5wcm90b3dpcmUuUlBDRXJyb3JSBWVycm9y');
 
-@$core
-    .Deprecated('Use sinkBlueScoreChangedNotificationMessageDescriptor instead')
+@$core.Deprecated('Use sinkBlueScoreChangedNotificationMessageDescriptor instead')
 const SinkBlueScoreChangedNotificationMessage$json = {
   '1': 'SinkBlueScoreChangedNotificationMessage',
   '2': [
@@ -2178,13 +1646,11 @@ const SinkBlueScoreChangedNotificationMessage$json = {
 };
 
 /// Descriptor for `SinkBlueScoreChangedNotificationMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List sinkBlueScoreChangedNotificationMessageDescriptor =
-    $convert.base64Decode(
-        'CidTaW5rQmx1ZVNjb3JlQ2hhbmdlZE5vdGlmaWNhdGlvbk1lc3NhZ2USJAoNc2lua0JsdWVTY2'
+final $typed_data.Uint8List sinkBlueScoreChangedNotificationMessageDescriptor = $convert
+    .base64Decode('CidTaW5rQmx1ZVNjb3JlQ2hhbmdlZE5vdGlmaWNhdGlvbk1lc3NhZ2USJAoNc2lua0JsdWVTY2'
         '9yZRgBIAEoBFINc2lua0JsdWVTY29yZQ==');
 
-@$core.Deprecated(
-    'Use notifyVirtualDaaScoreChangedRequestMessageDescriptor instead')
+@$core.Deprecated('Use notifyVirtualDaaScoreChangedRequestMessageDescriptor instead')
 const NotifyVirtualDaaScoreChangedRequestMessage$json = {
   '1': 'NotifyVirtualDaaScoreChangedRequestMessage',
   '2': [
@@ -2200,37 +1666,24 @@ const NotifyVirtualDaaScoreChangedRequestMessage$json = {
 };
 
 /// Descriptor for `NotifyVirtualDaaScoreChangedRequestMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List
-    notifyVirtualDaaScoreChangedRequestMessageDescriptor =
-    $convert.base64Decode(
-        'CipOb3RpZnlWaXJ0dWFsRGFhU2NvcmVDaGFuZ2VkUmVxdWVzdE1lc3NhZ2USNQoHY29tbWFuZB'
+final $typed_data.Uint8List notifyVirtualDaaScoreChangedRequestMessageDescriptor = $convert
+    .base64Decode('CipOb3RpZnlWaXJ0dWFsRGFhU2NvcmVDaGFuZ2VkUmVxdWVzdE1lc3NhZ2USNQoHY29tbWFuZB'
         'hlIAEoDjIbLnByb3Rvd2lyZS5ScGNOb3RpZnlDb21tYW5kUgdjb21tYW5k');
 
-@$core.Deprecated(
-    'Use notifyVirtualDaaScoreChangedResponseMessageDescriptor instead')
+@$core.Deprecated('Use notifyVirtualDaaScoreChangedResponseMessageDescriptor instead')
 const NotifyVirtualDaaScoreChangedResponseMessage$json = {
   '1': 'NotifyVirtualDaaScoreChangedResponseMessage',
   '2': [
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `NotifyVirtualDaaScoreChangedResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List
-    notifyVirtualDaaScoreChangedResponseMessageDescriptor =
-    $convert.base64Decode(
-        'CitOb3RpZnlWaXJ0dWFsRGFhU2NvcmVDaGFuZ2VkUmVzcG9uc2VNZXNzYWdlEioKBWVycm9yGO'
+final $typed_data.Uint8List notifyVirtualDaaScoreChangedResponseMessageDescriptor = $convert
+    .base64Decode('CitOb3RpZnlWaXJ0dWFsRGFhU2NvcmVDaGFuZ2VkUmVzcG9uc2VNZXNzYWdlEioKBWVycm9yGO'
         'gHIAEoCzITLnByb3Rvd2lyZS5SUENFcnJvclIFZXJyb3I=');
 
-@$core.Deprecated(
-    'Use virtualDaaScoreChangedNotificationMessageDescriptor instead')
+@$core.Deprecated('Use virtualDaaScoreChangedNotificationMessageDescriptor instead')
 const VirtualDaaScoreChangedNotificationMessage$json = {
   '1': 'VirtualDaaScoreChangedNotificationMessage',
   '2': [
@@ -2239,13 +1692,11 @@ const VirtualDaaScoreChangedNotificationMessage$json = {
 };
 
 /// Descriptor for `VirtualDaaScoreChangedNotificationMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List
-    virtualDaaScoreChangedNotificationMessageDescriptor = $convert.base64Decode(
-        'CilWaXJ0dWFsRGFhU2NvcmVDaGFuZ2VkTm90aWZpY2F0aW9uTWVzc2FnZRIoCg92aXJ0dWFsRG'
+final $typed_data.Uint8List virtualDaaScoreChangedNotificationMessageDescriptor = $convert
+    .base64Decode('CilWaXJ0dWFsRGFhU2NvcmVDaGFuZ2VkTm90aWZpY2F0aW9uTWVzc2FnZRIoCg92aXJ0dWFsRG'
         'FhU2NvcmUYASABKARSD3ZpcnR1YWxEYWFTY29yZQ==');
 
-@$core.Deprecated(
-    'Use notifyPruningPointUtxoSetOverrideRequestMessageDescriptor instead')
+@$core.Deprecated('Use notifyPruningPointUtxoSetOverrideRequestMessageDescriptor instead')
 const NotifyPruningPointUtxoSetOverrideRequestMessage$json = {
   '1': 'NotifyPruningPointUtxoSetOverrideRequestMessage',
   '2': [
@@ -2261,82 +1712,56 @@ const NotifyPruningPointUtxoSetOverrideRequestMessage$json = {
 };
 
 /// Descriptor for `NotifyPruningPointUtxoSetOverrideRequestMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List
-    notifyPruningPointUtxoSetOverrideRequestMessageDescriptor =
-    $convert.base64Decode(
-        'Ci9Ob3RpZnlQcnVuaW5nUG9pbnRVdHhvU2V0T3ZlcnJpZGVSZXF1ZXN0TWVzc2FnZRI1Cgdjb2'
+final $typed_data.Uint8List notifyPruningPointUtxoSetOverrideRequestMessageDescriptor = $convert
+    .base64Decode('Ci9Ob3RpZnlQcnVuaW5nUG9pbnRVdHhvU2V0T3ZlcnJpZGVSZXF1ZXN0TWVzc2FnZRI1Cgdjb2'
         '1tYW5kGGUgASgOMhsucHJvdG93aXJlLlJwY05vdGlmeUNvbW1hbmRSB2NvbW1hbmQ=');
 
-@$core.Deprecated(
-    'Use notifyPruningPointUtxoSetOverrideResponseMessageDescriptor instead')
+@$core.Deprecated('Use notifyPruningPointUtxoSetOverrideResponseMessageDescriptor instead')
 const NotifyPruningPointUtxoSetOverrideResponseMessage$json = {
   '1': 'NotifyPruningPointUtxoSetOverrideResponseMessage',
   '2': [
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `NotifyPruningPointUtxoSetOverrideResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List
-    notifyPruningPointUtxoSetOverrideResponseMessageDescriptor =
-    $convert.base64Decode(
-        'CjBOb3RpZnlQcnVuaW5nUG9pbnRVdHhvU2V0T3ZlcnJpZGVSZXNwb25zZU1lc3NhZ2USKgoFZX'
+final $typed_data.Uint8List notifyPruningPointUtxoSetOverrideResponseMessageDescriptor = $convert
+    .base64Decode('CjBOb3RpZnlQcnVuaW5nUG9pbnRVdHhvU2V0T3ZlcnJpZGVSZXNwb25zZU1lc3NhZ2USKgoFZX'
         'Jyb3IY6AcgASgLMhMucHJvdG93aXJlLlJQQ0Vycm9yUgVlcnJvcg==');
 
-@$core.Deprecated(
-    'Use pruningPointUtxoSetOverrideNotificationMessageDescriptor instead')
+@$core.Deprecated('Use pruningPointUtxoSetOverrideNotificationMessageDescriptor instead')
 const PruningPointUtxoSetOverrideNotificationMessage$json = {
   '1': 'PruningPointUtxoSetOverrideNotificationMessage',
 };
 
 /// Descriptor for `PruningPointUtxoSetOverrideNotificationMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List
-    pruningPointUtxoSetOverrideNotificationMessageDescriptor =
-    $convert.base64Decode(
-        'Ci5QcnVuaW5nUG9pbnRVdHhvU2V0T3ZlcnJpZGVOb3RpZmljYXRpb25NZXNzYWdl');
+final $typed_data.Uint8List pruningPointUtxoSetOverrideNotificationMessageDescriptor =
+    $convert.base64Decode('Ci5QcnVuaW5nUG9pbnRVdHhvU2V0T3ZlcnJpZGVOb3RpZmljYXRpb25NZXNzYWdl');
 
-@$core.Deprecated(
-    'Use stopNotifyingPruningPointUtxoSetOverrideRequestMessageDescriptor instead')
+@$core.Deprecated('Use stopNotifyingPruningPointUtxoSetOverrideRequestMessageDescriptor instead')
 const StopNotifyingPruningPointUtxoSetOverrideRequestMessage$json = {
   '1': 'StopNotifyingPruningPointUtxoSetOverrideRequestMessage',
 };
 
 /// Descriptor for `StopNotifyingPruningPointUtxoSetOverrideRequestMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List
-    stopNotifyingPruningPointUtxoSetOverrideRequestMessageDescriptor =
-    $convert.base64Decode(
-        'CjZTdG9wTm90aWZ5aW5nUHJ1bmluZ1BvaW50VXR4b1NldE92ZXJyaWRlUmVxdWVzdE1lc3NhZ2'
-        'U=');
+final $typed_data.Uint8List stopNotifyingPruningPointUtxoSetOverrideRequestMessageDescriptor =
+    $convert
+        .base64Decode('CjZTdG9wTm90aWZ5aW5nUHJ1bmluZ1BvaW50VXR4b1NldE92ZXJyaWRlUmVxdWVzdE1lc3NhZ2'
+            'U=');
 
-@$core.Deprecated(
-    'Use stopNotifyingPruningPointUtxoSetOverrideResponseMessageDescriptor instead')
+@$core.Deprecated('Use stopNotifyingPruningPointUtxoSetOverrideResponseMessageDescriptor instead')
 const StopNotifyingPruningPointUtxoSetOverrideResponseMessage$json = {
   '1': 'StopNotifyingPruningPointUtxoSetOverrideResponseMessage',
   '2': [
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `StopNotifyingPruningPointUtxoSetOverrideResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List
-    stopNotifyingPruningPointUtxoSetOverrideResponseMessageDescriptor =
-    $convert.base64Decode(
-        'CjdTdG9wTm90aWZ5aW5nUHJ1bmluZ1BvaW50VXR4b1NldE92ZXJyaWRlUmVzcG9uc2VNZXNzYW'
-        'dlEioKBWVycm9yGOgHIAEoCzITLnByb3Rvd2lyZS5SUENFcnJvclIFZXJyb3I=');
+final $typed_data.Uint8List stopNotifyingPruningPointUtxoSetOverrideResponseMessageDescriptor =
+    $convert
+        .base64Decode('CjdTdG9wTm90aWZ5aW5nUHJ1bmluZ1BvaW50VXR4b1NldE92ZXJyaWRlUmVzcG9uc2VNZXNzYW'
+            'dlEioKBWVycm9yGOgHIAEoCzITLnByb3Rvd2lyZS5SUENFcnJvclIFZXJyb3I=');
 
 @$core.Deprecated('Use banRequestMessageDescriptor instead')
 const BanRequestMessage$json = {
@@ -2354,21 +1779,14 @@ final $typed_data.Uint8List banRequestMessageDescriptor =
 const BanResponseMessage$json = {
   '1': 'BanResponseMessage',
   '2': [
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `BanResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List banResponseMessageDescriptor = $convert.base64Decode(
-    'ChJCYW5SZXNwb25zZU1lc3NhZ2USKgoFZXJyb3IY6AcgASgLMhMucHJvdG93aXJlLlJQQ0Vycm'
-    '9yUgVlcnJvcg==');
+final $typed_data.Uint8List banResponseMessageDescriptor = $convert
+    .base64Decode('ChJCYW5SZXNwb25zZU1lc3NhZ2USKgoFZXJyb3IY6AcgASgLMhMucHJvdG93aXJlLlJQQ0Vycm'
+        '9yUgVlcnJvcg==');
 
 @$core.Deprecated('Use unbanRequestMessageDescriptor instead')
 const UnbanRequestMessage$json = {
@@ -2379,28 +1797,21 @@ const UnbanRequestMessage$json = {
 };
 
 /// Descriptor for `UnbanRequestMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List unbanRequestMessageDescriptor = $convert
-    .base64Decode('ChNVbmJhblJlcXVlc3RNZXNzYWdlEg4KAmlwGAEgASgJUgJpcA==');
+final $typed_data.Uint8List unbanRequestMessageDescriptor =
+    $convert.base64Decode('ChNVbmJhblJlcXVlc3RNZXNzYWdlEg4KAmlwGAEgASgJUgJpcA==');
 
 @$core.Deprecated('Use unbanResponseMessageDescriptor instead')
 const UnbanResponseMessage$json = {
   '1': 'UnbanResponseMessage',
   '2': [
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `UnbanResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List unbanResponseMessageDescriptor = $convert.base64Decode(
-    'ChRVbmJhblJlc3BvbnNlTWVzc2FnZRIqCgVlcnJvchjoByABKAsyEy5wcm90b3dpcmUuUlBDRX'
-    'Jyb3JSBWVycm9y');
+final $typed_data.Uint8List unbanResponseMessageDescriptor = $convert
+    .base64Decode('ChRVbmJhblJlc3BvbnNlTWVzc2FnZRIqCgVlcnJvchjoByABKAsyEy5wcm90b3dpcmUuUlBDRX'
+        'Jyb3JSBWVycm9y');
 
 @$core.Deprecated('Use getInfoRequestMessageDescriptor instead')
 const GetInfoRequestMessage$json = {
@@ -2420,36 +1831,22 @@ const GetInfoResponseMessage$json = {
     {'1': 'serverVersion', '3': 3, '4': 1, '5': 9, '10': 'serverVersion'},
     {'1': 'isUtxoIndexed', '3': 4, '4': 1, '5': 8, '10': 'isUtxoIndexed'},
     {'1': 'isSynced', '3': 5, '4': 1, '5': 8, '10': 'isSynced'},
-    {
-      '1': 'hasNotifyCommand',
-      '3': 11,
-      '4': 1,
-      '5': 8,
-      '10': 'hasNotifyCommand'
-    },
+    {'1': 'hasNotifyCommand', '3': 11, '4': 1, '5': 8, '10': 'hasNotifyCommand'},
     {'1': 'hasMessageId', '3': 12, '4': 1, '5': 8, '10': 'hasMessageId'},
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `GetInfoResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getInfoResponseMessageDescriptor = $convert.base64Decode(
-    'ChZHZXRJbmZvUmVzcG9uc2VNZXNzYWdlEhQKBXAycElkGAEgASgJUgVwMnBJZBIgCgttZW1wb2'
-    '9sU2l6ZRgCIAEoBFILbWVtcG9vbFNpemUSJAoNc2VydmVyVmVyc2lvbhgDIAEoCVINc2VydmVy'
-    'VmVyc2lvbhIkCg1pc1V0eG9JbmRleGVkGAQgASgIUg1pc1V0eG9JbmRleGVkEhoKCGlzU3luY2'
-    'VkGAUgASgIUghpc1N5bmNlZBIqChBoYXNOb3RpZnlDb21tYW5kGAsgASgIUhBoYXNOb3RpZnlD'
-    'b21tYW5kEiIKDGhhc01lc3NhZ2VJZBgMIAEoCFIMaGFzTWVzc2FnZUlkEioKBWVycm9yGOgHIA'
-    'EoCzITLnByb3Rvd2lyZS5SUENFcnJvclIFZXJyb3I=');
+final $typed_data.Uint8List getInfoResponseMessageDescriptor = $convert
+    .base64Decode('ChZHZXRJbmZvUmVzcG9uc2VNZXNzYWdlEhQKBXAycElkGAEgASgJUgVwMnBJZBIgCgttZW1wb2'
+        '9sU2l6ZRgCIAEoBFILbWVtcG9vbFNpemUSJAoNc2VydmVyVmVyc2lvbhgDIAEoCVINc2VydmVy'
+        'VmVyc2lvbhIkCg1pc1V0eG9JbmRleGVkGAQgASgIUg1pc1V0eG9JbmRleGVkEhoKCGlzU3luY2'
+        'VkGAUgASgIUghpc1N5bmNlZBIqChBoYXNOb3RpZnlDb21tYW5kGAsgASgIUhBoYXNOb3RpZnlD'
+        'b21tYW5kEiIKDGhhc01lc3NhZ2VJZBgMIAEoCFIMaGFzTWVzc2FnZUlkEioKBWVycm9yGOgHIA'
+        'EoCzITLnByb3Rvd2lyZS5SUENFcnJvclIFZXJyb3I=');
 
-@$core.Deprecated(
-    'Use estimateNetworkHashesPerSecondRequestMessageDescriptor instead')
+@$core.Deprecated('Use estimateNetworkHashesPerSecondRequestMessageDescriptor instead')
 const EstimateNetworkHashesPerSecondRequestMessage$json = {
   '1': 'EstimateNetworkHashesPerSecondRequestMessage',
   '2': [
@@ -2459,40 +1856,22 @@ const EstimateNetworkHashesPerSecondRequestMessage$json = {
 };
 
 /// Descriptor for `EstimateNetworkHashesPerSecondRequestMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List
-    estimateNetworkHashesPerSecondRequestMessageDescriptor =
-    $convert.base64Decode(
-        'CixFc3RpbWF0ZU5ldHdvcmtIYXNoZXNQZXJTZWNvbmRSZXF1ZXN0TWVzc2FnZRIeCgp3aW5kb3'
+final $typed_data.Uint8List estimateNetworkHashesPerSecondRequestMessageDescriptor = $convert
+    .base64Decode('CixFc3RpbWF0ZU5ldHdvcmtIYXNoZXNQZXJTZWNvbmRSZXF1ZXN0TWVzc2FnZRIeCgp3aW5kb3'
         'dTaXplGAEgASgNUgp3aW5kb3dTaXplEhwKCXN0YXJ0SGFzaBgCIAEoCVIJc3RhcnRIYXNo');
 
-@$core.Deprecated(
-    'Use estimateNetworkHashesPerSecondResponseMessageDescriptor instead')
+@$core.Deprecated('Use estimateNetworkHashesPerSecondResponseMessageDescriptor instead')
 const EstimateNetworkHashesPerSecondResponseMessage$json = {
   '1': 'EstimateNetworkHashesPerSecondResponseMessage',
   '2': [
-    {
-      '1': 'networkHashesPerSecond',
-      '3': 1,
-      '4': 1,
-      '5': 4,
-      '10': 'networkHashesPerSecond'
-    },
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'networkHashesPerSecond', '3': 1, '4': 1, '5': 4, '10': 'networkHashesPerSecond'},
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `EstimateNetworkHashesPerSecondResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List
-    estimateNetworkHashesPerSecondResponseMessageDescriptor =
-    $convert.base64Decode(
-        'Ci1Fc3RpbWF0ZU5ldHdvcmtIYXNoZXNQZXJTZWNvbmRSZXNwb25zZU1lc3NhZ2USNgoWbmV0d2'
+final $typed_data.Uint8List estimateNetworkHashesPerSecondResponseMessageDescriptor = $convert
+    .base64Decode('Ci1Fc3RpbWF0ZU5ldHdvcmtIYXNoZXNQZXJTZWNvbmRSZXNwb25zZU1lc3NhZ2USNgoWbmV0d2'
         '9ya0hhc2hlc1BlclNlY29uZBgBIAEoBFIWbmV0d29ya0hhc2hlc1BlclNlY29uZBIqCgVlcnJv'
         'chjoByABKAsyEy5wcm90b3dpcmUuUlBDRXJyb3JSBWVycm9y');
 
@@ -2512,30 +1891,21 @@ const NotifyNewBlockTemplateRequestMessage$json = {
 };
 
 /// Descriptor for `NotifyNewBlockTemplateRequestMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List notifyNewBlockTemplateRequestMessageDescriptor =
-    $convert.base64Decode(
-        'CiROb3RpZnlOZXdCbG9ja1RlbXBsYXRlUmVxdWVzdE1lc3NhZ2USNQoHY29tbWFuZBhlIAEoDj'
+final $typed_data.Uint8List notifyNewBlockTemplateRequestMessageDescriptor = $convert
+    .base64Decode('CiROb3RpZnlOZXdCbG9ja1RlbXBsYXRlUmVxdWVzdE1lc3NhZ2USNQoHY29tbWFuZBhlIAEoDj'
         'IbLnByb3Rvd2lyZS5ScGNOb3RpZnlDb21tYW5kUgdjb21tYW5k');
 
 @$core.Deprecated('Use notifyNewBlockTemplateResponseMessageDescriptor instead')
 const NotifyNewBlockTemplateResponseMessage$json = {
   '1': 'NotifyNewBlockTemplateResponseMessage',
   '2': [
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `NotifyNewBlockTemplateResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List notifyNewBlockTemplateResponseMessageDescriptor =
-    $convert.base64Decode(
-        'CiVOb3RpZnlOZXdCbG9ja1RlbXBsYXRlUmVzcG9uc2VNZXNzYWdlEioKBWVycm9yGOgHIAEoCz'
+final $typed_data.Uint8List notifyNewBlockTemplateResponseMessageDescriptor = $convert
+    .base64Decode('CiVOb3RpZnlOZXdCbG9ja1RlbXBsYXRlUmVzcG9uc2VNZXNzYWdlEioKBWVycm9yGOgHIAEoCz'
         'ITLnByb3Rvd2lyZS5SUENFcnJvclIFZXJyb3I=');
 
 @$core.Deprecated('Use newBlockTemplateNotificationMessageDescriptor instead')
@@ -2545,22 +1915,14 @@ const NewBlockTemplateNotificationMessage$json = {
 
 /// Descriptor for `NewBlockTemplateNotificationMessage`. Decode as a `google.protobuf.DescriptorProto`.
 final $typed_data.Uint8List newBlockTemplateNotificationMessageDescriptor =
-    $convert
-        .base64Decode('CiNOZXdCbG9ja1RlbXBsYXRlTm90aWZpY2F0aW9uTWVzc2FnZQ==');
+    $convert.base64Decode('CiNOZXdCbG9ja1RlbXBsYXRlTm90aWZpY2F0aW9uTWVzc2FnZQ==');
 
 @$core.Deprecated('Use rpcMempoolEntryByAddressDescriptor instead')
 const RpcMempoolEntryByAddress$json = {
   '1': 'RpcMempoolEntryByAddress',
   '2': [
     {'1': 'address', '3': 1, '4': 1, '5': 9, '10': 'address'},
-    {
-      '1': 'sending',
-      '3': 2,
-      '4': 3,
-      '5': 11,
-      '6': '.protowire.RpcMempoolEntry',
-      '10': 'sending'
-    },
+    {'1': 'sending', '3': 2, '4': 3, '5': 11, '6': '.protowire.RpcMempoolEntry', '10': 'sending'},
     {
       '1': 'receiving',
       '3': 3,
@@ -2573,45 +1935,29 @@ const RpcMempoolEntryByAddress$json = {
 };
 
 /// Descriptor for `RpcMempoolEntryByAddress`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List rpcMempoolEntryByAddressDescriptor = $convert.base64Decode(
-    'ChhScGNNZW1wb29sRW50cnlCeUFkZHJlc3MSGAoHYWRkcmVzcxgBIAEoCVIHYWRkcmVzcxI0Cg'
-    'dzZW5kaW5nGAIgAygLMhoucHJvdG93aXJlLlJwY01lbXBvb2xFbnRyeVIHc2VuZGluZxI4Cgly'
-    'ZWNlaXZpbmcYAyADKAsyGi5wcm90b3dpcmUuUnBjTWVtcG9vbEVudHJ5UglyZWNlaXZpbmc=');
+final $typed_data.Uint8List rpcMempoolEntryByAddressDescriptor = $convert
+    .base64Decode('ChhScGNNZW1wb29sRW50cnlCeUFkZHJlc3MSGAoHYWRkcmVzcxgBIAEoCVIHYWRkcmVzcxI0Cg'
+        'dzZW5kaW5nGAIgAygLMhoucHJvdG93aXJlLlJwY01lbXBvb2xFbnRyeVIHc2VuZGluZxI4Cgly'
+        'ZWNlaXZpbmcYAyADKAsyGi5wcm90b3dpcmUuUnBjTWVtcG9vbEVudHJ5UglyZWNlaXZpbmc=');
 
-@$core.Deprecated(
-    'Use getMempoolEntriesByAddressesRequestMessageDescriptor instead')
+@$core.Deprecated('Use getMempoolEntriesByAddressesRequestMessageDescriptor instead')
 const GetMempoolEntriesByAddressesRequestMessage$json = {
   '1': 'GetMempoolEntriesByAddressesRequestMessage',
   '2': [
     {'1': 'addresses', '3': 1, '4': 3, '5': 9, '10': 'addresses'},
-    {
-      '1': 'includeOrphanPool',
-      '3': 2,
-      '4': 1,
-      '5': 8,
-      '10': 'includeOrphanPool'
-    },
-    {
-      '1': 'filterTransactionPool',
-      '3': 3,
-      '4': 1,
-      '5': 8,
-      '10': 'filterTransactionPool'
-    },
+    {'1': 'includeOrphanPool', '3': 2, '4': 1, '5': 8, '10': 'includeOrphanPool'},
+    {'1': 'filterTransactionPool', '3': 3, '4': 1, '5': 8, '10': 'filterTransactionPool'},
   ],
 };
 
 /// Descriptor for `GetMempoolEntriesByAddressesRequestMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List
-    getMempoolEntriesByAddressesRequestMessageDescriptor =
-    $convert.base64Decode(
-        'CipHZXRNZW1wb29sRW50cmllc0J5QWRkcmVzc2VzUmVxdWVzdE1lc3NhZ2USHAoJYWRkcmVzc2'
+final $typed_data.Uint8List getMempoolEntriesByAddressesRequestMessageDescriptor = $convert
+    .base64Decode('CipHZXRNZW1wb29sRW50cmllc0J5QWRkcmVzc2VzUmVxdWVzdE1lc3NhZ2USHAoJYWRkcmVzc2'
         'VzGAEgAygJUglhZGRyZXNzZXMSLAoRaW5jbHVkZU9ycGhhblBvb2wYAiABKAhSEWluY2x1ZGVP'
         'cnBoYW5Qb29sEjQKFWZpbHRlclRyYW5zYWN0aW9uUG9vbBgDIAEoCFIVZmlsdGVyVHJhbnNhY3'
         'Rpb25Qb29s');
 
-@$core.Deprecated(
-    'Use getMempoolEntriesByAddressesResponseMessageDescriptor instead')
+@$core.Deprecated('Use getMempoolEntriesByAddressesResponseMessageDescriptor instead')
 const GetMempoolEntriesByAddressesResponseMessage$json = {
   '1': 'GetMempoolEntriesByAddressesResponseMessage',
   '2': [
@@ -2623,22 +1969,13 @@ const GetMempoolEntriesByAddressesResponseMessage$json = {
       '6': '.protowire.RpcMempoolEntryByAddress',
       '10': 'entries'
     },
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `GetMempoolEntriesByAddressesResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List
-    getMempoolEntriesByAddressesResponseMessageDescriptor =
-    $convert.base64Decode(
-        'CitHZXRNZW1wb29sRW50cmllc0J5QWRkcmVzc2VzUmVzcG9uc2VNZXNzYWdlEj0KB2VudHJpZX'
+final $typed_data.Uint8List getMempoolEntriesByAddressesResponseMessageDescriptor = $convert
+    .base64Decode('CitHZXRNZW1wb29sRW50cmllc0J5QWRkcmVzc2VzUmVzcG9uc2VNZXNzYWdlEj0KB2VudHJpZX'
         'MYASADKAsyIy5wcm90b3dpcmUuUnBjTWVtcG9vbEVudHJ5QnlBZGRyZXNzUgdlbnRyaWVzEioK'
         'BWVycm9yGOgHIAEoCzITLnByb3Rvd2lyZS5SUENFcnJvclIFZXJyb3I=');
 
@@ -2657,21 +1994,13 @@ const GetCoinSupplyResponseMessage$json = {
   '2': [
     {'1': 'maxSompi', '3': 1, '4': 1, '5': 4, '10': 'maxSompi'},
     {'1': 'circulatingSompi', '3': 2, '4': 1, '5': 4, '10': 'circulatingSompi'},
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `GetCoinSupplyResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getCoinSupplyResponseMessageDescriptor =
-    $convert.base64Decode(
-        'ChxHZXRDb2luU3VwcGx5UmVzcG9uc2VNZXNzYWdlEhoKCG1heFNvbXBpGAEgASgEUghtYXhTb2'
+final $typed_data.Uint8List getCoinSupplyResponseMessageDescriptor = $convert
+    .base64Decode('ChxHZXRDb2luU3VwcGx5UmVzcG9uc2VNZXNzYWdlEhoKCG1heFNvbXBpGAEgASgEUghtYXhTb2'
         '1waRIqChBjaXJjdWxhdGluZ1NvbXBpGAIgASgEUhBjaXJjdWxhdGluZ1NvbXBpEioKBWVycm9y'
         'GOgHIAEoCzITLnByb3Rvd2lyZS5SUENFcnJvclIFZXJyb3I=');
 
@@ -2688,119 +2017,64 @@ final $typed_data.Uint8List pingRequestMessageDescriptor =
 const PingResponseMessage$json = {
   '1': 'PingResponseMessage',
   '2': [
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `PingResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List pingResponseMessageDescriptor = $convert.base64Decode(
-    'ChNQaW5nUmVzcG9uc2VNZXNzYWdlEioKBWVycm9yGOgHIAEoCzITLnByb3Rvd2lyZS5SUENFcn'
-    'JvclIFZXJyb3I=');
+final $typed_data.Uint8List pingResponseMessageDescriptor = $convert
+    .base64Decode('ChNQaW5nUmVzcG9uc2VNZXNzYWdlEioKBWVycm9yGOgHIAEoCzITLnByb3Rvd2lyZS5SUENFcn'
+        'JvclIFZXJyb3I=');
 
 @$core.Deprecated('Use processMetricsDescriptor instead')
 const ProcessMetrics$json = {
   '1': 'ProcessMetrics',
   '2': [
     {'1': 'residentSetSize', '3': 1, '4': 1, '5': 4, '10': 'residentSetSize'},
-    {
-      '1': 'virtualMemorySize',
-      '3': 2,
-      '4': 1,
-      '5': 4,
-      '10': 'virtualMemorySize'
-    },
+    {'1': 'virtualMemorySize', '3': 2, '4': 1, '5': 4, '10': 'virtualMemorySize'},
     {'1': 'coreNum', '3': 3, '4': 1, '5': 13, '10': 'coreNum'},
     {'1': 'cpuUsage', '3': 4, '4': 1, '5': 2, '10': 'cpuUsage'},
     {'1': 'fdNum', '3': 5, '4': 1, '5': 13, '10': 'fdNum'},
     {'1': 'diskIoReadBytes', '3': 6, '4': 1, '5': 4, '10': 'diskIoReadBytes'},
     {'1': 'diskIoWriteBytes', '3': 7, '4': 1, '5': 4, '10': 'diskIoWriteBytes'},
     {'1': 'diskIoReadPerSec', '3': 8, '4': 1, '5': 2, '10': 'diskIoReadPerSec'},
-    {
-      '1': 'diskIoWritePerSec',
-      '3': 9,
-      '4': 1,
-      '5': 2,
-      '10': 'diskIoWritePerSec'
-    },
+    {'1': 'diskIoWritePerSec', '3': 9, '4': 1, '5': 2, '10': 'diskIoWritePerSec'},
   ],
 };
 
 /// Descriptor for `ProcessMetrics`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List processMetricsDescriptor = $convert.base64Decode(
-    'Cg5Qcm9jZXNzTWV0cmljcxIoCg9yZXNpZGVudFNldFNpemUYASABKARSD3Jlc2lkZW50U2V0U2'
-    'l6ZRIsChF2aXJ0dWFsTWVtb3J5U2l6ZRgCIAEoBFIRdmlydHVhbE1lbW9yeVNpemUSGAoHY29y'
-    'ZU51bRgDIAEoDVIHY29yZU51bRIaCghjcHVVc2FnZRgEIAEoAlIIY3B1VXNhZ2USFAoFZmROdW'
-    '0YBSABKA1SBWZkTnVtEigKD2Rpc2tJb1JlYWRCeXRlcxgGIAEoBFIPZGlza0lvUmVhZEJ5dGVz'
-    'EioKEGRpc2tJb1dyaXRlQnl0ZXMYByABKARSEGRpc2tJb1dyaXRlQnl0ZXMSKgoQZGlza0lvUm'
-    'VhZFBlclNlYxgIIAEoAlIQZGlza0lvUmVhZFBlclNlYxIsChFkaXNrSW9Xcml0ZVBlclNlYxgJ'
-    'IAEoAlIRZGlza0lvV3JpdGVQZXJTZWM=');
+final $typed_data.Uint8List processMetricsDescriptor = $convert
+    .base64Decode('Cg5Qcm9jZXNzTWV0cmljcxIoCg9yZXNpZGVudFNldFNpemUYASABKARSD3Jlc2lkZW50U2V0U2'
+        'l6ZRIsChF2aXJ0dWFsTWVtb3J5U2l6ZRgCIAEoBFIRdmlydHVhbE1lbW9yeVNpemUSGAoHY29y'
+        'ZU51bRgDIAEoDVIHY29yZU51bRIaCghjcHVVc2FnZRgEIAEoAlIIY3B1VXNhZ2USFAoFZmROdW'
+        '0YBSABKA1SBWZkTnVtEigKD2Rpc2tJb1JlYWRCeXRlcxgGIAEoBFIPZGlza0lvUmVhZEJ5dGVz'
+        'EioKEGRpc2tJb1dyaXRlQnl0ZXMYByABKARSEGRpc2tJb1dyaXRlQnl0ZXMSKgoQZGlza0lvUm'
+        'VhZFBlclNlYxgIIAEoAlIQZGlza0lvUmVhZFBlclNlYxIsChFkaXNrSW9Xcml0ZVBlclNlYxgJ'
+        'IAEoAlIRZGlza0lvV3JpdGVQZXJTZWM=');
 
 @$core.Deprecated('Use connectionMetricsDescriptor instead')
 const ConnectionMetrics$json = {
   '1': 'ConnectionMetrics',
   '2': [
-    {
-      '1': 'borshLiveConnections',
-      '3': 31,
-      '4': 1,
-      '5': 13,
-      '10': 'borshLiveConnections'
-    },
-    {
-      '1': 'borshConnectionAttempts',
-      '3': 32,
-      '4': 1,
-      '5': 4,
-      '10': 'borshConnectionAttempts'
-    },
-    {
-      '1': 'borshHandshakeFailures',
-      '3': 33,
-      '4': 1,
-      '5': 4,
-      '10': 'borshHandshakeFailures'
-    },
-    {
-      '1': 'jsonLiveConnections',
-      '3': 41,
-      '4': 1,
-      '5': 13,
-      '10': 'jsonLiveConnections'
-    },
-    {
-      '1': 'jsonConnectionAttempts',
-      '3': 42,
-      '4': 1,
-      '5': 4,
-      '10': 'jsonConnectionAttempts'
-    },
-    {
-      '1': 'jsonHandshakeFailures',
-      '3': 43,
-      '4': 1,
-      '5': 4,
-      '10': 'jsonHandshakeFailures'
-    },
+    {'1': 'borshLiveConnections', '3': 31, '4': 1, '5': 13, '10': 'borshLiveConnections'},
+    {'1': 'borshConnectionAttempts', '3': 32, '4': 1, '5': 4, '10': 'borshConnectionAttempts'},
+    {'1': 'borshHandshakeFailures', '3': 33, '4': 1, '5': 4, '10': 'borshHandshakeFailures'},
+    {'1': 'jsonLiveConnections', '3': 41, '4': 1, '5': 13, '10': 'jsonLiveConnections'},
+    {'1': 'jsonConnectionAttempts', '3': 42, '4': 1, '5': 4, '10': 'jsonConnectionAttempts'},
+    {'1': 'jsonHandshakeFailures', '3': 43, '4': 1, '5': 4, '10': 'jsonHandshakeFailures'},
     {'1': 'activePeers', '3': 51, '4': 1, '5': 13, '10': 'activePeers'},
   ],
 };
 
 /// Descriptor for `ConnectionMetrics`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List connectionMetricsDescriptor = $convert.base64Decode(
-    'ChFDb25uZWN0aW9uTWV0cmljcxIyChRib3JzaExpdmVDb25uZWN0aW9ucxgfIAEoDVIUYm9yc2'
-    'hMaXZlQ29ubmVjdGlvbnMSOAoXYm9yc2hDb25uZWN0aW9uQXR0ZW1wdHMYICABKARSF2JvcnNo'
-    'Q29ubmVjdGlvbkF0dGVtcHRzEjYKFmJvcnNoSGFuZHNoYWtlRmFpbHVyZXMYISABKARSFmJvcn'
-    'NoSGFuZHNoYWtlRmFpbHVyZXMSMAoTanNvbkxpdmVDb25uZWN0aW9ucxgpIAEoDVITanNvbkxp'
-    'dmVDb25uZWN0aW9ucxI2ChZqc29uQ29ubmVjdGlvbkF0dGVtcHRzGCogASgEUhZqc29uQ29ubm'
-    'VjdGlvbkF0dGVtcHRzEjQKFWpzb25IYW5kc2hha2VGYWlsdXJlcxgrIAEoBFIVanNvbkhhbmRz'
-    'aGFrZUZhaWx1cmVzEiAKC2FjdGl2ZVBlZXJzGDMgASgNUgthY3RpdmVQZWVycw==');
+final $typed_data.Uint8List connectionMetricsDescriptor = $convert
+    .base64Decode('ChFDb25uZWN0aW9uTWV0cmljcxIyChRib3JzaExpdmVDb25uZWN0aW9ucxgfIAEoDVIUYm9yc2'
+        'hMaXZlQ29ubmVjdGlvbnMSOAoXYm9yc2hDb25uZWN0aW9uQXR0ZW1wdHMYICABKARSF2JvcnNo'
+        'Q29ubmVjdGlvbkF0dGVtcHRzEjYKFmJvcnNoSGFuZHNoYWtlRmFpbHVyZXMYISABKARSFmJvcn'
+        'NoSGFuZHNoYWtlRmFpbHVyZXMSMAoTanNvbkxpdmVDb25uZWN0aW9ucxgpIAEoDVITanNvbkxp'
+        'dmVDb25uZWN0aW9ucxI2ChZqc29uQ29ubmVjdGlvbkF0dGVtcHRzGCogASgEUhZqc29uQ29ubm'
+        'VjdGlvbkF0dGVtcHRzEjQKFWpzb25IYW5kc2hha2VGYWlsdXJlcxgrIAEoBFIVanNvbkhhbmRz'
+        'aGFrZUZhaWx1cmVzEiAKC2FjdGl2ZVBlZXJzGDMgASgNUgthY3RpdmVQZWVycw==');
 
 @$core.Deprecated('Use bandwidthMetricsDescriptor instead')
 const BandwidthMetrics$json = {
@@ -2818,13 +2092,13 @@ const BandwidthMetrics$json = {
 };
 
 /// Descriptor for `BandwidthMetrics`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List bandwidthMetricsDescriptor = $convert.base64Decode(
-    'ChBCYW5kd2lkdGhNZXRyaWNzEiIKDGJvcnNoQnl0ZXNUeBg9IAEoBFIMYm9yc2hCeXRlc1R4Ei'
-    'IKDGJvcnNoQnl0ZXNSeBg+IAEoBFIMYm9yc2hCeXRlc1J4EiAKC2pzb25CeXRlc1R4GD8gASgE'
-    'Ugtqc29uQnl0ZXNUeBIgCgtqc29uQnl0ZXNSeBhAIAEoBFILanNvbkJ5dGVzUngSJgoOZ3JwY1'
-    'AycEJ5dGVzVHgYQSABKARSDmdycGNQMnBCeXRlc1R4EiYKDmdycGNQMnBCeXRlc1J4GEIgASgE'
-    'Ug5ncnBjUDJwQnl0ZXNSeBIoCg9ncnBjVXNlckJ5dGVzVHgYQyABKARSD2dycGNVc2VyQnl0ZX'
-    'NUeBIoCg9ncnBjVXNlckJ5dGVzUngYRCABKARSD2dycGNVc2VyQnl0ZXNSeA==');
+final $typed_data.Uint8List bandwidthMetricsDescriptor = $convert
+    .base64Decode('ChBCYW5kd2lkdGhNZXRyaWNzEiIKDGJvcnNoQnl0ZXNUeBg9IAEoBFIMYm9yc2hCeXRlc1R4Ei'
+        'IKDGJvcnNoQnl0ZXNSeBg+IAEoBFIMYm9yc2hCeXRlc1J4EiAKC2pzb25CeXRlc1R4GD8gASgE'
+        'Ugtqc29uQnl0ZXNUeBIgCgtqc29uQnl0ZXNSeBhAIAEoBFILanNvbkJ5dGVzUngSJgoOZ3JwY1'
+        'AycEJ5dGVzVHgYQSABKARSDmdycGNQMnBCeXRlc1R4EiYKDmdycGNQMnBCeXRlc1J4GEIgASgE'
+        'Ug5ncnBjUDJwQnl0ZXNSeBIoCg9ncnBjVXNlckJ5dGVzVHgYQyABKARSD2dycGNVc2VyQnl0ZX'
+        'NUeBIoCg9ncnBjVXNlckJ5dGVzUngYRCABKARSD2dycGNVc2VyQnl0ZXNSeA==');
 
 @$core.Deprecated('Use consensusMetricsDescriptor instead')
 const ConsensusMetrics$json = {
@@ -2843,30 +2117,24 @@ const ConsensusMetrics$json = {
     {'1': 'tipHashesCount', '3': 14, '4': 1, '5': 13, '10': 'tipHashesCount'},
     {'1': 'difficulty', '3': 15, '4': 1, '5': 1, '10': 'difficulty'},
     {'1': 'pastMedianTime', '3': 16, '4': 1, '5': 4, '10': 'pastMedianTime'},
-    {
-      '1': 'virtualParentHashesCount',
-      '3': 17,
-      '4': 1,
-      '5': 13,
-      '10': 'virtualParentHashesCount'
-    },
+    {'1': 'virtualParentHashesCount', '3': 17, '4': 1, '5': 13, '10': 'virtualParentHashesCount'},
     {'1': 'virtualDaaScore', '3': 18, '4': 1, '5': 4, '10': 'virtualDaaScore'},
   ],
 };
 
 /// Descriptor for `ConsensusMetrics`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List consensusMetricsDescriptor = $convert.base64Decode(
-    'ChBDb25zZW5zdXNNZXRyaWNzEigKD2Jsb2Nrc1N1Ym1pdHRlZBgBIAEoBFIPYmxvY2tzU3VibW'
-    'l0dGVkEiIKDGhlYWRlckNvdW50cxgCIAEoBFIMaGVhZGVyQ291bnRzEhwKCWRlcENvdW50cxgD'
-    'IAEoBFIJZGVwQ291bnRzEh4KCmJvZHlDb3VudHMYBCABKARSCmJvZHlDb3VudHMSHAoJdHhzQ2'
-    '91bnRzGAUgASgEUgl0eHNDb3VudHMSKgoQY2hhaW5CbG9ja0NvdW50cxgGIAEoBFIQY2hhaW5C'
-    'bG9ja0NvdW50cxIeCgptYXNzQ291bnRzGAcgASgEUgptYXNzQ291bnRzEh4KCmJsb2NrQ291bn'
-    'QYCyABKARSCmJsb2NrQ291bnQSIAoLaGVhZGVyQ291bnQYDCABKARSC2hlYWRlckNvdW50EiAK'
-    'C21lbXBvb2xTaXplGA0gASgEUgttZW1wb29sU2l6ZRImCg50aXBIYXNoZXNDb3VudBgOIAEoDV'
-    'IOdGlwSGFzaGVzQ291bnQSHgoKZGlmZmljdWx0eRgPIAEoAVIKZGlmZmljdWx0eRImCg5wYXN0'
-    'TWVkaWFuVGltZRgQIAEoBFIOcGFzdE1lZGlhblRpbWUSOgoYdmlydHVhbFBhcmVudEhhc2hlc0'
-    'NvdW50GBEgASgNUhh2aXJ0dWFsUGFyZW50SGFzaGVzQ291bnQSKAoPdmlydHVhbERhYVNjb3Jl'
-    'GBIgASgEUg92aXJ0dWFsRGFhU2NvcmU=');
+final $typed_data.Uint8List consensusMetricsDescriptor = $convert
+    .base64Decode('ChBDb25zZW5zdXNNZXRyaWNzEigKD2Jsb2Nrc1N1Ym1pdHRlZBgBIAEoBFIPYmxvY2tzU3VibW'
+        'l0dGVkEiIKDGhlYWRlckNvdW50cxgCIAEoBFIMaGVhZGVyQ291bnRzEhwKCWRlcENvdW50cxgD'
+        'IAEoBFIJZGVwQ291bnRzEh4KCmJvZHlDb3VudHMYBCABKARSCmJvZHlDb3VudHMSHAoJdHhzQ2'
+        '91bnRzGAUgASgEUgl0eHNDb3VudHMSKgoQY2hhaW5CbG9ja0NvdW50cxgGIAEoBFIQY2hhaW5C'
+        'bG9ja0NvdW50cxIeCgptYXNzQ291bnRzGAcgASgEUgptYXNzQ291bnRzEh4KCmJsb2NrQ291bn'
+        'QYCyABKARSCmJsb2NrQ291bnQSIAoLaGVhZGVyQ291bnQYDCABKARSC2hlYWRlckNvdW50EiAK'
+        'C21lbXBvb2xTaXplGA0gASgEUgttZW1wb29sU2l6ZRImCg50aXBIYXNoZXNDb3VudBgOIAEoDV'
+        'IOdGlwSGFzaGVzQ291bnQSHgoKZGlmZmljdWx0eRgPIAEoAVIKZGlmZmljdWx0eRImCg5wYXN0'
+        'TWVkaWFuVGltZRgQIAEoBFIOcGFzdE1lZGlhblRpbWUSOgoYdmlydHVhbFBhcmVudEhhc2hlc0'
+        'NvdW50GBEgASgNUhh2aXJ0dWFsUGFyZW50SGFzaGVzQ291bnQSKAoPdmlydHVhbERhYVNjb3Jl'
+        'GBIgASgEUg92aXJ0dWFsRGFhU2NvcmU=');
 
 @$core.Deprecated('Use storageMetricsDescriptor instead')
 const StorageMetrics$json = {
@@ -2877,28 +2145,21 @@ const StorageMetrics$json = {
 };
 
 /// Descriptor for `StorageMetrics`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List storageMetricsDescriptor = $convert.base64Decode(
-    'Cg5TdG9yYWdlTWV0cmljcxIqChBzdG9yYWdlU2l6ZUJ5dGVzGAEgASgEUhBzdG9yYWdlU2l6ZU'
-    'J5dGVz');
+final $typed_data.Uint8List storageMetricsDescriptor = $convert
+    .base64Decode('Cg5TdG9yYWdlTWV0cmljcxIqChBzdG9yYWdlU2l6ZUJ5dGVzGAEgASgEUhBzdG9yYWdlU2l6ZU'
+        'J5dGVz');
 
 @$core.Deprecated('Use getConnectionsRequestMessageDescriptor instead')
 const GetConnectionsRequestMessage$json = {
   '1': 'GetConnectionsRequestMessage',
   '2': [
-    {
-      '1': 'includeProfileData',
-      '3': 1,
-      '4': 1,
-      '5': 8,
-      '10': 'includeProfileData'
-    },
+    {'1': 'includeProfileData', '3': 1, '4': 1, '5': 8, '10': 'includeProfileData'},
   ],
 };
 
 /// Descriptor for `GetConnectionsRequestMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getConnectionsRequestMessageDescriptor =
-    $convert.base64Decode(
-        'ChxHZXRDb25uZWN0aW9uc1JlcXVlc3RNZXNzYWdlEi4KEmluY2x1ZGVQcm9maWxlRGF0YRgBIA'
+final $typed_data.Uint8List getConnectionsRequestMessageDescriptor = $convert
+    .base64Decode('ChxHZXRDb25uZWN0aW9uc1JlcXVlc3RNZXNzYWdlEi4KEmluY2x1ZGVQcm9maWxlRGF0YRgBIA'
         'EoCFISaW5jbHVkZVByb2ZpbGVEYXRh');
 
 @$core.Deprecated('Use connectionsProfileDataDescriptor instead')
@@ -2911,9 +2172,8 @@ const ConnectionsProfileData$json = {
 };
 
 /// Descriptor for `ConnectionsProfileData`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List connectionsProfileDataDescriptor =
-    $convert.base64Decode(
-        'ChZDb25uZWN0aW9uc1Byb2ZpbGVEYXRhEhoKCGNwdVVzYWdlGAEgASgBUghjcHVVc2FnZRIgCg'
+final $typed_data.Uint8List connectionsProfileDataDescriptor = $convert
+    .base64Decode('ChZDb25uZWN0aW9uc1Byb2ZpbGVEYXRhEhoKCGNwdVVzYWdlGAEgASgBUghjcHVVc2FnZRIgCg'
         'ttZW1vcnlVc2FnZRgCIAEoBFILbWVtb3J5VXNhZ2U=');
 
 @$core.Deprecated('Use getConnectionsResponseMessageDescriptor instead')
@@ -2930,23 +2190,16 @@ const GetConnectionsResponseMessage$json = {
       '6': '.protowire.ConnectionsProfileData',
       '10': 'profileData'
     },
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `GetConnectionsResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getConnectionsResponseMessageDescriptor = $convert.base64Decode(
-    'Ch1HZXRDb25uZWN0aW9uc1Jlc3BvbnNlTWVzc2FnZRIYCgdjbGllbnRzGAEgASgNUgdjbGllbn'
-    'RzEhQKBXBlZXJzGAIgASgNUgVwZWVycxJDCgtwcm9maWxlRGF0YRgDIAEoCzIhLnByb3Rvd2ly'
-    'ZS5Db25uZWN0aW9uc1Byb2ZpbGVEYXRhUgtwcm9maWxlRGF0YRIqCgVlcnJvchjoByABKAsyEy'
-    '5wcm90b3dpcmUuUlBDRXJyb3JSBWVycm9y');
+final $typed_data.Uint8List getConnectionsResponseMessageDescriptor = $convert
+    .base64Decode('Ch1HZXRDb25uZWN0aW9uc1Jlc3BvbnNlTWVzc2FnZRIYCgdjbGllbnRzGAEgASgNUgdjbGllbn'
+        'RzEhQKBXBlZXJzGAIgASgNUgVwZWVycxJDCgtwcm9maWxlRGF0YRgDIAEoCzIhLnByb3Rvd2ly'
+        'ZS5Db25uZWN0aW9uc1Byb2ZpbGVEYXRhUgtwcm9maWxlRGF0YRIqCgVlcnJvchjoByABKAsyEy'
+        '5wcm90b3dpcmUuUlBDRXJyb3JSBWVycm9y');
 
 @$core.Deprecated('Use getSystemInfoRequestMessageDescriptor instead')
 const GetSystemInfoRequestMessage$json = {
@@ -2974,38 +2227,25 @@ const GetSystemInfoResponseMessage$json = {
       '5': 13,
       '10': 'proxySocketLimitPerCpuCore'
     },
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `GetSystemInfoResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getSystemInfoResponseMessageDescriptor = $convert.base64Decode(
-    'ChxHZXRTeXN0ZW1JbmZvUmVzcG9uc2VNZXNzYWdlEhgKB3ZlcnNpb24YASABKAlSB3ZlcnNpb2'
-    '4SGgoIc3lzdGVtSWQYAiABKAlSCHN5c3RlbUlkEhgKB2dpdEhhc2gYAyABKAlSB2dpdEhhc2gS'
-    'GAoHY29yZU51bRgEIAEoDVIHY29yZU51bRIgCgt0b3RhbE1lbW9yeRgFIAEoBFILdG90YWxNZW'
-    '1vcnkSGAoHZmRMaW1pdBgGIAEoDVIHZmRMaW1pdBI+Chpwcm94eVNvY2tldExpbWl0UGVyQ3B1'
-    'Q29yZRgHIAEoDVIacHJveHlTb2NrZXRMaW1pdFBlckNwdUNvcmUSKgoFZXJyb3IY6AcgASgLMh'
-    'MucHJvdG93aXJlLlJQQ0Vycm9yUgVlcnJvcg==');
+final $typed_data.Uint8List getSystemInfoResponseMessageDescriptor = $convert
+    .base64Decode('ChxHZXRTeXN0ZW1JbmZvUmVzcG9uc2VNZXNzYWdlEhgKB3ZlcnNpb24YASABKAlSB3ZlcnNpb2'
+        '4SGgoIc3lzdGVtSWQYAiABKAlSCHN5c3RlbUlkEhgKB2dpdEhhc2gYAyABKAlSB2dpdEhhc2gS'
+        'GAoHY29yZU51bRgEIAEoDVIHY29yZU51bRIgCgt0b3RhbE1lbW9yeRgFIAEoBFILdG90YWxNZW'
+        '1vcnkSGAoHZmRMaW1pdBgGIAEoDVIHZmRMaW1pdBI+Chpwcm94eVNvY2tldExpbWl0UGVyQ3B1'
+        'Q29yZRgHIAEoDVIacHJveHlTb2NrZXRMaW1pdFBlckNwdUNvcmUSKgoFZXJyb3IY6AcgASgLMh'
+        'MucHJvdG93aXJlLlJQQ0Vycm9yUgVlcnJvcg==');
 
 @$core.Deprecated('Use getMetricsRequestMessageDescriptor instead')
 const GetMetricsRequestMessage$json = {
   '1': 'GetMetricsRequestMessage',
   '2': [
     {'1': 'processMetrics', '3': 1, '4': 1, '5': 8, '10': 'processMetrics'},
-    {
-      '1': 'connectionMetrics',
-      '3': 2,
-      '4': 1,
-      '5': 8,
-      '10': 'connectionMetrics'
-    },
+    {'1': 'connectionMetrics', '3': 2, '4': 1, '5': 8, '10': 'connectionMetrics'},
     {'1': 'bandwidthMetrics', '3': 3, '4': 1, '5': 8, '10': 'bandwidthMetrics'},
     {'1': 'consensusMetrics', '3': 4, '4': 1, '5': 8, '10': 'consensusMetrics'},
     {'1': 'storageMetrics', '3': 5, '4': 1, '5': 8, '10': 'storageMetrics'},
@@ -3014,13 +2254,13 @@ const GetMetricsRequestMessage$json = {
 };
 
 /// Descriptor for `GetMetricsRequestMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getMetricsRequestMessageDescriptor = $convert.base64Decode(
-    'ChhHZXRNZXRyaWNzUmVxdWVzdE1lc3NhZ2USJgoOcHJvY2Vzc01ldHJpY3MYASABKAhSDnByb2'
-    'Nlc3NNZXRyaWNzEiwKEWNvbm5lY3Rpb25NZXRyaWNzGAIgASgIUhFjb25uZWN0aW9uTWV0cmlj'
-    'cxIqChBiYW5kd2lkdGhNZXRyaWNzGAMgASgIUhBiYW5kd2lkdGhNZXRyaWNzEioKEGNvbnNlbn'
-    'N1c01ldHJpY3MYBCABKAhSEGNvbnNlbnN1c01ldHJpY3MSJgoOc3RvcmFnZU1ldHJpY3MYBSAB'
-    'KAhSDnN0b3JhZ2VNZXRyaWNzEiQKDWN1c3RvbU1ldHJpY3MYBiABKAhSDWN1c3RvbU1ldHJpY3'
-    'M=');
+final $typed_data.Uint8List getMetricsRequestMessageDescriptor = $convert
+    .base64Decode('ChhHZXRNZXRyaWNzUmVxdWVzdE1lc3NhZ2USJgoOcHJvY2Vzc01ldHJpY3MYASABKAhSDnByb2'
+        'Nlc3NNZXRyaWNzEiwKEWNvbm5lY3Rpb25NZXRyaWNzGAIgASgIUhFjb25uZWN0aW9uTWV0cmlj'
+        'cxIqChBiYW5kd2lkdGhNZXRyaWNzGAMgASgIUhBiYW5kd2lkdGhNZXRyaWNzEioKEGNvbnNlbn'
+        'N1c01ldHJpY3MYBCABKAhSEGNvbnNlbnN1c01ldHJpY3MSJgoOc3RvcmFnZU1ldHJpY3MYBSAB'
+        'KAhSDnN0b3JhZ2VNZXRyaWNzEiQKDWN1c3RvbU1ldHJpY3MYBiABKAhSDWN1c3RvbU1ldHJpY3'
+        'M=');
 
 @$core.Deprecated('Use getMetricsResponseMessageDescriptor instead')
 const GetMetricsResponseMessage$json = {
@@ -3067,28 +2307,21 @@ const GetMetricsResponseMessage$json = {
       '6': '.protowire.StorageMetrics',
       '10': 'storageMetrics'
     },
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `GetMetricsResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getMetricsResponseMessageDescriptor = $convert.base64Decode(
-    'ChlHZXRNZXRyaWNzUmVzcG9uc2VNZXNzYWdlEh4KCnNlcnZlclRpbWUYASABKARSCnNlcnZlcl'
-    'RpbWUSQQoOcHJvY2Vzc01ldHJpY3MYCyABKAsyGS5wcm90b3dpcmUuUHJvY2Vzc01ldHJpY3NS'
-    'DnByb2Nlc3NNZXRyaWNzEkoKEWNvbm5lY3Rpb25NZXRyaWNzGAwgASgLMhwucHJvdG93aXJlLk'
-    'Nvbm5lY3Rpb25NZXRyaWNzUhFjb25uZWN0aW9uTWV0cmljcxJHChBiYW5kd2lkdGhNZXRyaWNz'
-    'GA0gASgLMhsucHJvdG93aXJlLkJhbmR3aWR0aE1ldHJpY3NSEGJhbmR3aWR0aE1ldHJpY3MSRw'
-    'oQY29uc2Vuc3VzTWV0cmljcxgOIAEoCzIbLnByb3Rvd2lyZS5Db25zZW5zdXNNZXRyaWNzUhBj'
-    'b25zZW5zdXNNZXRyaWNzEkEKDnN0b3JhZ2VNZXRyaWNzGA8gASgLMhkucHJvdG93aXJlLlN0b3'
-    'JhZ2VNZXRyaWNzUg5zdG9yYWdlTWV0cmljcxIqCgVlcnJvchjoByABKAsyEy5wcm90b3dpcmUu'
-    'UlBDRXJyb3JSBWVycm9y');
+final $typed_data.Uint8List getMetricsResponseMessageDescriptor = $convert
+    .base64Decode('ChlHZXRNZXRyaWNzUmVzcG9uc2VNZXNzYWdlEh4KCnNlcnZlclRpbWUYASABKARSCnNlcnZlcl'
+        'RpbWUSQQoOcHJvY2Vzc01ldHJpY3MYCyABKAsyGS5wcm90b3dpcmUuUHJvY2Vzc01ldHJpY3NS'
+        'DnByb2Nlc3NNZXRyaWNzEkoKEWNvbm5lY3Rpb25NZXRyaWNzGAwgASgLMhwucHJvdG93aXJlLk'
+        'Nvbm5lY3Rpb25NZXRyaWNzUhFjb25uZWN0aW9uTWV0cmljcxJHChBiYW5kd2lkdGhNZXRyaWNz'
+        'GA0gASgLMhsucHJvdG93aXJlLkJhbmR3aWR0aE1ldHJpY3NSEGJhbmR3aWR0aE1ldHJpY3MSRw'
+        'oQY29uc2Vuc3VzTWV0cmljcxgOIAEoCzIbLnByb3Rvd2lyZS5Db25zZW5zdXNNZXRyaWNzUhBj'
+        'b25zZW5zdXNNZXRyaWNzEkEKDnN0b3JhZ2VNZXRyaWNzGA8gASgLMhkucHJvdG93aXJlLlN0b3'
+        'JhZ2VNZXRyaWNzUg5zdG9yYWdlTWV0cmljcxIqCgVlcnJvchjoByABKAsyEy5wcm90b3dpcmUu'
+        'UlBDRXJyb3JSBWVycm9y');
 
 @$core.Deprecated('Use getServerInfoRequestMessageDescriptor instead')
 const GetServerInfoRequestMessage$json = {
@@ -3110,25 +2343,18 @@ const GetServerInfoResponseMessage$json = {
     {'1': 'hasUtxoIndex', '3': 5, '4': 1, '5': 8, '10': 'hasUtxoIndex'},
     {'1': 'isSynced', '3': 6, '4': 1, '5': 8, '10': 'isSynced'},
     {'1': 'virtualDaaScore', '3': 7, '4': 1, '5': 4, '10': 'virtualDaaScore'},
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `GetServerInfoResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getServerInfoResponseMessageDescriptor = $convert.base64Decode(
-    'ChxHZXRTZXJ2ZXJJbmZvUmVzcG9uc2VNZXNzYWdlEiQKDXJwY0FwaVZlcnNpb24YASABKA1SDX'
-    'JwY0FwaVZlcnNpb24SJgoOcnBjQXBpUmV2aXNpb24YAiABKA1SDnJwY0FwaVJldmlzaW9uEiQK'
-    'DXNlcnZlclZlcnNpb24YAyABKAlSDXNlcnZlclZlcnNpb24SHAoJbmV0d29ya0lkGAQgASgJUg'
-    'luZXR3b3JrSWQSIgoMaGFzVXR4b0luZGV4GAUgASgIUgxoYXNVdHhvSW5kZXgSGgoIaXNTeW5j'
-    'ZWQYBiABKAhSCGlzU3luY2VkEigKD3ZpcnR1YWxEYWFTY29yZRgHIAEoBFIPdmlydHVhbERhYV'
-    'Njb3JlEioKBWVycm9yGOgHIAEoCzITLnByb3Rvd2lyZS5SUENFcnJvclIFZXJyb3I=');
+final $typed_data.Uint8List getServerInfoResponseMessageDescriptor = $convert
+    .base64Decode('ChxHZXRTZXJ2ZXJJbmZvUmVzcG9uc2VNZXNzYWdlEiQKDXJwY0FwaVZlcnNpb24YASABKA1SDX'
+        'JwY0FwaVZlcnNpb24SJgoOcnBjQXBpUmV2aXNpb24YAiABKA1SDnJwY0FwaVJldmlzaW9uEiQK'
+        'DXNlcnZlclZlcnNpb24YAyABKAlSDXNlcnZlclZlcnNpb24SHAoJbmV0d29ya0lkGAQgASgJUg'
+        'luZXR3b3JrSWQSIgoMaGFzVXR4b0luZGV4GAUgASgIUgxoYXNVdHhvSW5kZXgSGgoIaXNTeW5j'
+        'ZWQYBiABKAhSCGlzU3luY2VkEigKD3ZpcnR1YWxEYWFTY29yZRgHIAEoBFIPdmlydHVhbERhYV'
+        'Njb3JlEioKBWVycm9yGOgHIAEoCzITLnByb3Rvd2lyZS5SUENFcnJvclIFZXJyb3I=');
 
 @$core.Deprecated('Use getSyncStatusRequestMessageDescriptor instead')
 const GetSyncStatusRequestMessage$json = {
@@ -3144,25 +2370,16 @@ const GetSyncStatusResponseMessage$json = {
   '1': 'GetSyncStatusResponseMessage',
   '2': [
     {'1': 'isSynced', '3': 1, '4': 1, '5': 8, '10': 'isSynced'},
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `GetSyncStatusResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getSyncStatusResponseMessageDescriptor =
-    $convert.base64Decode(
-        'ChxHZXRTeW5jU3RhdHVzUmVzcG9uc2VNZXNzYWdlEhoKCGlzU3luY2VkGAEgASgIUghpc1N5bm'
+final $typed_data.Uint8List getSyncStatusResponseMessageDescriptor = $convert
+    .base64Decode('ChxHZXRTeW5jU3RhdHVzUmVzcG9uc2VNZXNzYWdlEhoKCGlzU3luY2VkGAEgASgIUghpc1N5bm'
         'NlZBIqCgVlcnJvchjoByABKAsyEy5wcm90b3dpcmUuUlBDRXJyb3JSBWVycm9y');
 
-@$core.Deprecated(
-    'Use getDaaScoreTimestampEstimateRequestMessageDescriptor instead')
+@$core.Deprecated('Use getDaaScoreTimestampEstimateRequestMessageDescriptor instead')
 const GetDaaScoreTimestampEstimateRequestMessage$json = {
   '1': 'GetDaaScoreTimestampEstimateRequestMessage',
   '2': [
@@ -3171,34 +2388,22 @@ const GetDaaScoreTimestampEstimateRequestMessage$json = {
 };
 
 /// Descriptor for `GetDaaScoreTimestampEstimateRequestMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List
-    getDaaScoreTimestampEstimateRequestMessageDescriptor =
-    $convert.base64Decode(
-        'CipHZXREYWFTY29yZVRpbWVzdGFtcEVzdGltYXRlUmVxdWVzdE1lc3NhZ2USHAoJZGFhU2Nvcm'
+final $typed_data.Uint8List getDaaScoreTimestampEstimateRequestMessageDescriptor = $convert
+    .base64Decode('CipHZXREYWFTY29yZVRpbWVzdGFtcEVzdGltYXRlUmVxdWVzdE1lc3NhZ2USHAoJZGFhU2Nvcm'
         'VzGAEgAygEUglkYWFTY29yZXM=');
 
-@$core.Deprecated(
-    'Use getDaaScoreTimestampEstimateResponseMessageDescriptor instead')
+@$core.Deprecated('Use getDaaScoreTimestampEstimateResponseMessageDescriptor instead')
 const GetDaaScoreTimestampEstimateResponseMessage$json = {
   '1': 'GetDaaScoreTimestampEstimateResponseMessage',
   '2': [
     {'1': 'timestamps', '3': 1, '4': 3, '5': 4, '10': 'timestamps'},
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `GetDaaScoreTimestampEstimateResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List
-    getDaaScoreTimestampEstimateResponseMessageDescriptor =
-    $convert.base64Decode(
-        'CitHZXREYWFTY29yZVRpbWVzdGFtcEVzdGltYXRlUmVzcG9uc2VNZXNzYWdlEh4KCnRpbWVzdG'
+final $typed_data.Uint8List getDaaScoreTimestampEstimateResponseMessageDescriptor = $convert
+    .base64Decode('CitHZXREYWFTY29yZVRpbWVzdGFtcEVzdGltYXRlUmVzcG9uc2VNZXNzYWdlEh4KCnRpbWVzdG'
         'FtcHMYASADKARSCnRpbWVzdGFtcHMSKgoFZXJyb3IY6AcgASgLMhMucHJvdG93aXJlLlJQQ0Vy'
         'cm9yUgVlcnJvcg==');
 
@@ -3212,9 +2417,9 @@ const RpcFeerateBucket$json = {
 };
 
 /// Descriptor for `RpcFeerateBucket`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List rpcFeerateBucketDescriptor = $convert.base64Decode(
-    'ChBScGNGZWVyYXRlQnVja2V0EhgKB2ZlZXJhdGUYASABKAFSB2ZlZXJhdGUSKgoQZXN0aW1hdG'
-    'VkU2Vjb25kcxgCIAEoAVIQZXN0aW1hdGVkU2Vjb25kcw==');
+final $typed_data.Uint8List rpcFeerateBucketDescriptor = $convert
+    .base64Decode('ChBScGNGZWVyYXRlQnVja2V0EhgKB2ZlZXJhdGUYASABKAFSB2ZlZXJhdGUSKgoQZXN0aW1hdG'
+        'VkU2Vjb25kcxgCIAEoAVIQZXN0aW1hdGVkU2Vjb25kcw==');
 
 @$core.Deprecated('Use rpcFeeEstimateDescriptor instead')
 const RpcFeeEstimate$json = {
@@ -3248,11 +2453,11 @@ const RpcFeeEstimate$json = {
 };
 
 /// Descriptor for `RpcFeeEstimate`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List rpcFeeEstimateDescriptor = $convert.base64Decode(
-    'Cg5ScGNGZWVFc3RpbWF0ZRJDCg5wcmlvcml0eUJ1Y2tldBgBIAEoCzIbLnByb3Rvd2lyZS5ScG'
-    'NGZWVyYXRlQnVja2V0Ug5wcmlvcml0eUJ1Y2tldBJBCg1ub3JtYWxCdWNrZXRzGAIgAygLMhsu'
-    'cHJvdG93aXJlLlJwY0ZlZXJhdGVCdWNrZXRSDW5vcm1hbEJ1Y2tldHMSOwoKbG93QnVja2V0cx'
-    'gDIAMoCzIbLnByb3Rvd2lyZS5ScGNGZWVyYXRlQnVja2V0Ugpsb3dCdWNrZXRz');
+final $typed_data.Uint8List rpcFeeEstimateDescriptor = $convert
+    .base64Decode('Cg5ScGNGZWVFc3RpbWF0ZRJDCg5wcmlvcml0eUJ1Y2tldBgBIAEoCzIbLnByb3Rvd2lyZS5ScG'
+        'NGZWVyYXRlQnVja2V0Ug5wcmlvcml0eUJ1Y2tldBJBCg1ub3JtYWxCdWNrZXRzGAIgAygLMhsu'
+        'cHJvdG93aXJlLlJwY0ZlZXJhdGVCdWNrZXRSDW5vcm1hbEJ1Y2tldHMSOwoKbG93QnVja2V0cx'
+        'gDIAMoCzIbLnByb3Rvd2lyZS5ScGNGZWVyYXRlQnVja2V0Ugpsb3dCdWNrZXRz');
 
 @$core.Deprecated('Use rpcFeeEstimateVerboseExperimentalDataDescriptor instead')
 const RpcFeeEstimateVerboseExperimentalData$json = {
@@ -3272,13 +2477,7 @@ const RpcFeeEstimateVerboseExperimentalData$json = {
       '5': 4,
       '10': 'mempoolReadyTransactionsTotalMass'
     },
-    {
-      '1': 'networkMassPerSecond',
-      '3': 3,
-      '4': 1,
-      '5': 4,
-      '10': 'networkMassPerSecond'
-    },
+    {'1': 'networkMassPerSecond', '3': 3, '4': 1, '5': 4, '10': 'networkMassPerSecond'},
     {
       '1': 'nextBlockTemplateFeerateMin',
       '3': 11,
@@ -3304,15 +2503,15 @@ const RpcFeeEstimateVerboseExperimentalData$json = {
 };
 
 /// Descriptor for `RpcFeeEstimateVerboseExperimentalData`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List rpcFeeEstimateVerboseExperimentalDataDescriptor = $convert.base64Decode(
-    'CiVScGNGZWVFc3RpbWF0ZVZlcmJvc2VFeHBlcmltZW50YWxEYXRhEkQKHW1lbXBvb2xSZWFkeV'
-    'RyYW5zYWN0aW9uc0NvdW50GAEgASgEUh1tZW1wb29sUmVhZHlUcmFuc2FjdGlvbnNDb3VudBJM'
-    'CiFtZW1wb29sUmVhZHlUcmFuc2FjdGlvbnNUb3RhbE1hc3MYAiABKARSIW1lbXBvb2xSZWFkeV'
-    'RyYW5zYWN0aW9uc1RvdGFsTWFzcxIyChRuZXR3b3JrTWFzc1BlclNlY29uZBgDIAEoBFIUbmV0'
-    'd29ya01hc3NQZXJTZWNvbmQSQAobbmV4dEJsb2NrVGVtcGxhdGVGZWVyYXRlTWluGAsgASgBUh'
-    'tuZXh0QmxvY2tUZW1wbGF0ZUZlZXJhdGVNaW4SRgoebmV4dEJsb2NrVGVtcGxhdGVGZWVyYXRl'
-    'TWVkaWFuGAwgASgBUh5uZXh0QmxvY2tUZW1wbGF0ZUZlZXJhdGVNZWRpYW4SQAobbmV4dEJsb2'
-    'NrVGVtcGxhdGVGZWVyYXRlTWF4GA0gASgBUhtuZXh0QmxvY2tUZW1wbGF0ZUZlZXJhdGVNYXg=');
+final $typed_data.Uint8List rpcFeeEstimateVerboseExperimentalDataDescriptor = $convert
+    .base64Decode('CiVScGNGZWVFc3RpbWF0ZVZlcmJvc2VFeHBlcmltZW50YWxEYXRhEkQKHW1lbXBvb2xSZWFkeV'
+        'RyYW5zYWN0aW9uc0NvdW50GAEgASgEUh1tZW1wb29sUmVhZHlUcmFuc2FjdGlvbnNDb3VudBJM'
+        'CiFtZW1wb29sUmVhZHlUcmFuc2FjdGlvbnNUb3RhbE1hc3MYAiABKARSIW1lbXBvb2xSZWFkeV'
+        'RyYW5zYWN0aW9uc1RvdGFsTWFzcxIyChRuZXR3b3JrTWFzc1BlclNlY29uZBgDIAEoBFIUbmV0'
+        'd29ya01hc3NQZXJTZWNvbmQSQAobbmV4dEJsb2NrVGVtcGxhdGVGZWVyYXRlTWluGAsgASgBUh'
+        'tuZXh0QmxvY2tUZW1wbGF0ZUZlZXJhdGVNaW4SRgoebmV4dEJsb2NrVGVtcGxhdGVGZWVyYXRl'
+        'TWVkaWFuGAwgASgBUh5uZXh0QmxvY2tUZW1wbGF0ZUZlZXJhdGVNZWRpYW4SQAobbmV4dEJsb2'
+        'NrVGVtcGxhdGVGZWVyYXRlTWF4GA0gASgBUhtuZXh0QmxvY2tUZW1wbGF0ZUZlZXJhdGVNYXg=');
 
 @$core.Deprecated('Use getFeeEstimateRequestMessageDescriptor instead')
 const GetFeeEstimateRequestMessage$json = {
@@ -3327,34 +2526,18 @@ final $typed_data.Uint8List getFeeEstimateRequestMessageDescriptor =
 const GetFeeEstimateResponseMessage$json = {
   '1': 'GetFeeEstimateResponseMessage',
   '2': [
-    {
-      '1': 'estimate',
-      '3': 1,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RpcFeeEstimate',
-      '10': 'estimate'
-    },
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'estimate', '3': 1, '4': 1, '5': 11, '6': '.protowire.RpcFeeEstimate', '10': 'estimate'},
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `GetFeeEstimateResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getFeeEstimateResponseMessageDescriptor =
-    $convert.base64Decode(
-        'Ch1HZXRGZWVFc3RpbWF0ZVJlc3BvbnNlTWVzc2FnZRI1Cghlc3RpbWF0ZRgBIAEoCzIZLnByb3'
+final $typed_data.Uint8List getFeeEstimateResponseMessageDescriptor = $convert
+    .base64Decode('Ch1HZXRGZWVFc3RpbWF0ZVJlc3BvbnNlTWVzc2FnZRI1Cghlc3RpbWF0ZRgBIAEoCzIZLnByb3'
         'Rvd2lyZS5ScGNGZWVFc3RpbWF0ZVIIZXN0aW1hdGUSKgoFZXJyb3IY6AcgASgLMhMucHJvdG93'
         'aXJlLlJQQ0Vycm9yUgVlcnJvcg==');
 
-@$core.Deprecated(
-    'Use getFeeEstimateExperimentalRequestMessageDescriptor instead')
+@$core.Deprecated('Use getFeeEstimateExperimentalRequestMessageDescriptor instead')
 const GetFeeEstimateExperimentalRequestMessage$json = {
   '1': 'GetFeeEstimateExperimentalRequestMessage',
   '2': [
@@ -3363,24 +2546,15 @@ const GetFeeEstimateExperimentalRequestMessage$json = {
 };
 
 /// Descriptor for `GetFeeEstimateExperimentalRequestMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getFeeEstimateExperimentalRequestMessageDescriptor =
-    $convert.base64Decode(
-        'CihHZXRGZWVFc3RpbWF0ZUV4cGVyaW1lbnRhbFJlcXVlc3RNZXNzYWdlEhgKB3ZlcmJvc2UYAS'
+final $typed_data.Uint8List getFeeEstimateExperimentalRequestMessageDescriptor = $convert
+    .base64Decode('CihHZXRGZWVFc3RpbWF0ZUV4cGVyaW1lbnRhbFJlcXVlc3RNZXNzYWdlEhgKB3ZlcmJvc2UYAS'
         'ABKAhSB3ZlcmJvc2U=');
 
-@$core.Deprecated(
-    'Use getFeeEstimateExperimentalResponseMessageDescriptor instead')
+@$core.Deprecated('Use getFeeEstimateExperimentalResponseMessageDescriptor instead')
 const GetFeeEstimateExperimentalResponseMessage$json = {
   '1': 'GetFeeEstimateExperimentalResponseMessage',
   '2': [
-    {
-      '1': 'estimate',
-      '3': 1,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RpcFeeEstimate',
-      '10': 'estimate'
-    },
+    {'1': 'estimate', '3': 1, '4': 1, '5': 11, '6': '.protowire.RpcFeeEstimate', '10': 'estimate'},
     {
       '1': 'verbose',
       '3': 2,
@@ -3389,21 +2563,13 @@ const GetFeeEstimateExperimentalResponseMessage$json = {
       '6': '.protowire.RpcFeeEstimateVerboseExperimentalData',
       '10': 'verbose'
     },
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `GetFeeEstimateExperimentalResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List
-    getFeeEstimateExperimentalResponseMessageDescriptor = $convert.base64Decode(
-        'CilHZXRGZWVFc3RpbWF0ZUV4cGVyaW1lbnRhbFJlc3BvbnNlTWVzc2FnZRI1Cghlc3RpbWF0ZR'
+final $typed_data.Uint8List getFeeEstimateExperimentalResponseMessageDescriptor = $convert
+    .base64Decode('CilHZXRGZWVFc3RpbWF0ZUV4cGVyaW1lbnRhbFJlc3BvbnNlTWVzc2FnZRI1Cghlc3RpbWF0ZR'
         'gBIAEoCzIZLnByb3Rvd2lyZS5ScGNGZWVFc3RpbWF0ZVIIZXN0aW1hdGUSSgoHdmVyYm9zZRgC'
         'IAEoCzIwLnByb3Rvd2lyZS5ScGNGZWVFc3RpbWF0ZVZlcmJvc2VFeHBlcmltZW50YWxEYXRhUg'
         'd2ZXJib3NlEioKBWVycm9yGOgHIAEoCzITLnByb3Rvd2lyZS5SUENFcnJvclIFZXJyb3I=');
@@ -3413,20 +2579,13 @@ const GetUtxoReturnAddressRequestMessage$json = {
   '1': 'GetUtxoReturnAddressRequestMessage',
   '2': [
     {'1': 'txid', '3': 1, '4': 1, '5': 9, '10': 'txid'},
-    {
-      '1': 'accepting_block_daa_score',
-      '3': 2,
-      '4': 1,
-      '5': 4,
-      '10': 'acceptingBlockDaaScore'
-    },
+    {'1': 'accepting_block_daa_score', '3': 2, '4': 1, '5': 4, '10': 'acceptingBlockDaaScore'},
   ],
 };
 
 /// Descriptor for `GetUtxoReturnAddressRequestMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getUtxoReturnAddressRequestMessageDescriptor =
-    $convert.base64Decode(
-        'CiJHZXRVdHhvUmV0dXJuQWRkcmVzc1JlcXVlc3RNZXNzYWdlEhIKBHR4aWQYASABKAlSBHR4aW'
+final $typed_data.Uint8List getUtxoReturnAddressRequestMessageDescriptor = $convert
+    .base64Decode('CiJHZXRVdHhvUmV0dXJuQWRkcmVzc1JlcXVlc3RNZXNzYWdlEhIKBHR4aWQYASABKAlSBHR4aW'
         'QSOQoZYWNjZXB0aW5nX2Jsb2NrX2RhYV9zY29yZRgCIAEoBFIWYWNjZXB0aW5nQmxvY2tEYWFT'
         'Y29yZQ==');
 
@@ -3435,21 +2594,13 @@ const GetUtxoReturnAddressResponseMessage$json = {
   '1': 'GetUtxoReturnAddressResponseMessage',
   '2': [
     {'1': 'return_address', '3': 1, '4': 1, '5': 9, '10': 'returnAddress'},
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `GetUtxoReturnAddressResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getUtxoReturnAddressResponseMessageDescriptor =
-    $convert.base64Decode(
-        'CiNHZXRVdHhvUmV0dXJuQWRkcmVzc1Jlc3BvbnNlTWVzc2FnZRIlCg5yZXR1cm5fYWRkcmVzcx'
+final $typed_data.Uint8List getUtxoReturnAddressResponseMessageDescriptor = $convert
+    .base64Decode('CiNHZXRVdHhvUmV0dXJuQWRkcmVzc1Jlc3BvbnNlTWVzc2FnZRIlCg5yZXR1cm5fYWRkcmVzcx'
         'gBIAEoCVINcmV0dXJuQWRkcmVzcxIqCgVlcnJvchjoByABKAsyEy5wcm90b3dpcmUuUlBDRXJy'
         'b3JSBWVycm9y');
 
@@ -3458,15 +2609,7 @@ const RpcOptionalHeader$json = {
   '1': 'RpcOptionalHeader',
   '2': [
     {'1': 'hash', '3': 2, '4': 1, '5': 9, '9': 0, '10': 'hash', '17': true},
-    {
-      '1': 'version',
-      '3': 3,
-      '4': 1,
-      '5': 13,
-      '9': 1,
-      '10': 'version',
-      '17': true
-    },
+    {'1': 'version', '3': 3, '4': 1, '5': 13, '9': 1, '10': 'version', '17': true},
     {
       '1': 'parentsByLevel',
       '3': 4,
@@ -3475,15 +2618,7 @@ const RpcOptionalHeader$json = {
       '6': '.protowire.RpcBlockLevelRun',
       '10': 'parentsByLevel'
     },
-    {
-      '1': 'hashMerkleRoot',
-      '3': 5,
-      '4': 1,
-      '5': 9,
-      '9': 2,
-      '10': 'hashMerkleRoot',
-      '17': true
-    },
+    {'1': 'hashMerkleRoot', '3': 5, '4': 1, '5': 9, '9': 2, '10': 'hashMerkleRoot', '17': true},
     {
       '1': 'acceptedIdMerkleRoot',
       '3': 6,
@@ -3493,62 +2628,14 @@ const RpcOptionalHeader$json = {
       '10': 'acceptedIdMerkleRoot',
       '17': true
     },
-    {
-      '1': 'utxoCommitment',
-      '3': 7,
-      '4': 1,
-      '5': 9,
-      '9': 4,
-      '10': 'utxoCommitment',
-      '17': true
-    },
-    {
-      '1': 'timestamp',
-      '3': 8,
-      '4': 1,
-      '5': 3,
-      '9': 5,
-      '10': 'timestamp',
-      '17': true
-    },
+    {'1': 'utxoCommitment', '3': 7, '4': 1, '5': 9, '9': 4, '10': 'utxoCommitment', '17': true},
+    {'1': 'timestamp', '3': 8, '4': 1, '5': 3, '9': 5, '10': 'timestamp', '17': true},
     {'1': 'bits', '3': 9, '4': 1, '5': 13, '9': 6, '10': 'bits', '17': true},
     {'1': 'nonce', '3': 10, '4': 1, '5': 4, '9': 7, '10': 'nonce', '17': true},
-    {
-      '1': 'daaScore',
-      '3': 11,
-      '4': 1,
-      '5': 4,
-      '9': 8,
-      '10': 'daaScore',
-      '17': true
-    },
-    {
-      '1': 'blueWork',
-      '3': 12,
-      '4': 1,
-      '5': 9,
-      '9': 9,
-      '10': 'blueWork',
-      '17': true
-    },
-    {
-      '1': 'blueScore',
-      '3': 13,
-      '4': 1,
-      '5': 4,
-      '9': 10,
-      '10': 'blueScore',
-      '17': true
-    },
-    {
-      '1': 'pruningPoint',
-      '3': 14,
-      '4': 1,
-      '5': 9,
-      '9': 11,
-      '10': 'pruningPoint',
-      '17': true
-    },
+    {'1': 'daaScore', '3': 11, '4': 1, '5': 4, '9': 8, '10': 'daaScore', '17': true},
+    {'1': 'blueWork', '3': 12, '4': 1, '5': 9, '9': 9, '10': 'blueWork', '17': true},
+    {'1': 'blueScore', '3': 13, '4': 1, '5': 4, '9': 10, '10': 'blueScore', '17': true},
+    {'1': 'pruningPoint', '3': 14, '4': 1, '5': 9, '9': 11, '10': 'pruningPoint', '17': true},
   ],
   '8': [
     {'1': '_hash'},
@@ -3567,34 +2654,26 @@ const RpcOptionalHeader$json = {
 };
 
 /// Descriptor for `RpcOptionalHeader`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List rpcOptionalHeaderDescriptor = $convert.base64Decode(
-    'ChFScGNPcHRpb25hbEhlYWRlchIXCgRoYXNoGAIgASgJSABSBGhhc2iIAQESHQoHdmVyc2lvbh'
-    'gDIAEoDUgBUgd2ZXJzaW9uiAEBEkMKDnBhcmVudHNCeUxldmVsGAQgAygLMhsucHJvdG93aXJl'
-    'LlJwY0Jsb2NrTGV2ZWxSdW5SDnBhcmVudHNCeUxldmVsEisKDmhhc2hNZXJrbGVSb290GAUgAS'
-    'gJSAJSDmhhc2hNZXJrbGVSb290iAEBEjcKFGFjY2VwdGVkSWRNZXJrbGVSb290GAYgASgJSANS'
-    'FGFjY2VwdGVkSWRNZXJrbGVSb290iAEBEisKDnV0eG9Db21taXRtZW50GAcgASgJSARSDnV0eG'
-    '9Db21taXRtZW50iAEBEiEKCXRpbWVzdGFtcBgIIAEoA0gFUgl0aW1lc3RhbXCIAQESFwoEYml0'
-    'cxgJIAEoDUgGUgRiaXRziAEBEhkKBW5vbmNlGAogASgESAdSBW5vbmNliAEBEh8KCGRhYVNjb3'
-    'JlGAsgASgESAhSCGRhYVNjb3JliAEBEh8KCGJsdWVXb3JrGAwgASgJSAlSCGJsdWVXb3JriAEB'
-    'EiEKCWJsdWVTY29yZRgNIAEoBEgKUglibHVlU2NvcmWIAQESJwoMcHJ1bmluZ1BvaW50GA4gAS'
-    'gJSAtSDHBydW5pbmdQb2ludIgBAUIHCgVfaGFzaEIKCghfdmVyc2lvbkIRCg9faGFzaE1lcmts'
-    'ZVJvb3RCFwoVX2FjY2VwdGVkSWRNZXJrbGVSb290QhEKD191dHhvQ29tbWl0bWVudEIMCgpfdG'
-    'ltZXN0YW1wQgcKBV9iaXRzQggKBl9ub25jZUILCglfZGFhU2NvcmVCCwoJX2JsdWVXb3JrQgwK'
-    'Cl9ibHVlU2NvcmVCDwoNX3BydW5pbmdQb2ludA==');
+final $typed_data.Uint8List rpcOptionalHeaderDescriptor = $convert
+    .base64Decode('ChFScGNPcHRpb25hbEhlYWRlchIXCgRoYXNoGAIgASgJSABSBGhhc2iIAQESHQoHdmVyc2lvbh'
+        'gDIAEoDUgBUgd2ZXJzaW9uiAEBEkMKDnBhcmVudHNCeUxldmVsGAQgAygLMhsucHJvdG93aXJl'
+        'LlJwY0Jsb2NrTGV2ZWxSdW5SDnBhcmVudHNCeUxldmVsEisKDmhhc2hNZXJrbGVSb290GAUgAS'
+        'gJSAJSDmhhc2hNZXJrbGVSb290iAEBEjcKFGFjY2VwdGVkSWRNZXJrbGVSb290GAYgASgJSANS'
+        'FGFjY2VwdGVkSWRNZXJrbGVSb290iAEBEisKDnV0eG9Db21taXRtZW50GAcgASgJSARSDnV0eG'
+        '9Db21taXRtZW50iAEBEiEKCXRpbWVzdGFtcBgIIAEoA0gFUgl0aW1lc3RhbXCIAQESFwoEYml0'
+        'cxgJIAEoDUgGUgRiaXRziAEBEhkKBW5vbmNlGAogASgESAdSBW5vbmNliAEBEh8KCGRhYVNjb3'
+        'JlGAsgASgESAhSCGRhYVNjb3JliAEBEh8KCGJsdWVXb3JrGAwgASgJSAlSCGJsdWVXb3JriAEB'
+        'EiEKCWJsdWVTY29yZRgNIAEoBEgKUglibHVlU2NvcmWIAQESJwoMcHJ1bmluZ1BvaW50GA4gAS'
+        'gJSAtSDHBydW5pbmdQb2ludIgBAUIHCgVfaGFzaEIKCghfdmVyc2lvbkIRCg9faGFzaE1lcmts'
+        'ZVJvb3RCFwoVX2FjY2VwdGVkSWRNZXJrbGVSb290QhEKD191dHhvQ29tbWl0bWVudEIMCgpfdG'
+        'ltZXN0YW1wQgcKBV9iaXRzQggKBl9ub25jZUILCglfZGFhU2NvcmVCCwoJX2JsdWVXb3JrQgwK'
+        'Cl9ibHVlU2NvcmVCDwoNX3BydW5pbmdQb2ludA==');
 
 @$core.Deprecated('Use rpcOptionalTransactionOutpointDescriptor instead')
 const RpcOptionalTransactionOutpoint$json = {
   '1': 'RpcOptionalTransactionOutpoint',
   '2': [
-    {
-      '1': 'transactionId',
-      '3': 2,
-      '4': 1,
-      '5': 9,
-      '9': 0,
-      '10': 'transactionId',
-      '17': true
-    },
+    {'1': 'transactionId', '3': 2, '4': 1, '5': 9, '9': 0, '10': 'transactionId', '17': true},
     {'1': 'index', '3': 3, '4': 1, '5': 13, '9': 1, '10': 'index', '17': true},
   ],
   '8': [
@@ -3604,9 +2683,8 @@ const RpcOptionalTransactionOutpoint$json = {
 };
 
 /// Descriptor for `RpcOptionalTransactionOutpoint`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List rpcOptionalTransactionOutpointDescriptor =
-    $convert.base64Decode(
-        'Ch5ScGNPcHRpb25hbFRyYW5zYWN0aW9uT3V0cG9pbnQSKQoNdHJhbnNhY3Rpb25JZBgCIAEoCU'
+final $typed_data.Uint8List rpcOptionalTransactionOutpointDescriptor = $convert
+    .base64Decode('Ch5ScGNPcHRpb25hbFRyYW5zYWN0aW9uT3V0cG9pbnQSKQoNdHJhbnNhY3Rpb25JZBgCIAEoCU'
         'gAUg10cmFuc2FjdGlvbklkiAEBEhkKBWluZGV4GAMgASgNSAFSBWluZGV4iAEBQhAKDl90cmFu'
         'c2FjdGlvbklkQggKBl9pbmRleA==');
 
@@ -3640,9 +2718,8 @@ const RpcOptionalUtxoEntryVerboseData$json = {
 };
 
 /// Descriptor for `RpcOptionalUtxoEntryVerboseData`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List rpcOptionalUtxoEntryVerboseDataDescriptor =
-    $convert.base64Decode(
-        'Ch9ScGNPcHRpb25hbFV0eG9FbnRyeVZlcmJvc2VEYXRhEjUKE3NjcmlwdFB1YmxpY0tleVR5cG'
+final $typed_data.Uint8List rpcOptionalUtxoEntryVerboseDataDescriptor = $convert
+    .base64Decode('Ch9ScGNPcHRpb25hbFV0eG9FbnRyeVZlcmJvc2VEYXRhEjUKE3NjcmlwdFB1YmxpY0tleVR5cG'
         'UYAiABKAlIAFITc2NyaXB0UHVibGljS2V5VHlwZYgBARI7ChZzY3JpcHRQdWJsaWNLZXlBZGRy'
         'ZXNzGAMgASgJSAFSFnNjcmlwdFB1YmxpY0tleUFkZHJlc3OIAQFCFgoUX3NjcmlwdFB1YmxpY0'
         'tleVR5cGVCGQoXX3NjcmlwdFB1YmxpY0tleUFkZHJlc3M=');
@@ -3662,24 +2739,8 @@ const RpcOptionalUtxoEntry$json = {
       '10': 'scriptPublicKey',
       '17': true
     },
-    {
-      '1': 'blockDaaScore',
-      '3': 4,
-      '4': 1,
-      '5': 4,
-      '9': 2,
-      '10': 'blockDaaScore',
-      '17': true
-    },
-    {
-      '1': 'isCoinbase',
-      '3': 5,
-      '4': 1,
-      '5': 8,
-      '9': 3,
-      '10': 'isCoinbase',
-      '17': true
-    },
+    {'1': 'blockDaaScore', '3': 4, '4': 1, '5': 4, '9': 2, '10': 'blockDaaScore', '17': true},
+    {'1': 'isCoinbase', '3': 5, '4': 1, '5': 8, '9': 3, '10': 'isCoinbase', '17': true},
     {
       '1': 'verboseData',
       '3': 6,
@@ -3690,15 +2751,7 @@ const RpcOptionalUtxoEntry$json = {
       '10': 'verboseData',
       '17': true
     },
-    {
-      '1': 'CovenantId',
-      '3': 7,
-      '4': 1,
-      '5': 9,
-      '9': 5,
-      '10': 'CovenantId',
-      '17': true
-    },
+    {'1': 'CovenantId', '3': 7, '4': 1, '5': 9, '9': 5, '10': 'CovenantId', '17': true},
   ],
   '8': [
     {'1': '_amount'},
@@ -3711,18 +2764,17 @@ const RpcOptionalUtxoEntry$json = {
 };
 
 /// Descriptor for `RpcOptionalUtxoEntry`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List rpcOptionalUtxoEntryDescriptor = $convert.base64Decode(
-    'ChRScGNPcHRpb25hbFV0eG9FbnRyeRIbCgZhbW91bnQYAiABKARIAFIGYW1vdW50iAEBEkwKD3'
-    'NjcmlwdFB1YmxpY0tleRgDIAEoCzIdLnByb3Rvd2lyZS5ScGNTY3JpcHRQdWJsaWNLZXlIAVIP'
-    'c2NyaXB0UHVibGljS2V5iAEBEikKDWJsb2NrRGFhU2NvcmUYBCABKARIAlINYmxvY2tEYWFTY2'
-    '9yZYgBARIjCgppc0NvaW5iYXNlGAUgASgISANSCmlzQ29pbmJhc2WIAQESUQoLdmVyYm9zZURh'
-    'dGEYBiABKAsyKi5wcm90b3dpcmUuUnBjT3B0aW9uYWxVdHhvRW50cnlWZXJib3NlRGF0YUgEUg'
-    't2ZXJib3NlRGF0YYgBARIjCgpDb3ZlbmFudElkGAcgASgJSAVSCkNvdmVuYW50SWSIAQFCCQoH'
-    'X2Ftb3VudEISChBfc2NyaXB0UHVibGljS2V5QhAKDl9ibG9ja0RhYVNjb3JlQg0KC19pc0NvaW'
-    '5iYXNlQg4KDF92ZXJib3NlRGF0YUINCgtfQ292ZW5hbnRJZA==');
+final $typed_data.Uint8List rpcOptionalUtxoEntryDescriptor = $convert
+    .base64Decode('ChRScGNPcHRpb25hbFV0eG9FbnRyeRIbCgZhbW91bnQYAiABKARIAFIGYW1vdW50iAEBEkwKD3'
+        'NjcmlwdFB1YmxpY0tleRgDIAEoCzIdLnByb3Rvd2lyZS5ScGNTY3JpcHRQdWJsaWNLZXlIAVIP'
+        'c2NyaXB0UHVibGljS2V5iAEBEikKDWJsb2NrRGFhU2NvcmUYBCABKARIAlINYmxvY2tEYWFTY2'
+        '9yZYgBARIjCgppc0NvaW5iYXNlGAUgASgISANSCmlzQ29pbmJhc2WIAQESUQoLdmVyYm9zZURh'
+        'dGEYBiABKAsyKi5wcm90b3dpcmUuUnBjT3B0aW9uYWxVdHhvRW50cnlWZXJib3NlRGF0YUgEUg'
+        't2ZXJib3NlRGF0YYgBARIjCgpDb3ZlbmFudElkGAcgASgJSAVSCkNvdmVuYW50SWSIAQFCCQoH'
+        'X2Ftb3VudEISChBfc2NyaXB0UHVibGljS2V5QhAKDl9ibG9ja0RhYVNjb3JlQg0KC19pc0NvaW'
+        '5iYXNlQg4KDF92ZXJib3NlRGF0YUINCgtfQ292ZW5hbnRJZA==');
 
-@$core
-    .Deprecated('Use rpcOptionalTransactionInputVerboseDataDescriptor instead')
+@$core.Deprecated('Use rpcOptionalTransactionInputVerboseDataDescriptor instead')
 const RpcOptionalTransactionInputVerboseData$json = {
   '1': 'RpcOptionalTransactionInputVerboseData',
   '2': [
@@ -3743,9 +2795,8 @@ const RpcOptionalTransactionInputVerboseData$json = {
 };
 
 /// Descriptor for `RpcOptionalTransactionInputVerboseData`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List rpcOptionalTransactionInputVerboseDataDescriptor =
-    $convert.base64Decode(
-        'CiZScGNPcHRpb25hbFRyYW5zYWN0aW9uSW5wdXRWZXJib3NlRGF0YRJCCgl1dHhvRW50cnkYAi'
+final $typed_data.Uint8List rpcOptionalTransactionInputVerboseDataDescriptor = $convert
+    .base64Decode('CiZScGNPcHRpb25hbFRyYW5zYWN0aW9uSW5wdXRWZXJib3NlRGF0YRJCCgl1dHhvRW50cnkYAi'
         'ABKAsyHy5wcm90b3dpcmUuUnBjT3B0aW9uYWxVdHhvRW50cnlIAFIJdXR4b0VudHJ5iAEBQgwK'
         'Cl91dHhvRW50cnk=');
 
@@ -3763,33 +2814,9 @@ const RpcOptionalTransactionInput$json = {
       '10': 'previousOutpoint',
       '17': true
     },
-    {
-      '1': 'signatureScript',
-      '3': 3,
-      '4': 1,
-      '5': 9,
-      '9': 1,
-      '10': 'signatureScript',
-      '17': true
-    },
-    {
-      '1': 'sequence',
-      '3': 4,
-      '4': 1,
-      '5': 4,
-      '9': 2,
-      '10': 'sequence',
-      '17': true
-    },
-    {
-      '1': 'sigOpCount',
-      '3': 5,
-      '4': 1,
-      '5': 13,
-      '9': 3,
-      '10': 'sigOpCount',
-      '17': true
-    },
+    {'1': 'signatureScript', '3': 3, '4': 1, '5': 9, '9': 1, '10': 'signatureScript', '17': true},
+    {'1': 'sequence', '3': 4, '4': 1, '5': 4, '9': 2, '10': 'sequence', '17': true},
+    {'1': 'sigOpCount', '3': 5, '4': 1, '5': 13, '9': 3, '10': 'sigOpCount', '17': true},
     {
       '1': 'verboseData',
       '3': 6,
@@ -3800,15 +2827,7 @@ const RpcOptionalTransactionInput$json = {
       '10': 'verboseData',
       '17': true
     },
-    {
-      '1': 'computeBudget',
-      '3': 7,
-      '4': 1,
-      '5': 13,
-      '9': 5,
-      '10': 'computeBudget',
-      '17': true
-    },
+    {'1': 'computeBudget', '3': 7, '4': 1, '5': 13, '9': 5, '10': 'computeBudget', '17': true},
   ],
   '8': [
     {'1': '_previousOutpoint'},
@@ -3821,19 +2840,18 @@ const RpcOptionalTransactionInput$json = {
 };
 
 /// Descriptor for `RpcOptionalTransactionInput`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List rpcOptionalTransactionInputDescriptor = $convert.base64Decode(
-    'ChtScGNPcHRpb25hbFRyYW5zYWN0aW9uSW5wdXQSWgoQcHJldmlvdXNPdXRwb2ludBgCIAEoCz'
-    'IpLnByb3Rvd2lyZS5ScGNPcHRpb25hbFRyYW5zYWN0aW9uT3V0cG9pbnRIAFIQcHJldmlvdXNP'
-    'dXRwb2ludIgBARItCg9zaWduYXR1cmVTY3JpcHQYAyABKAlIAVIPc2lnbmF0dXJlU2NyaXB0iA'
-    'EBEh8KCHNlcXVlbmNlGAQgASgESAJSCHNlcXVlbmNliAEBEiMKCnNpZ09wQ291bnQYBSABKA1I'
-    'A1IKc2lnT3BDb3VudIgBARJYCgt2ZXJib3NlRGF0YRgGIAEoCzIxLnByb3Rvd2lyZS5ScGNPcH'
-    'Rpb25hbFRyYW5zYWN0aW9uSW5wdXRWZXJib3NlRGF0YUgEUgt2ZXJib3NlRGF0YYgBARIpCg1j'
-    'b21wdXRlQnVkZ2V0GAcgASgNSAVSDWNvbXB1dGVCdWRnZXSIAQFCEwoRX3ByZXZpb3VzT3V0cG'
-    '9pbnRCEgoQX3NpZ25hdHVyZVNjcmlwdEILCglfc2VxdWVuY2VCDQoLX3NpZ09wQ291bnRCDgoM'
-    'X3ZlcmJvc2VEYXRhQhAKDl9jb21wdXRlQnVkZ2V0');
+final $typed_data.Uint8List rpcOptionalTransactionInputDescriptor = $convert
+    .base64Decode('ChtScGNPcHRpb25hbFRyYW5zYWN0aW9uSW5wdXQSWgoQcHJldmlvdXNPdXRwb2ludBgCIAEoCz'
+        'IpLnByb3Rvd2lyZS5ScGNPcHRpb25hbFRyYW5zYWN0aW9uT3V0cG9pbnRIAFIQcHJldmlvdXNP'
+        'dXRwb2ludIgBARItCg9zaWduYXR1cmVTY3JpcHQYAyABKAlIAVIPc2lnbmF0dXJlU2NyaXB0iA'
+        'EBEh8KCHNlcXVlbmNlGAQgASgESAJSCHNlcXVlbmNliAEBEiMKCnNpZ09wQ291bnQYBSABKA1I'
+        'A1IKc2lnT3BDb3VudIgBARJYCgt2ZXJib3NlRGF0YRgGIAEoCzIxLnByb3Rvd2lyZS5ScGNPcH'
+        'Rpb25hbFRyYW5zYWN0aW9uSW5wdXRWZXJib3NlRGF0YUgEUgt2ZXJib3NlRGF0YYgBARIpCg1j'
+        'b21wdXRlQnVkZ2V0GAcgASgNSAVSDWNvbXB1dGVCdWRnZXSIAQFCEwoRX3ByZXZpb3VzT3V0cG'
+        '9pbnRCEgoQX3NpZ25hdHVyZVNjcmlwdEILCglfc2VxdWVuY2VCDQoLX3NpZ09wQ291bnRCDgoM'
+        'X3ZlcmJvc2VEYXRhQhAKDl9jb21wdXRlQnVkZ2V0');
 
-@$core
-    .Deprecated('Use rpcOptionalTransactionOutputVerboseDataDescriptor instead')
+@$core.Deprecated('Use rpcOptionalTransactionOutputVerboseDataDescriptor instead')
 const RpcOptionalTransactionOutputVerboseData$json = {
   '1': 'RpcOptionalTransactionOutputVerboseData',
   '2': [
@@ -3863,9 +2881,8 @@ const RpcOptionalTransactionOutputVerboseData$json = {
 };
 
 /// Descriptor for `RpcOptionalTransactionOutputVerboseData`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List rpcOptionalTransactionOutputVerboseDataDescriptor =
-    $convert.base64Decode(
-        'CidScGNPcHRpb25hbFRyYW5zYWN0aW9uT3V0cHV0VmVyYm9zZURhdGESNQoTc2NyaXB0UHVibG'
+final $typed_data.Uint8List rpcOptionalTransactionOutputVerboseDataDescriptor = $convert
+    .base64Decode('CidScGNPcHRpb25hbFRyYW5zYWN0aW9uT3V0cHV0VmVyYm9zZURhdGESNQoTc2NyaXB0UHVibG'
         'ljS2V5VHlwZRgCIAEoCUgAUhNzY3JpcHRQdWJsaWNLZXlUeXBliAEBEjsKFnNjcmlwdFB1Ymxp'
         'Y0tleUFkZHJlc3MYAyABKAlIAVIWc2NyaXB0UHVibGljS2V5QWRkcmVzc4gBAUIWChRfc2NyaX'
         'B0UHVibGljS2V5VHlwZUIZChdfc2NyaXB0UHVibGljS2V5QWRkcmVzcw==');
@@ -3891,9 +2908,8 @@ const RpcNullableCovenantBinding$json = {
 };
 
 /// Descriptor for `RpcNullableCovenantBinding`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List rpcNullableCovenantBindingDescriptor =
-    $convert.base64Decode(
-        'ChpScGNOdWxsYWJsZUNvdmVuYW50QmluZGluZxI+Cghjb3ZlbmFudBgBIAEoCzIdLnByb3Rvd2'
+final $typed_data.Uint8List rpcNullableCovenantBindingDescriptor = $convert
+    .base64Decode('ChpScGNOdWxsYWJsZUNvdmVuYW50QmluZGluZxI+Cghjb3ZlbmFudBgBIAEoCzIdLnByb3Rvd2'
         'lyZS5ScGNDb3ZlbmFudEJpbmRpbmdIAFIIY292ZW5hbnSIAQFCCwoJX2NvdmVuYW50');
 
 @$core.Deprecated('Use rpcOptionalTransactionOutputDescriptor instead')
@@ -3941,56 +2957,24 @@ const RpcOptionalTransactionOutput$json = {
 };
 
 /// Descriptor for `RpcOptionalTransactionOutput`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List rpcOptionalTransactionOutputDescriptor = $convert.base64Decode(
-    'ChxScGNPcHRpb25hbFRyYW5zYWN0aW9uT3V0cHV0EhkKBXZhbHVlGAIgASgESABSBXZhbHVliA'
-    'EBEkwKD3NjcmlwdFB1YmxpY0tleRgDIAEoCzIdLnByb3Rvd2lyZS5ScGNTY3JpcHRQdWJsaWNL'
-    'ZXlIAVIPc2NyaXB0UHVibGljS2V5iAEBElkKC3ZlcmJvc2VEYXRhGAQgASgLMjIucHJvdG93aX'
-    'JlLlJwY09wdGlvbmFsVHJhbnNhY3Rpb25PdXRwdXRWZXJib3NlRGF0YUgCUgt2ZXJib3NlRGF0'
-    'YYgBARJGCghjb3ZlbmFudBgFIAEoCzIlLnByb3Rvd2lyZS5ScGNOdWxsYWJsZUNvdmVuYW50Qm'
-    'luZGluZ0gDUghjb3ZlbmFudIgBAUIICgZfdmFsdWVCEgoQX3NjcmlwdFB1YmxpY0tleUIOCgxf'
-    'dmVyYm9zZURhdGFCCwoJX2NvdmVuYW50');
+final $typed_data.Uint8List rpcOptionalTransactionOutputDescriptor = $convert
+    .base64Decode('ChxScGNPcHRpb25hbFRyYW5zYWN0aW9uT3V0cHV0EhkKBXZhbHVlGAIgASgESABSBXZhbHVliA'
+        'EBEkwKD3NjcmlwdFB1YmxpY0tleRgDIAEoCzIdLnByb3Rvd2lyZS5ScGNTY3JpcHRQdWJsaWNL'
+        'ZXlIAVIPc2NyaXB0UHVibGljS2V5iAEBElkKC3ZlcmJvc2VEYXRhGAQgASgLMjIucHJvdG93aX'
+        'JlLlJwY09wdGlvbmFsVHJhbnNhY3Rpb25PdXRwdXRWZXJib3NlRGF0YUgCUgt2ZXJib3NlRGF0'
+        'YYgBARJGCghjb3ZlbmFudBgFIAEoCzIlLnByb3Rvd2lyZS5ScGNOdWxsYWJsZUNvdmVuYW50Qm'
+        'luZGluZ0gDUghjb3ZlbmFudIgBAUIICgZfdmFsdWVCEgoQX3NjcmlwdFB1YmxpY0tleUIOCgxf'
+        'dmVyYm9zZURhdGFCCwoJX2NvdmVuYW50');
 
 @$core.Deprecated('Use rpcOptionalTransactionVerboseDataDescriptor instead')
 const RpcOptionalTransactionVerboseData$json = {
   '1': 'RpcOptionalTransactionVerboseData',
   '2': [
-    {
-      '1': 'transactionId',
-      '3': 2,
-      '4': 1,
-      '5': 9,
-      '9': 0,
-      '10': 'transactionId',
-      '17': true
-    },
+    {'1': 'transactionId', '3': 2, '4': 1, '5': 9, '9': 0, '10': 'transactionId', '17': true},
     {'1': 'hash', '3': 3, '4': 1, '5': 9, '9': 1, '10': 'hash', '17': true},
-    {
-      '1': 'computeMass',
-      '3': 4,
-      '4': 1,
-      '5': 4,
-      '9': 2,
-      '10': 'computeMass',
-      '17': true
-    },
-    {
-      '1': 'blockHash',
-      '3': 5,
-      '4': 1,
-      '5': 9,
-      '9': 3,
-      '10': 'blockHash',
-      '17': true
-    },
-    {
-      '1': 'blockTime',
-      '3': 6,
-      '4': 1,
-      '5': 4,
-      '9': 4,
-      '10': 'blockTime',
-      '17': true
-    },
+    {'1': 'computeMass', '3': 4, '4': 1, '5': 4, '9': 2, '10': 'computeMass', '17': true},
+    {'1': 'blockHash', '3': 5, '4': 1, '5': 9, '9': 3, '10': 'blockHash', '17': true},
+    {'1': 'blockTime', '3': 6, '4': 1, '5': 4, '9': 4, '10': 'blockTime', '17': true},
   ],
   '8': [
     {'1': '_transactionId'},
@@ -4002,27 +2986,19 @@ const RpcOptionalTransactionVerboseData$json = {
 };
 
 /// Descriptor for `RpcOptionalTransactionVerboseData`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List rpcOptionalTransactionVerboseDataDescriptor = $convert.base64Decode(
-    'CiFScGNPcHRpb25hbFRyYW5zYWN0aW9uVmVyYm9zZURhdGESKQoNdHJhbnNhY3Rpb25JZBgCIA'
-    'EoCUgAUg10cmFuc2FjdGlvbklkiAEBEhcKBGhhc2gYAyABKAlIAVIEaGFzaIgBARIlCgtjb21w'
-    'dXRlTWFzcxgEIAEoBEgCUgtjb21wdXRlTWFzc4gBARIhCglibG9ja0hhc2gYBSABKAlIA1IJYm'
-    'xvY2tIYXNoiAEBEiEKCWJsb2NrVGltZRgGIAEoBEgEUglibG9ja1RpbWWIAQFCEAoOX3RyYW5z'
-    'YWN0aW9uSWRCBwoFX2hhc2hCDgoMX2NvbXB1dGVNYXNzQgwKCl9ibG9ja0hhc2hCDAoKX2Jsb2'
-    'NrVGltZQ==');
+final $typed_data.Uint8List rpcOptionalTransactionVerboseDataDescriptor = $convert
+    .base64Decode('CiFScGNPcHRpb25hbFRyYW5zYWN0aW9uVmVyYm9zZURhdGESKQoNdHJhbnNhY3Rpb25JZBgCIA'
+        'EoCUgAUg10cmFuc2FjdGlvbklkiAEBEhcKBGhhc2gYAyABKAlIAVIEaGFzaIgBARIlCgtjb21w'
+        'dXRlTWFzcxgEIAEoBEgCUgtjb21wdXRlTWFzc4gBARIhCglibG9ja0hhc2gYBSABKAlIA1IJYm'
+        'xvY2tIYXNoiAEBEiEKCWJsb2NrVGltZRgGIAEoBEgEUglibG9ja1RpbWWIAQFCEAoOX3RyYW5z'
+        'YWN0aW9uSWRCBwoFX2hhc2hCDgoMX2NvbXB1dGVNYXNzQgwKCl9ibG9ja0hhc2hCDAoKX2Jsb2'
+        'NrVGltZQ==');
 
 @$core.Deprecated('Use rpcOptionalTransactionDescriptor instead')
 const RpcOptionalTransaction$json = {
   '1': 'RpcOptionalTransaction',
   '2': [
-    {
-      '1': 'version',
-      '3': 2,
-      '4': 1,
-      '5': 13,
-      '9': 0,
-      '10': 'version',
-      '17': true
-    },
+    {'1': 'version', '3': 2, '4': 1, '5': 13, '9': 0, '10': 'version', '17': true},
     {
       '1': 'inputs',
       '3': 3,
@@ -4039,34 +3015,10 @@ const RpcOptionalTransaction$json = {
       '6': '.protowire.RpcOptionalTransactionOutput',
       '10': 'outputs'
     },
-    {
-      '1': 'lockTime',
-      '3': 5,
-      '4': 1,
-      '5': 4,
-      '9': 1,
-      '10': 'lockTime',
-      '17': true
-    },
-    {
-      '1': 'subnetworkId',
-      '3': 6,
-      '4': 1,
-      '5': 9,
-      '9': 2,
-      '10': 'subnetworkId',
-      '17': true
-    },
+    {'1': 'lockTime', '3': 5, '4': 1, '5': 4, '9': 1, '10': 'lockTime', '17': true},
+    {'1': 'subnetworkId', '3': 6, '4': 1, '5': 9, '9': 2, '10': 'subnetworkId', '17': true},
     {'1': 'gas', '3': 7, '4': 1, '5': 4, '9': 3, '10': 'gas', '17': true},
-    {
-      '1': 'payload',
-      '3': 8,
-      '4': 1,
-      '5': 9,
-      '9': 4,
-      '10': 'payload',
-      '17': true
-    },
+    {'1': 'payload', '3': 8, '4': 1, '5': 9, '9': 4, '10': 'payload', '17': true},
     {'1': 'mass', '3': 9, '4': 1, '5': 4, '9': 5, '10': 'mass', '17': true},
     {
       '1': 'verboseData',
@@ -4091,17 +3043,17 @@ const RpcOptionalTransaction$json = {
 };
 
 /// Descriptor for `RpcOptionalTransaction`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List rpcOptionalTransactionDescriptor = $convert.base64Decode(
-    'ChZScGNPcHRpb25hbFRyYW5zYWN0aW9uEh0KB3ZlcnNpb24YAiABKA1IAFIHdmVyc2lvbogBAR'
-    'I+CgZpbnB1dHMYAyADKAsyJi5wcm90b3dpcmUuUnBjT3B0aW9uYWxUcmFuc2FjdGlvbklucHV0'
-    'UgZpbnB1dHMSQQoHb3V0cHV0cxgEIAMoCzInLnByb3Rvd2lyZS5ScGNPcHRpb25hbFRyYW5zYW'
-    'N0aW9uT3V0cHV0UgdvdXRwdXRzEh8KCGxvY2tUaW1lGAUgASgESAFSCGxvY2tUaW1liAEBEicK'
-    'DHN1Ym5ldHdvcmtJZBgGIAEoCUgCUgxzdWJuZXR3b3JrSWSIAQESFQoDZ2FzGAcgASgESANSA2'
-    'dhc4gBARIdCgdwYXlsb2FkGAggASgJSARSB3BheWxvYWSIAQESFwoEbWFzcxgJIAEoBEgFUgRt'
-    'YXNziAEBElMKC3ZlcmJvc2VEYXRhGAogASgLMiwucHJvdG93aXJlLlJwY09wdGlvbmFsVHJhbn'
-    'NhY3Rpb25WZXJib3NlRGF0YUgGUgt2ZXJib3NlRGF0YYgBAUIKCghfdmVyc2lvbkILCglfbG9j'
-    'a1RpbWVCDwoNX3N1Ym5ldHdvcmtJZEIGCgRfZ2FzQgoKCF9wYXlsb2FkQgcKBV9tYXNzQg4KDF'
-    '92ZXJib3NlRGF0YQ==');
+final $typed_data.Uint8List rpcOptionalTransactionDescriptor = $convert
+    .base64Decode('ChZScGNPcHRpb25hbFRyYW5zYWN0aW9uEh0KB3ZlcnNpb24YAiABKA1IAFIHdmVyc2lvbogBAR'
+        'I+CgZpbnB1dHMYAyADKAsyJi5wcm90b3dpcmUuUnBjT3B0aW9uYWxUcmFuc2FjdGlvbklucHV0'
+        'UgZpbnB1dHMSQQoHb3V0cHV0cxgEIAMoCzInLnByb3Rvd2lyZS5ScGNPcHRpb25hbFRyYW5zYW'
+        'N0aW9uT3V0cHV0UgdvdXRwdXRzEh8KCGxvY2tUaW1lGAUgASgESAFSCGxvY2tUaW1liAEBEicK'
+        'DHN1Ym5ldHdvcmtJZBgGIAEoCUgCUgxzdWJuZXR3b3JrSWSIAQESFQoDZ2FzGAcgASgESANSA2'
+        'dhc4gBARIdCgdwYXlsb2FkGAggASgJSARSB3BheWxvYWSIAQESFwoEbWFzcxgJIAEoBEgFUgRt'
+        'YXNziAEBElMKC3ZlcmJvc2VEYXRhGAogASgLMiwucHJvdG93aXJlLlJwY09wdGlvbmFsVHJhbn'
+        'NhY3Rpb25WZXJib3NlRGF0YUgGUgt2ZXJib3NlRGF0YYgBAUIKCghfdmVyc2lvbkILCglfbG9j'
+        'a1RpbWVCDwoNX3N1Ym5ldHdvcmtJZEIGCgRfZ2FzQgoKCF9wYXlsb2FkQgcKBV9tYXNzQg4KDF'
+        '92ZXJib3NlRGF0YQ==');
 
 @$core.Deprecated('Use rpcChainBlockAcceptedTransactionsDescriptor instead')
 const RpcChainBlockAcceptedTransactions$json = {
@@ -4127,15 +3079,13 @@ const RpcChainBlockAcceptedTransactions$json = {
 };
 
 /// Descriptor for `RpcChainBlockAcceptedTransactions`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List rpcChainBlockAcceptedTransactionsDescriptor =
-    $convert.base64Decode(
-        'CiFScGNDaGFpbkJsb2NrQWNjZXB0ZWRUcmFuc2FjdGlvbnMSSAoQY2hhaW5CbG9ja0hlYWRlch'
+final $typed_data.Uint8List rpcChainBlockAcceptedTransactionsDescriptor = $convert
+    .base64Decode('CiFScGNDaGFpbkJsb2NrQWNjZXB0ZWRUcmFuc2FjdGlvbnMSSAoQY2hhaW5CbG9ja0hlYWRlch'
         'gCIAEoCzIcLnByb3Rvd2lyZS5ScGNPcHRpb25hbEhlYWRlclIQY2hhaW5CbG9ja0hlYWRlchJV'
         'ChRhY2NlcHRlZFRyYW5zYWN0aW9ucxgDIAMoCzIhLnByb3Rvd2lyZS5ScGNPcHRpb25hbFRyYW'
         '5zYWN0aW9uUhRhY2NlcHRlZFRyYW5zYWN0aW9ucw==');
 
-@$core.Deprecated(
-    'Use getVirtualChainFromBlockV2RequestMessageDescriptor instead')
+@$core.Deprecated('Use getVirtualChainFromBlockV2RequestMessageDescriptor instead')
 const GetVirtualChainFromBlockV2RequestMessage$json = {
   '1': 'GetVirtualChainFromBlockV2RequestMessage',
   '2': [
@@ -4167,33 +3117,19 @@ const GetVirtualChainFromBlockV2RequestMessage$json = {
 };
 
 /// Descriptor for `GetVirtualChainFromBlockV2RequestMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getVirtualChainFromBlockV2RequestMessageDescriptor =
-    $convert.base64Decode(
-        'CihHZXRWaXJ0dWFsQ2hhaW5Gcm9tQmxvY2tWMlJlcXVlc3RNZXNzYWdlEhwKCXN0YXJ0SGFzaB'
+final $typed_data.Uint8List getVirtualChainFromBlockV2RequestMessageDescriptor = $convert
+    .base64Decode('CihHZXRWaXJ0dWFsQ2hhaW5Gcm9tQmxvY2tWMlJlcXVlc3RNZXNzYWdlEhwKCXN0YXJ0SGFzaB'
         'gBIAEoCVIJc3RhcnRIYXNoElUKEmRhdGFWZXJib3NpdHlMZXZlbBgCIAEoDjIgLnByb3Rvd2ly'
         'ZS5ScGNEYXRhVmVyYm9zaXR5TGV2ZWxIAFISZGF0YVZlcmJvc2l0eUxldmVsiAEBEjcKFG1pbk'
         'NvbmZpcm1hdGlvbkNvdW50GAMgASgESAFSFG1pbkNvbmZpcm1hdGlvbkNvdW50iAEBQhUKE19k'
         'YXRhVmVyYm9zaXR5TGV2ZWxCFwoVX21pbkNvbmZpcm1hdGlvbkNvdW50');
 
-@$core.Deprecated(
-    'Use getVirtualChainFromBlockV2ResponseMessageDescriptor instead')
+@$core.Deprecated('Use getVirtualChainFromBlockV2ResponseMessageDescriptor instead')
 const GetVirtualChainFromBlockV2ResponseMessage$json = {
   '1': 'GetVirtualChainFromBlockV2ResponseMessage',
   '2': [
-    {
-      '1': 'removedChainBlockHashes',
-      '3': 1,
-      '4': 3,
-      '5': 9,
-      '10': 'removedChainBlockHashes'
-    },
-    {
-      '1': 'addedChainBlockHashes',
-      '3': 2,
-      '4': 3,
-      '5': 9,
-      '10': 'addedChainBlockHashes'
-    },
+    {'1': 'removedChainBlockHashes', '3': 1, '4': 3, '5': 9, '10': 'removedChainBlockHashes'},
+    {'1': 'addedChainBlockHashes', '3': 2, '4': 3, '5': 9, '10': 'addedChainBlockHashes'},
     {
       '1': 'chainBlockAcceptedTransactions',
       '3': 3,
@@ -4202,21 +3138,13 @@ const GetVirtualChainFromBlockV2ResponseMessage$json = {
       '6': '.protowire.RpcChainBlockAcceptedTransactions',
       '10': 'chainBlockAcceptedTransactions'
     },
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `GetVirtualChainFromBlockV2ResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List
-    getVirtualChainFromBlockV2ResponseMessageDescriptor = $convert.base64Decode(
-        'CilHZXRWaXJ0dWFsQ2hhaW5Gcm9tQmxvY2tWMlJlc3BvbnNlTWVzc2FnZRI4ChdyZW1vdmVkQ2'
+final $typed_data.Uint8List getVirtualChainFromBlockV2ResponseMessageDescriptor = $convert
+    .base64Decode('CilHZXRWaXJ0dWFsQ2hhaW5Gcm9tQmxvY2tWMlJlc3BvbnNlTWVzc2FnZRI4ChdyZW1vdmVkQ2'
         'hhaW5CbG9ja0hhc2hlcxgBIAMoCVIXcmVtb3ZlZENoYWluQmxvY2tIYXNoZXMSNAoVYWRkZWRD'
         'aGFpbkJsb2NrSGFzaGVzGAIgAygJUhVhZGRlZENoYWluQmxvY2tIYXNoZXMSdAoeY2hhaW5CbG'
         '9ja0FjY2VwdGVkVHJhbnNhY3Rpb25zGAMgAygLMiwucHJvdG93aXJlLlJwY0NoYWluQmxvY2tB'
@@ -4232,9 +3160,8 @@ const GetCurrentBlockColorRequestMessage$json = {
 };
 
 /// Descriptor for `GetCurrentBlockColorRequestMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getCurrentBlockColorRequestMessageDescriptor =
-    $convert.base64Decode(
-        'CiJHZXRDdXJyZW50QmxvY2tDb2xvclJlcXVlc3RNZXNzYWdlEhIKBGhhc2gYASABKAlSBGhhc2'
+final $typed_data.Uint8List getCurrentBlockColorRequestMessageDescriptor = $convert
+    .base64Decode('CiJHZXRDdXJyZW50QmxvY2tDb2xvclJlcXVlc3RNZXNzYWdlEhIKBGhhc2gYASABKAlSBGhhc2'
         'g=');
 
 @$core.Deprecated('Use getCurrentBlockColorResponseMessageDescriptor instead')
@@ -4242,21 +3169,13 @@ const GetCurrentBlockColorResponseMessage$json = {
   '1': 'GetCurrentBlockColorResponseMessage',
   '2': [
     {'1': 'blue', '3': 1, '4': 1, '5': 8, '10': 'blue'},
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
 };
 
 /// Descriptor for `GetCurrentBlockColorResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getCurrentBlockColorResponseMessageDescriptor =
-    $convert.base64Decode(
-        'CiNHZXRDdXJyZW50QmxvY2tDb2xvclJlc3BvbnNlTWVzc2FnZRISCgRibHVlGAEgASgIUgRibH'
+final $typed_data.Uint8List getCurrentBlockColorResponseMessageDescriptor = $convert
+    .base64Decode('CiNHZXRDdXJyZW50QmxvY2tDb2xvclJlc3BvbnNlTWVzc2FnZRISCgRibHVlGAEgASgIUgRibH'
         'VlEioKBWVycm9yGOgHIAEoCzITLnByb3Rvd2lyZS5SUENFcnJvclIFZXJyb3I=');
 
 @$core.Deprecated('Use getBlockRewardInfoRequestMessageDescriptor instead')
@@ -4268,30 +3187,15 @@ const GetBlockRewardInfoRequestMessage$json = {
 };
 
 /// Descriptor for `GetBlockRewardInfoRequestMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getBlockRewardInfoRequestMessageDescriptor =
-    $convert.base64Decode(
-        'CiBHZXRCbG9ja1Jld2FyZEluZm9SZXF1ZXN0TWVzc2FnZRISCgRoYXNoGAEgASgJUgRoYXNo');
+final $typed_data.Uint8List getBlockRewardInfoRequestMessageDescriptor = $convert
+    .base64Decode('CiBHZXRCbG9ja1Jld2FyZEluZm9SZXF1ZXN0TWVzc2FnZRISCgRoYXNoGAEgASgJUgRoYXNo');
 
 @$core.Deprecated('Use getBlockRewardInfoResponseMessageDescriptor instead')
 const GetBlockRewardInfoResponseMessage$json = {
   '1': 'GetBlockRewardInfoResponseMessage',
   '2': [
-    {
-      '1': 'header',
-      '3': 1,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RpcBlockHeader',
-      '10': 'header'
-    },
-    {
-      '1': 'blockColor',
-      '3': 2,
-      '4': 1,
-      '5': 14,
-      '6': '.protowire.BlockColor',
-      '10': 'blockColor'
-    },
+    {'1': 'header', '3': 1, '4': 1, '5': 11, '6': '.protowire.RpcBlockHeader', '10': 'header'},
+    {'1': 'blockColor', '3': 2, '4': 1, '5': 14, '6': '.protowire.BlockColor', '10': 'blockColor'},
     {
       '1': 'confirmationCount',
       '3': 3,
@@ -4310,23 +3214,8 @@ const GetBlockRewardInfoResponseMessage$json = {
       '10': 'mergingChainBlockHash',
       '17': true
     },
-    {
-      '1': 'rewardAmount',
-      '3': 5,
-      '4': 1,
-      '5': 4,
-      '9': 2,
-      '10': 'rewardAmount',
-      '17': true
-    },
-    {
-      '1': 'error',
-      '3': 1000,
-      '4': 1,
-      '5': 11,
-      '6': '.protowire.RPCError',
-      '10': 'error'
-    },
+    {'1': 'rewardAmount', '3': 5, '4': 1, '5': 4, '9': 2, '10': 'rewardAmount', '17': true},
+    {'1': 'error', '3': 1000, '4': 1, '5': 11, '6': '.protowire.RPCError', '10': 'error'},
   ],
   '8': [
     {'1': '_confirmationCount'},
@@ -4336,12 +3225,12 @@ const GetBlockRewardInfoResponseMessage$json = {
 };
 
 /// Descriptor for `GetBlockRewardInfoResponseMessage`. Decode as a `google.protobuf.DescriptorProto`.
-final $typed_data.Uint8List getBlockRewardInfoResponseMessageDescriptor = $convert.base64Decode(
-    'CiFHZXRCbG9ja1Jld2FyZEluZm9SZXNwb25zZU1lc3NhZ2USMQoGaGVhZGVyGAEgASgLMhkucH'
-    'JvdG93aXJlLlJwY0Jsb2NrSGVhZGVyUgZoZWFkZXISNQoKYmxvY2tDb2xvchgCIAEoDjIVLnBy'
-    'b3Rvd2lyZS5CbG9ja0NvbG9yUgpibG9ja0NvbG9yEjEKEWNvbmZpcm1hdGlvbkNvdW50GAMgAS'
-    'gESABSEWNvbmZpcm1hdGlvbkNvdW50iAEBEjkKFW1lcmdpbmdDaGFpbkJsb2NrSGFzaBgEIAEo'
-    'CUgBUhVtZXJnaW5nQ2hhaW5CbG9ja0hhc2iIAQESJwoMcmV3YXJkQW1vdW50GAUgASgESAJSDH'
-    'Jld2FyZEFtb3VudIgBARIqCgVlcnJvchjoByABKAsyEy5wcm90b3dpcmUuUlBDRXJyb3JSBWVy'
-    'cm9yQhQKEl9jb25maXJtYXRpb25Db3VudEIYChZfbWVyZ2luZ0NoYWluQmxvY2tIYXNoQg8KDV'
-    '9yZXdhcmRBbW91bnQ=');
+final $typed_data.Uint8List getBlockRewardInfoResponseMessageDescriptor = $convert
+    .base64Decode('CiFHZXRCbG9ja1Jld2FyZEluZm9SZXNwb25zZU1lc3NhZ2USMQoGaGVhZGVyGAEgASgLMhkucH'
+        'JvdG93aXJlLlJwY0Jsb2NrSGVhZGVyUgZoZWFkZXISNQoKYmxvY2tDb2xvchgCIAEoDjIVLnBy'
+        'b3Rvd2lyZS5CbG9ja0NvbG9yUgpibG9ja0NvbG9yEjEKEWNvbmZpcm1hdGlvbkNvdW50GAMgAS'
+        'gESABSEWNvbmZpcm1hdGlvbkNvdW50iAEBEjkKFW1lcmdpbmdDaGFpbkJsb2NrSGFzaBgEIAEo'
+        'CUgBUhVtZXJnaW5nQ2hhaW5CbG9ja0hhc2iIAQESJwoMcmV3YXJkQW1vdW50GAUgASgESAJSDH'
+        'Jld2FyZEFtb3VudIgBARIqCgVlcnJvchjoByABKAsyEy5wcm90b3dpcmUuUlBDRXJyb3JSBWVy'
+        'cm9yQhQKEl9jb25maXJtYXRpb25Db3VudEIYChZfbWVyZ2luZ0NoYWluQmxvY2tIYXNoQg8KDV'
+        '9yZXdhcmRBbW91bnQ=');
