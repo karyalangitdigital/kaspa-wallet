@@ -100,7 +100,14 @@ jobs:
         run: flutter pub run build_runner build --delete-conflicting-outputs
 
       - name: Build debug APK
-        run: flutter build apk --debug
+        # Gradle resolves plugins from Maven Central, which rate-limits shared
+        # CI IPs (HTTP 429) often enough to break builds. Retry before failing.
+        uses: nick-fields/retry@v3
+        with:
+          timeout_minutes: 30
+          max_attempts: 3
+          retry_wait_seconds: 60
+          command: flutter build apk --debug
 
       - name: Upload debug APK
         uses: actions/upload-artifact@v4
