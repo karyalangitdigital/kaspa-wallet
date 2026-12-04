@@ -69,8 +69,8 @@ class IntroBackupConfirm extends ConsumerWidget {
           ),
           ActionButtonsWrapper(
             buttons: [
-              PrimaryButton(title: l10n.yesUppercase, onPressed: confirm),
               PrimaryOutlineButton(title: l10n.noUppercase, onPressed: goBack),
+              PrimaryButton(title: l10n.yesUppercase, onPressed: confirm),
             ],
           ),
         ],

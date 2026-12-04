@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../app_icons.dart';
 import '../app_providers.dart';
 import '../wallet_address/address_details_sheet.dart';
+import 'app_wallet_icon.dart';
 import 'sheet_util.dart';
 
 class SelectedWalletButton extends ConsumerWidget {
@@ -11,7 +11,7 @@ class SelectedWalletButton extends ConsumerWidget {
 
   const SelectedWalletButton({
     super.key,
-    this.size = const Size(60, 45),
+    this.size = const Size(36, 36),
   });
 
   @override
@@ -20,7 +20,6 @@ class SelectedWalletButton extends ConsumerWidget {
     final styles = ref.watch(stylesProvider);
 
     final account = ref.watch(receiveAddressProvider);
-    final wallet = ref.watch(walletProvider);
 
     void showAccountDetails() {
       Sheets.showAppHeightNineSheet(
@@ -30,47 +29,19 @@ class SelectedWalletButton extends ConsumerWidget {
       );
     }
 
-    return Stack(
-      children: [
-        Center(
-          child: Container(
-            width: size.width,
-            height: size.height,
-            alignment: Alignment(-1, 0),
-            child: Icon(
-              AppIcons.accountwallet,
-              color: theme.success,
-              size: size.height,
-            ),
+    return SizedBox(
+      width: size.width,
+      height: size.height,
+      child: TextButton(
+        style: styles.walletButtonStyle,
+        onPressed: showAccountDetails,
+        child: Center(
+          child: AppWalletIcon(
+            color: theme.success,
+            size: 28,
           ),
         ),
-        Center(
-          child: Container(
-            width: size.width,
-            height: size.height,
-            alignment: AlignmentDirectional(0, 0.3),
-            child: Text(
-              wallet.getShortName().toUpperCase(),
-              textAlign: .center,
-              style: styles.textStyleAccountShortNameSelected,
-            ),
-          ),
-        ),
-        Center(
-          child: SizedBox(
-            width: size.width,
-            height: size.height,
-            child: TextButton(
-              style: styles.walletButtonStyle,
-              onPressed: showAccountDetails,
-              child: SizedBox(
-                width: size.width,
-                height: size.height,
-              ),
-            ),
-          ),
-        ),
-      ],
+      ),
     );
   }
 }

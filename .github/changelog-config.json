@@ -1,0 +1,33 @@
+{
+  "categories": [
+    {
+      "title": "🚀 Features",
+      "labels": ["feature", "feat", "enhancement"]
+    },
+    {
+      "title": "🐛 Bug Fixes",
+      "labels": ["bug", "fix", "bugfix"]
+    },
+    {
+      "title": "🔒 Security",
+      "labels": ["security", "vulnerability"]
+    },
+    {
+      "title": "🧰 Maintenance",
+      "labels": ["chore", "maintenance", "refactor", "ci", "deps"]
+    },
+    {
+      "title": "📚 Documentation",
+      "labels": ["docs", "documentation"]
+    },
+    {
+      "title": "⚡ Performance",
+      "labels": ["performance", "perf"]
+    }
+  ],
+  "template": "# {{version}} ({{date}})\n\n{{changelog}}\n\n---\n*Full changelog: https://github.com/kaspium/kaspium_wallet/compare/{{previous_tag}}...{{tag}}*",
+  "include_labels": ["feature", "feat", "enhancement", "bug", "fix", "bugfix", "security", "vulnerability", "chore", "maintenance", "refactor", "ci", "deps", "docs", "documentation", "performance", "perf"],
+  "exclude_labels": ["skip-changelog"],
+  "max_pull_requests": 100,
+  "sort_by": "label"
+}

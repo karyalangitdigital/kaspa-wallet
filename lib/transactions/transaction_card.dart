@@ -82,6 +82,7 @@ class TransactionCard extends ConsumerWidget {
       decoration: BoxDecoration(
         color: theme.backgroundDark,
         borderRadius: .circular(10),
+        border: Border.all(color: theme.text15, width: 0.5),
         boxShadow: [theme.boxShadow],
       ),
       child: TextButton(

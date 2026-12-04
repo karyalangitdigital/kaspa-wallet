@@ -8,21 +8,36 @@ class ActionButtonsWrapper extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final child = switch (buttons.length) {
-      0 => SizedBox(),
+      0 => const SizedBox(),
       1 => buttons.first,
+      2 => Row(
+        children: [
+          Expanded(child: buttons[0]),
+          const SizedBox(width: 14),
+          Expanded(child: buttons[1]),
+        ],
+      ),
       _ => Column(
         children: [
-          buttons.first,
-          for (final button in buttons.skip(1)) ...[
-            const SizedBox(height: 16),
-            button,
+          for (int i = 0; i < buttons.length; i += 2) ...[
+            if (i > 0) const SizedBox(height: 12),
+            if (i + 1 < buttons.length)
+              Row(
+                children: [
+                  Expanded(child: buttons[i]),
+                  const SizedBox(width: 14),
+                  Expanded(child: buttons[i + 1]),
+                ],
+              )
+            else
+              buttons[i],
           ],
         ],
       ),
     };
 
     return Padding(
-      padding: const .symmetric(horizontal: 28, vertical: 16),
+      padding: const .symmetric(horizontal: 20, vertical: 16),
       child: child,
     );
   }

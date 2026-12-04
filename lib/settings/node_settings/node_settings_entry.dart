@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:reicon_flutter/reicon_flutter.dart';
 
 import '../../core/core_providers.dart';
 import '../../l10n/l10n.dart';
@@ -30,7 +31,7 @@ class NodeSettingsEntry extends ConsumerWidget {
     return DoubleLineItem(
       heading: l10n.nodeAddress,
       defaultMethod: NodeSetting(nodeConfig.config),
-      icon: Icons.settings_ethernet,
+      reiconPath: Reicon.outline.server,
       onPressed: showNodeSheet,
     );
   }

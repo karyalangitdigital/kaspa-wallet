@@ -6,6 +6,7 @@ import '../app_providers.dart';
 import '../l10n/l10n.dart';
 import '../util/ui_util.dart';
 import '../widgets/address_widgets.dart';
+import '../widgets/app_copy_icon.dart';
 import '../widgets/app_icon_button.dart';
 import '../widgets/sheet_util.dart';
 import 'contact.dart';
@@ -74,7 +75,7 @@ class SingleContactWidget extends ConsumerWidget {
                 ),
                 Center(
                   child: AppIconButton(
-                    icon: Icons.copy,
+                    iconWidget: AppCopyIcon(color: theme.text, size: 24),
                     onPressed: copyAddress,
                   ),
                 ),

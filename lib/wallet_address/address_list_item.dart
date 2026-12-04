@@ -2,12 +2,13 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../app_icons.dart';
 import '../app_providers.dart';
 import '../l10n/l10n.dart';
 import '../send_sheet/balance_text_widget.dart';
 import '../util/ui_util.dart';
 import '../widgets/address_widgets.dart';
+import '../widgets/app_copy_icon.dart';
+import '../widgets/app_wallet_icon.dart';
 import '../widgets/sheet_util.dart';
 import 'address_details_sheet.dart';
 import 'wallet_address.dart';
@@ -63,29 +64,17 @@ class AddressListItem extends ConsumerWidget {
               mainAxisAlignment: .spaceBetween,
               crossAxisAlignment: .center,
               children: [
-                Stack(
-                  children: [
-                    Center(
-                      child: Icon(
-                        AppIcons.accountwallet,
-                        size: 30,
-                        color: accounts.isAddressSelected(address)
-                            ? theme.success
-                            : theme.primary,
-                      ),
+                SizedBox(
+                  width: 40,
+                  height: 30,
+                  child: Center(
+                    child: AppWalletIcon(
+                      size: 30,
+                      color: accounts.isAddressSelected(address)
+                          ? theme.success
+                          : theme.primary,
                     ),
-                    Center(
-                      child: Container(
-                        width: 40,
-                        height: 30,
-                        alignment: AlignmentDirectional(0, 0.3),
-                        child: Text(
-                          address.getShortName().toUpperCase(),
-                          style: styles.textStyleAccountShortName,
-                        ),
-                      ),
-                    ),
-                  ],
+                  ),
                 ),
                 // Account name and address
                 Expanded(
@@ -123,7 +112,7 @@ class AddressListItem extends ConsumerWidget {
                             child: TextButton(
                               style: styles.roundedTextButtonStyle,
                               onPressed: copyAddress,
-                              child: Icon(Icons.copy, color: theme.text),
+                              child: AppCopyIcon(color: theme.text, size: 20),
                             ),
                           ),
                         ],

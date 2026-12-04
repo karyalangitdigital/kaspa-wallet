@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:reicon_flutter/reicon_flutter.dart';
 
 import '../l10n/l10n.dart';
 import '../settings_drawer/double_line_item_two.dart';
@@ -23,8 +24,7 @@ class CompoundUtxosSettingsEntry extends ConsumerWidget {
     return DoubleLineItemTwo(
       heading: l10n.compoundUtxos,
       text: l10n.compoundUtxosDescription,
-      icon: Icons.refresh,
-      iconSize: 28,
+      reiconPath: Reicon.outline.layer,
       onPressed: compoundUtxos,
     );
   }

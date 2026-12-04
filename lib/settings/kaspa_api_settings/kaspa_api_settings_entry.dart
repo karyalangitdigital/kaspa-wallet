@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:reicon_flutter/reicon_flutter.dart';
 
 import '../../core/core_providers.dart';
 import '../../settings_drawer/double_line_item.dart';
@@ -32,7 +33,7 @@ class KaspaApiSettingsUrlEntry extends ConsumerWidget {
     return DoubleLineItem(
       heading: 'Kaspa API',
       defaultMethod: StringSelectionItem(displayUrl),
-      icon: Icons.api,
+      reiconPath: Reicon.outline.link,
       onPressed: changeKaspaApiUrl,
     );
   }

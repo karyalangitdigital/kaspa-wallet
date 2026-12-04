@@ -14,6 +14,7 @@ import '../util/user_data_util.dart';
 import '../widgets/app_text_field.dart';
 import '../widgets/content_wrapper.dart';
 import '../widgets/keyboard_widget.dart';
+import '../widgets/reicon_chevron.dart';
 import 'import_seed_options.dart';
 import 'intro_back_button.dart';
 import 'intro_providers.dart';
@@ -313,10 +314,9 @@ class IntroImportSeed extends HookConsumerWidget {
               child: TextButton(
                 style: styles.appIconButtonStyle,
                 onPressed: submitMnemonic,
-                child: Icon(
-                  AppIcons.forward,
+                child: ReiconChevron.right(
                   color: theme.primary,
-                  size: 40,
+                  size: 24,
                 ),
               ),
             )

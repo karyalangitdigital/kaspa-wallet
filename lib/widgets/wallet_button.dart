@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../app_icons.dart';
 import '../app_providers.dart';
 import '../wallet_address/wallet_address.dart';
+import 'app_wallet_icon.dart';
 
 class WalletButton extends ConsumerWidget {
   final WalletAddress address;
@@ -18,50 +18,16 @@ class WalletButton extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final theme = ref.watch(themeProvider);
-    final styles = ref.watch(stylesProvider);
 
-    // void selectAccount() {
-    //   final accounts = ref.read(walletManagerProvider);
-    //   accounts.selectAddress(account);
-    // }
-
-    return Stack(
-      children: [
-        Center(
-          child: Icon(
-            AppIcons.accountwallet,
-            color: theme.primary,
-            size: size.height,
-          ),
+    return SizedBox(
+      width: size.width,
+      height: size.height,
+      child: Center(
+        child: AppWalletIcon(
+          color: theme.primary,
+          size: size.height,
         ),
-        Center(
-          child: Container(
-            width: size.width,
-            height: size.height,
-            alignment: AlignmentDirectional(0, 0.3),
-            child: Text(
-              address.getShortName().toUpperCase(),
-              style: styles.textStyleAccountShortName,
-            ),
-          ),
-        ),
-        // Center(
-        //   child: Container(
-        //     width: size.width,
-        //     height: size.height,
-        //     color: Colors.transparent,
-        //     child: TextButton(
-        //       style: styles.walletButtonStyle,
-        //       onPressed: selectAccount,
-        //       child: Container(
-        //         width: size.width,
-        //         height: size.height,
-        //         color: Colors.transparent,
-        //       ),
-        //     ),
-        //   ),
-        // ),
-      ],
+      ),
     );
   }
 }

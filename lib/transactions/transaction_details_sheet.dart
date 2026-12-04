@@ -92,8 +92,8 @@ class TransactionDetailsSheet extends ConsumerWidget {
                       crossAxisAlignment: .center,
                       children: [
                         SizedBox(
-                          height: 55,
-                          width: 55,
+                          height: 48,
+                          width: 48,
                           child: Visibility(
                             visible: displayContactButton,
                             child: TextButton(
@@ -101,7 +101,7 @@ class TransactionDetailsSheet extends ConsumerWidget {
                               onPressed: addContact,
                               child: Icon(
                                 AppIcons.addcontact,
-                                size: 35,
+                                size: 30,
                                 color: theme.backgroundDark,
                               ),
                             ),

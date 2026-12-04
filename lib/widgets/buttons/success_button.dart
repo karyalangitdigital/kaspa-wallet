@@ -28,7 +28,7 @@ class SuccessButton extends ConsumerWidget {
               borderRadius: .circular(100),
               boxShadow: [theme.boxShadowButton],
             ),
-            height: 55,
+            height: 48,
             child: TextButton(
               style: styles.successButtonStyle,
               child: FittedBox(
@@ -42,6 +42,7 @@ class SuccessButton extends ConsumerWidget {
               ),
               onPressed: () {
                 if (!disabled) {
+                  ref.read(hapticUtilProvider).tap();
                   onPressed?.call();
                 }
               },

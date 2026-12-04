@@ -352,17 +352,20 @@ class _PinScreenState extends ConsumerState<PinScreen>
                               SizedBox(
                                 height: buttonSize,
                                 width: buttonSize,
-                                child: InkWell(
-                                  borderRadius: .circular(200),
-                                  highlightColor: theme.primary15,
-                                  splashColor: theme.primary30,
-                                  onTap: _backSpace,
+                                child: InkResponse(
+                                  splashFactory: NoSplash.splashFactory,
+                                  highlightColor: Colors.transparent,
+                                  splashColor: Colors.transparent,
+                                  onTap: () {
+                                    ref.read(hapticUtilProvider).tap();
+                                    _backSpace();
+                                  },
                                   child: Container(
-                                    alignment: AlignmentDirectional(0, 0),
+                                    alignment: const AlignmentDirectional(0, 0),
                                     child: Icon(
                                       Icons.backspace,
                                       color: theme.primary,
-                                      size: 20,
+                                      size: 22,
                                     ),
                                   ),
                                 ),

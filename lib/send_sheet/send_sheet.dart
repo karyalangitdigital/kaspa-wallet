@@ -483,7 +483,6 @@ class _SendSheetState extends ConsumerState<SendSheet> {
           ),
           ActionButtonsWrapper(
             buttons: [
-              PrimaryButton(title: l10n.send, onPressed: sendAction),
               if (widget.uri == null)
                 PrimaryOutlineButton(
                   title: l10n.scanQrCode,
@@ -491,6 +490,7 @@ class _SendSheetState extends ConsumerState<SendSheet> {
                 )
               else
                 const CancelActionButton(),
+              PrimaryButton(title: l10n.send, onPressed: sendAction),
             ],
           ),
         ],

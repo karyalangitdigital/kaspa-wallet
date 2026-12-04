@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:reicon_flutter/reicon_flutter.dart';
 
 import '../l10n/l10n.dart';
 import '../settings/tx_settings.dart';
@@ -24,8 +25,7 @@ class TxFilterSettingsEntry extends ConsumerWidget {
     return DoubleLineItemTwo(
       heading: l10n.txFilterDialogTitle,
       text: txFilterSelectedOption,
-      icon: Icons.filter_list,
-      iconSize: 28,
+      reiconPath: Reicon.outline.documentFilter,
       onPressed: () => showTxFilterDialog(context, ref),
     );
   }

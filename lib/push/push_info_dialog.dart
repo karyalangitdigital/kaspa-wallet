@@ -5,6 +5,7 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../app_providers.dart';
 import '../l10n/l10n.dart';
 import '../util/ui_util.dart';
+import '../widgets/app_copy_icon.dart';
 
 class PushDataWidget extends ConsumerWidget {
   final String data;
@@ -38,7 +39,7 @@ class PushDataWidget extends ConsumerWidget {
           child: TextButton(
             style: styles.roundedTextButtonStyle,
             onPressed: onPressed,
-            child: Icon(Icons.copy, color: theme.text),
+            child: AppCopyIcon(color: theme.text, size: 20),
           ),
         ),
       ],

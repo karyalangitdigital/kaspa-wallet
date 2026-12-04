@@ -767,13 +767,9 @@ class AppStyles {
       backgroundColor: theme.backgroundDark,
       padding: .zero,
       shape: RoundedRectangleBorder(borderRadius: .circular(10)),
+      splashFactory: NoSplash.splashFactory,
     ).copyWith(
-      overlayColor: .resolveWith<Color?>((Set<WidgetState> states) {
-        if (states.contains(WidgetState.focused)) return theme.text15;
-        if (states.contains(WidgetState.hovered)) return theme.text05;
-        if (states.contains(WidgetState.pressed)) return theme.text15;
-        return null;
-      }),
+      overlayColor: WidgetStateProperty.all(Colors.transparent),
     );
   }
 
@@ -782,13 +778,9 @@ class AppStyles {
       backgroundColor: theme.backgroundDarkest,
       padding: .zero,
       shape: RoundedRectangleBorder(borderRadius: .circular(10)),
+      splashFactory: NoSplash.splashFactory,
     ).copyWith(
-      overlayColor: .resolveWith<Color?>((Set<WidgetState> states) {
-        if (states.contains(WidgetState.focused)) return theme.text15;
-        if (states.contains(WidgetState.hovered)) return theme.text05;
-        if (states.contains(WidgetState.pressed)) return theme.text15;
-        return null;
-      }),
+      overlayColor: WidgetStateProperty.all(Colors.transparent),
     );
   }
 
@@ -797,13 +789,9 @@ class AppStyles {
       backgroundColor: theme.backgroundDarkest,
       padding: .zero,
       shape: RoundedRectangleBorder(borderRadius: .circular(25)),
+      splashFactory: NoSplash.splashFactory,
     ).copyWith(
-      overlayColor: .resolveWith<Color?>((Set<WidgetState> states) {
-        if (states.contains(WidgetState.focused)) return theme.text15;
-        if (states.contains(WidgetState.hovered)) return theme.text05;
-        if (states.contains(WidgetState.pressed)) return theme.text15;
-        return null;
-      }),
+      overlayColor: WidgetStateProperty.all(Colors.transparent),
     );
   }
 
@@ -811,24 +799,18 @@ class AppStyles {
     return TextButton.styleFrom(
       padding: .zero,
       shape: const RoundedRectangleBorder(),
+      splashFactory: NoSplash.splashFactory,
     ).copyWith(
-      overlayColor: .resolveWith<Color?>((Set<WidgetState> states) {
-        if (states.contains(WidgetState.focused)) return theme.text15;
-        if (states.contains(WidgetState.hovered)) return theme.text05;
-        if (states.contains(WidgetState.pressed)) return theme.text15;
-        return null;
-      }),
+      overlayColor: WidgetStateProperty.all(Colors.transparent),
     );
   }
 
   ButtonStyle get defaultTextButtonStyle {
-    return TextButton.styleFrom(padding: .zero).copyWith(
-      overlayColor: .resolveWith<Color?>((Set<WidgetState> states) {
-        if (states.contains(WidgetState.focused)) return theme.text15;
-        if (states.contains(WidgetState.hovered)) return theme.text05;
-        if (states.contains(WidgetState.pressed)) return theme.text15;
-        return null;
-      }),
+    return TextButton.styleFrom(
+      padding: .zero,
+      splashFactory: NoSplash.splashFactory,
+    ).copyWith(
+      overlayColor: WidgetStateProperty.all(Colors.transparent),
     );
   }
 
@@ -836,13 +818,9 @@ class AppStyles {
     return TextButton.styleFrom(
       shape: RoundedRectangleBorder(borderRadius: .circular(50)),
       padding: .zero,
+      splashFactory: NoSplash.splashFactory,
     ).copyWith(
-      overlayColor: .resolveWith<Color?>((Set<WidgetState> states) {
-        if (states.contains(WidgetState.focused)) return theme.text15;
-        if (states.contains(WidgetState.hovered)) return theme.text05;
-        if (states.contains(WidgetState.pressed)) return theme.text15;
-        return null; // Defer to the widget's default.
-      }),
+      overlayColor: WidgetStateProperty.all(Colors.transparent),
     );
   }
 
@@ -850,13 +828,9 @@ class AppStyles {
     return TextButton.styleFrom(
       shape: RoundedRectangleBorder(borderRadius: .circular(10)),
       padding: const .all(12),
+      splashFactory: NoSplash.splashFactory,
     ).copyWith(
-      overlayColor: .resolveWith<Color?>((Set<WidgetState> states) {
-        if (states.contains(WidgetState.focused)) return theme.text15;
-        if (states.contains(WidgetState.hovered)) return theme.text05;
-        if (states.contains(WidgetState.pressed)) return theme.text15;
-        return null;
-      }),
+      overlayColor: WidgetStateProperty.all(Colors.transparent),
     );
   }
 
@@ -864,13 +838,9 @@ class AppStyles {
     return TextButton.styleFrom(
       shape: RoundedRectangleBorder(borderRadius: .circular(10)),
       padding: const .all(12),
+      splashFactory: NoSplash.splashFactory,
     ).copyWith(
-      overlayColor: .resolveWith<Color?>((Set<WidgetState> states) {
-        if (states.contains(WidgetState.focused)) return theme.text15;
-        if (states.contains(WidgetState.hovered)) return theme.text05;
-        if (states.contains(WidgetState.pressed)) return theme.text15;
-        return null;
-      }),
+      overlayColor: WidgetStateProperty.all(Colors.transparent),
     );
   }
 
@@ -878,30 +848,18 @@ class AppStyles {
     return TextButton.styleFrom(
       shape: RoundedRectangleBorder(borderRadius: .circular(10)),
       padding: const .symmetric(horizontal: 12),
+      splashFactory: NoSplash.splashFactory,
     ).copyWith(
-      overlayColor: .resolveWith<Color?>((Set<WidgetState> states) {
-        if (states.contains(WidgetState.focused)) return theme.text15;
-        if (states.contains(WidgetState.hovered)) return theme.text05;
-        if (states.contains(WidgetState.pressed)) return theme.text15;
-        return null;
-      }),
+      overlayColor: WidgetStateProperty.all(Colors.transparent),
     );
   }
 
   ButtonStyle get walletButtonStyle =>
-      TextButton.styleFrom(padding: .zero).copyWith(
-        overlayColor: .resolveWith<Color?>((Set<WidgetState> states) {
-          if (states.contains(WidgetState.focused)) {
-            return theme.backgroundDark.withValues(alpha: 0.45);
-          }
-          if (states.contains(WidgetState.hovered)) {
-            return theme.backgroundDark.withValues(alpha: 0.45);
-          }
-          if (states.contains(WidgetState.pressed)) {
-            return theme.backgroundDark.withValues(alpha: 0.75);
-          }
-          return null;
-        }),
+      TextButton.styleFrom(
+        padding: .zero,
+        splashFactory: NoSplash.splashFactory,
+      ).copyWith(
+        overlayColor: WidgetStateProperty.all(Colors.transparent),
       );
 
   ButtonStyle get roundButtonStyle {
@@ -909,13 +867,9 @@ class AppStyles {
       shape: const CircleBorder(),
       padding: .zero,
       tapTargetSize: .padded,
+      splashFactory: NoSplash.splashFactory,
     ).copyWith(
-      overlayColor: .resolveWith<Color?>((Set<WidgetState> states) {
-        if (states.contains(WidgetState.focused)) return theme.text15;
-        if (states.contains(WidgetState.hovered)) return theme.text05;
-        if (states.contains(WidgetState.pressed)) return theme.text15;
-        return null; // Defer to the widget's default.
-      }),
+      overlayColor: WidgetStateProperty.all(Colors.transparent),
     );
   }
 
@@ -924,13 +878,9 @@ class AppStyles {
       shape: RoundedRectangleBorder(borderRadius: .circular(50)),
       padding: .zero,
       tapTargetSize: .padded,
+      splashFactory: NoSplash.splashFactory,
     ).copyWith(
-      overlayColor: .resolveWith<Color?>((Set<WidgetState> states) {
-        if (states.contains(WidgetState.focused)) return theme.text15;
-        if (states.contains(WidgetState.hovered)) return theme.text05;
-        if (states.contains(WidgetState.pressed)) return theme.text15;
-        return null; // Defer to the widget's default.
-      }),
+      overlayColor: WidgetStateProperty.all(Colors.transparent),
     );
   }
 
@@ -939,13 +889,9 @@ class AppStyles {
       shape: RoundedRectangleBorder(borderRadius: .circular(100)),
       padding: const .all(13),
       tapTargetSize: .padded,
+      splashFactory: NoSplash.splashFactory,
     ).copyWith(
-      overlayColor: .resolveWith<Color?>((Set<WidgetState> states) {
-        if (states.contains(WidgetState.focused)) return theme.text15;
-        if (states.contains(WidgetState.hovered)) return theme.text05;
-        if (states.contains(WidgetState.pressed)) return theme.text15;
-        return null; // Defer to the widget's default.
-      }),
+      overlayColor: WidgetStateProperty.all(Colors.transparent),
     );
   }
 
@@ -953,13 +899,9 @@ class AppStyles {
     return TextButton.styleFrom(
       shape: RoundedRectangleBorder(borderRadius: .circular(100)),
       backgroundColor: theme.primary,
+      splashFactory: NoSplash.splashFactory,
     ).copyWith(
-      overlayColor: .resolveWith<Color?>((Set<WidgetState> states) {
-        if (states.contains(WidgetState.focused)) return theme.background40;
-        if (states.contains(WidgetState.hovered)) return theme.background40;
-        if (states.contains(WidgetState.pressed)) return theme.background40;
-        return null; // Defer to the widget's default.
-      }),
+      overlayColor: WidgetStateProperty.all(Colors.transparent),
     );
   }
 
@@ -967,13 +909,9 @@ class AppStyles {
     return TextButton.styleFrom(
       shape: RoundedRectangleBorder(borderRadius: .circular(100)),
       backgroundColor: theme.primary60,
+      splashFactory: NoSplash.splashFactory,
     ).copyWith(
-      overlayColor: .resolveWith<Color?>((Set<WidgetState> states) {
-        if (states.contains(WidgetState.focused)) return Colors.transparent;
-        if (states.contains(WidgetState.hovered)) return Colors.transparent;
-        if (states.contains(WidgetState.pressed)) return Colors.transparent;
-        return null; // Defer to the widget's default.
-      }),
+      overlayColor: WidgetStateProperty.all(Colors.transparent),
     );
   }
 
@@ -981,38 +919,21 @@ class AppStyles {
     return TextButton.styleFrom(
       shape: RoundedRectangleBorder(borderRadius: .circular(100)),
       backgroundColor: theme.success,
+      splashFactory: NoSplash.splashFactory,
     ).copyWith(
-      overlayColor: .resolveWith<Color?>((Set<WidgetState> states) {
-        if (states.contains(WidgetState.focused)) return theme.success30;
-        if (states.contains(WidgetState.hovered)) return theme.success30;
-        if (states.contains(WidgetState.pressed)) return Colors.transparent;
-        return null; // Defer to the widget's default.
-      }),
+      overlayColor: WidgetStateProperty.all(Colors.transparent),
     );
   }
 
   ButtonStyle get outlinedSuccessButtonStyle {
     return OutlinedButton.styleFrom(
       shape: RoundedRectangleBorder(borderRadius: .circular(100)),
-      side: BorderSide(color: theme.success, width: 2),
+      side: BorderSide(color: theme.success, width: 0.5),
       backgroundColor: theme.backgroundDark,
       foregroundColor: theme.success,
+      splashFactory: NoSplash.splashFactory,
     ).copyWith(
-      overlayColor: .resolveWith<Color?>((Set<WidgetState> states) {
-        if (states.contains(WidgetState.focused)) return theme.success15;
-        if (states.contains(WidgetState.hovered)) return theme.success15;
-        if (states.contains(WidgetState.pressed)) return theme.success30;
-        return null;
-      }),
-      // side: WidgetStateProperty.resolveWith<BorderSide?>(
-      //     (Set<WidgetState> states) {
-      //   if (states.contains(WidgetState.pressed))
-      //     return BorderSide(
-      //       color: theme.primary,
-      //       width: 2,
-      //     );
-      //   return null;
-      // }),
+      overlayColor: WidgetStateProperty.all(Colors.transparent),
     );
   }
 
@@ -1020,15 +941,11 @@ class AppStyles {
     return OutlinedButton.styleFrom(
       foregroundColor: theme.text,
       backgroundColor: theme.backgroundDark,
-      side: BorderSide(color: theme.text, width: 2),
+      side: BorderSide(color: theme.text, width: 0.5),
       shape: RoundedRectangleBorder(borderRadius: .circular(100)),
+      splashFactory: NoSplash.splashFactory,
     ).copyWith(
-      overlayColor: .resolveWith<Color?>((Set<WidgetState> states) {
-        if (states.contains(WidgetState.focused)) return theme.primary15;
-        if (states.contains(WidgetState.hovered)) return theme.primary15;
-        if (states.contains(WidgetState.pressed)) return theme.primary30;
-        return null;
-      }),
+      overlayColor: WidgetStateProperty.all(Colors.transparent),
     );
   }
 
@@ -1036,15 +953,11 @@ class AppStyles {
     return OutlinedButton.styleFrom(
       foregroundColor: theme.primary,
       backgroundColor: theme.backgroundDark,
-      side: BorderSide(color: theme.primary, width: 2),
+      side: BorderSide(color: theme.primary, width: 0.5),
       shape: RoundedRectangleBorder(borderRadius: .circular(100)),
+      splashFactory: NoSplash.splashFactory,
     ).copyWith(
-      overlayColor: .resolveWith<Color?>((Set<WidgetState> states) {
-        if (states.contains(WidgetState.focused)) return theme.primary15;
-        if (states.contains(WidgetState.hovered)) return theme.primary15;
-        if (states.contains(WidgetState.pressed)) return theme.primary30;
-        return null; // Defer to the widget's default.
-      }),
+      overlayColor: WidgetStateProperty.all(Colors.transparent),
     );
   }
 
@@ -1052,15 +965,11 @@ class AppStyles {
     return OutlinedButton.styleFrom(
       foregroundColor: theme.primary,
       backgroundColor: theme.backgroundDark,
-      side: BorderSide(color: theme.primary, width: 1),
+      side: BorderSide(color: theme.primary, width: 0.5),
       shape: RoundedRectangleBorder(borderRadius: .circular(100)),
+      splashFactory: NoSplash.splashFactory,
     ).copyWith(
-      overlayColor: .resolveWith<Color?>((Set<WidgetState> states) {
-        if (states.contains(WidgetState.focused)) return theme.primary15;
-        if (states.contains(WidgetState.hovered)) return theme.primary15;
-        if (states.contains(WidgetState.pressed)) return theme.primary30;
-        return null; // Defer to the widget's default.
-      }),
+      overlayColor: WidgetStateProperty.all(Colors.transparent),
     );
   }
 
@@ -1068,15 +977,11 @@ class AppStyles {
     return OutlinedButton.styleFrom(
       foregroundColor: theme.primary,
       backgroundColor: theme.backgroundDarkest,
-      side: BorderSide(color: theme.primary, width: 2),
+      side: BorderSide(color: theme.primary, width: 0.5),
       shape: RoundedRectangleBorder(borderRadius: .circular(100)),
+      splashFactory: NoSplash.splashFactory,
     ).copyWith(
-      overlayColor: .resolveWith<Color?>((Set<WidgetState> states) {
-        if (states.contains(WidgetState.focused)) return theme.primary15;
-        if (states.contains(WidgetState.hovered)) return theme.primary15;
-        if (states.contains(WidgetState.pressed)) return theme.primary30;
-        return null; // Defer to the widget's default.
-      }),
+      overlayColor: WidgetStateProperty.all(Colors.transparent),
     );
   }
 
@@ -1084,15 +989,11 @@ class AppStyles {
     return OutlinedButton.styleFrom(
       foregroundColor: theme.primary60,
       backgroundColor: theme.backgroundDark,
-      side: BorderSide(color: theme.primary60, width: 2),
+      side: BorderSide(color: theme.primary60, width: 0.5),
       shape: RoundedRectangleBorder(borderRadius: .circular(100)),
+      splashFactory: NoSplash.splashFactory,
     ).copyWith(
-      overlayColor: .resolveWith<Color?>((Set<WidgetState> states) {
-        if (states.contains(WidgetState.focused)) return theme.primary15;
-        if (states.contains(WidgetState.hovered)) return theme.primary15;
-        if (states.contains(WidgetState.pressed)) return theme.primary30;
-        return null; // Defer to the widget's default.
-      }),
+      overlayColor: WidgetStateProperty.all(Colors.transparent),
     );
   }
 
@@ -1100,15 +1001,11 @@ class AppStyles {
     return OutlinedButton.styleFrom(
       foregroundColor: theme.primary60,
       backgroundColor: theme.backgroundDarkest,
-      side: BorderSide(color: theme.primary60, width: 2),
+      side: BorderSide(color: theme.primary60, width: 0.5),
       shape: RoundedRectangleBorder(borderRadius: .circular(100)),
+      splashFactory: NoSplash.splashFactory,
     ).copyWith(
-      overlayColor: .resolveWith<Color?>((Set<WidgetState> states) {
-        if (states.contains(WidgetState.focused)) return theme.primary15;
-        if (states.contains(WidgetState.hovered)) return theme.primary15;
-        if (states.contains(WidgetState.pressed)) return theme.primary30;
-        return null; // Defer to the widget's default.
-      }),
+      overlayColor: WidgetStateProperty.all(Colors.transparent),
     );
   }
 
@@ -1116,13 +1013,9 @@ class AppStyles {
     return TextButton.styleFrom(
       shape: RoundedRectangleBorder(borderRadius: .circular(100)),
       padding: const .all(10),
+      splashFactory: NoSplash.splashFactory,
     ).copyWith(
-      overlayColor: .resolveWith<Color?>((Set<WidgetState> states) {
-        if (states.contains(WidgetState.focused)) return Colors.transparent;
-        if (states.contains(WidgetState.hovered)) return Colors.transparent;
-        if (states.contains(WidgetState.pressed)) return Colors.transparent;
-        return null; // Defer to the widget's default.
-      }),
+      overlayColor: WidgetStateProperty.all(Colors.transparent),
     );
   }
 
@@ -1131,13 +1024,9 @@ class AppStyles {
       shape: RoundedRectangleBorder(borderRadius: .circular(50)),
       padding: const .all(14),
       tapTargetSize: .padded,
+      splashFactory: NoSplash.splashFactory,
     ).copyWith(
-      overlayColor: .resolveWith<Color?>((Set<WidgetState> states) {
-        if (states.contains(WidgetState.focused)) return theme.text15;
-        if (states.contains(WidgetState.hovered)) return theme.text05;
-        if (states.contains(WidgetState.pressed)) return theme.text15;
-        return null; // Defer to the widget's default.
-      }),
+      overlayColor: WidgetStateProperty.all(Colors.transparent),
     );
   }
 
@@ -1148,13 +1037,9 @@ class AppStyles {
       tapTargetSize: .padded,
       enabledMouseCursor: SystemMouseCursors.click,
       disabledMouseCursor: SystemMouseCursors.basic,
+      splashFactory: NoSplash.splashFactory,
     ).copyWith(
-      overlayColor: .resolveWith<Color?>((Set<WidgetState> states) {
-        if (states.contains(WidgetState.focused)) return theme.text15;
-        if (states.contains(WidgetState.hovered)) return theme.text05;
-        if (states.contains(WidgetState.pressed)) return theme.text15;
-        return null; // Defer to the widget's default.
-      }),
+      overlayColor: WidgetStateProperty.all(Colors.transparent),
     );
   }
 }

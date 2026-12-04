@@ -14,6 +14,24 @@ import 'push/push_notifications.dart';
 import 'screens/privacy_screen.dart';
 import 'util/platform.dart';
 
+class _AppScrollBehavior extends ScrollBehavior {
+  const _AppScrollBehavior();
+
+  @override
+  Widget buildOverscrollIndicator(
+    BuildContext context,
+    Widget child,
+    ScrollableDetails details,
+  ) {
+    return child;
+  }
+
+  @override
+  ScrollPhysics getScrollPhysics(BuildContext context) {
+    return const ClampingScrollPhysics();
+  }
+}
+
 class App extends HookConsumerWidget {
   const App({super.key});
 
@@ -72,11 +90,16 @@ class App extends HookConsumerWidget {
                 child: MaterialApp(
                   debugShowCheckedModeBanner: false,
                   title: kWalletTitle,
+                  scrollBehavior: const _AppScrollBehavior(),
                   theme: ThemeData(
                     useMaterial3: false,
                     primaryColor: theme.primary,
                     fontFamily: kDefaultFontFamily,
                     brightness: theme.brightness,
+                    splashFactory: NoSplash.splashFactory,
+                    splashColor: Colors.transparent,
+                    highlightColor: Colors.transparent,
+                    hoverColor: Colors.transparent,
                     tooltipTheme: TooltipThemeData(
                       preferBelow: false,
                       margin: .symmetric(vertical: 10),
@@ -87,6 +110,8 @@ class App extends HookConsumerWidget {
                       ),
                       textStyle: styles.textStyleAddressText60,
                     ),
+                    scaffoldBackgroundColor: theme.backgroundDark,
+                    canvasColor: theme.backgroundDark,
                     dialogTheme: DialogThemeData(
                       backgroundColor: theme.backgroundDark,
                     ),

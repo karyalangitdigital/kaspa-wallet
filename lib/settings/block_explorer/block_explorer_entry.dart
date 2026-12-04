@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:reicon_flutter/reicon_flutter.dart';
 
-import '../../app_icons.dart';
 import '../../app_router.dart';
 import '../../core/core_providers.dart';
 import '../../l10n/l10n.dart';
@@ -22,7 +22,7 @@ class BlockExplorerEntry extends ConsumerWidget {
     return DoubleLineItem(
       heading: l10n.blockExplorer,
       defaultMethod: BlockExplorerSetting(blockExplorer),
-      icon: AppIcons.search,
+      reiconPath: Reicon.outline.search,
       onPressed: () => _explorerDialog(context, ref),
     );
   }

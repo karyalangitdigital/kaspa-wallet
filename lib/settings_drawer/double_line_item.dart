@@ -5,11 +5,15 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../app_providers.dart';
 import '../settings/setting_item.dart';
+import '../themes/themes.dart';
+import '../widgets/reicon_icon.dart';
 
 class DoubleLineItem extends ConsumerWidget {
   final String heading;
   final SettingSelectionItem defaultMethod;
-  final IconData icon;
+  final IconData? icon;
+  final String? reiconPath;
+  final Widget? iconWidget;
   final double iconSize;
   final VoidCallback onPressed;
   final VoidCallback? onLongPress;
@@ -19,12 +23,28 @@ class DoubleLineItem extends ConsumerWidget {
     super.key,
     required this.heading,
     required this.defaultMethod,
-    required this.icon,
+    this.icon,
+    this.reiconPath,
+    this.iconWidget,
     this.iconSize = 24,
     required this.onPressed,
     this.onLongPress,
     this.disabled = false,
   });
+
+  Widget _buildIcon(BaseTheme theme) {
+    final color = disabled ? theme.primary45 : theme.primary;
+    if (iconWidget != null) {
+      return iconWidget!;
+    }
+    if (reiconPath != null) {
+      return ReiconIcon(reiconPath!, size: iconSize, color: color);
+    }
+    if (icon != null) {
+      return Icon(icon, color: color, size: iconSize);
+    }
+    return const SizedBox.shrink();
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -47,11 +67,7 @@ class DoubleLineItem extends ConsumerWidget {
                 margin: const .directional(end: 13),
                 child: Container(
                   margin: const .all(3),
-                  child: Icon(
-                    icon,
-                    color: disabled ? theme.primary45 : theme.primary,
-                    size: iconSize,
-                  ),
+                  child: _buildIcon(theme),
                 ),
               ),
               Column(

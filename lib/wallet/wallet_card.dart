@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:flutter_slidable/flutter_slidable.dart';
@@ -8,7 +7,9 @@ import '../app_router.dart';
 import '../l10n/l10n.dart';
 import '../push/push_wallet_cleanup.dart';
 import '../util/caseconverter.dart';
+import '../widgets/app_wallet_icon.dart';
 import '../widgets/dialog.dart';
+import '../widgets/reicon_chevron.dart';
 import 'wallet_types.dart';
 
 final walletItemProvider =
@@ -99,8 +100,7 @@ class WalletCard extends ConsumerWidget {
                     crossAxisAlignment: .end,
                     children: [
                       const SizedBox(width: 8),
-                      Icon(
-                        CupertinoIcons.creditcard,
+                      AppWalletIcon(
                         size: 26,
                         color: theme.primary,
                       ),
@@ -119,9 +119,8 @@ class WalletCard extends ConsumerWidget {
                     ],
                   ),
                 ),
-                Icon(
-                  Icons.arrow_forward_ios,
-                  size: 20,
+                ReiconChevron.right(
+                  size: 16,
                   color: theme.text30,
                 ),
               ],

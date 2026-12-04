@@ -1,0 +1,61 @@
+version: 2
+updates:
+  - package-ecosystem: 'pub'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+      day: 'monday'
+      time: '06:00'
+      timezone: 'UTC'
+    open-pull-requests-limit: 10
+    labels:
+      - 'deps'
+      - 'pub'
+    commit-message:
+      prefix: 'chore(deps):'
+      include: 'scope'
+    groups:
+      flutter-sdk:
+        patterns:
+          - 'flutter'
+        update-types:
+          - 'minor'
+          - 'patch'
+      riverpod:
+        patterns:
+          - 'flutter_riverpod'
+          - 'riverpod_*'
+          - 'hooks_riverpod'
+        update-types:
+          - 'minor'
+          - 'patch'
+      freezed:
+        patterns:
+          - 'freezed*'
+          - 'build_runner'
+        update-types:
+          - 'minor'
+          - 'patch'
+      security:
+        patterns:
+          - 'flutter_secure_storage'
+          - 'encrypt'
+          - 'pointycastle'
+        update-types:
+          - 'minor'
+          - 'patch'
+
+  - package-ecosystem: 'github-actions'
+    directory: '/'
+    schedule:
+      interval: 'weekly'
+      day: 'monday'
+      time: '06:00'
+      timezone: 'UTC'
+    open-pull-requests-limit: 5
+    labels:
+      - 'deps'
+      - 'github-actions'
+    commit-message:
+      prefix: 'chore(deps):'
+      include: 'scope'

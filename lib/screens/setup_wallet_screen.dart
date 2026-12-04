@@ -228,7 +228,7 @@ class SetupWalletScreen extends HookConsumerWidget {
               mainAxisAlignment: .spaceEvenly,
               children: [
                 FractionallySizedBox(
-                  widthFactor: 0.4,
+                  widthFactor: 0.28,
                   child: FittedBox(
                     fit: .fitWidth,
                     child: Image.asset('assets/kaspa.png'),

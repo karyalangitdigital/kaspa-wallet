@@ -133,15 +133,7 @@ class KaspiumLightTheme extends BaseTheme {
     statusBarColor: Colors.transparent,
   );
   @override
-  BoxShadow boxShadow = BoxShadow(
-    color: darkDeepBlue.withValues(alpha: 0.1),
-    offset: Offset(0, 3),
-    blurRadius: 15,
-  );
+  BoxShadow boxShadow = const BoxShadow(color: Colors.transparent);
   @override
-  BoxShadow boxShadowButton = BoxShadow(
-    color: darkDeepBlue.withValues(alpha: 0.2),
-    offset: Offset(0, 3),
-    blurRadius: 15,
-  );
+  BoxShadow boxShadowButton = const BoxShadow(color: Colors.transparent);
 }

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:reicon_flutter/reicon_flutter.dart';
 
 import '../app_constants.dart';
 import '../l10n/l10n.dart';
@@ -30,7 +31,7 @@ class ContactSupportSettingsItem extends StatelessWidget {
     return DoubleLineItem(
       heading: l10n.contactSupport,
       defaultMethod: const ContactSupportItem(email: kSupportEmail),
-      icon: Icons.email,
+      reiconPath: Reicon.outline.headset,
       onPressed: contactSupport,
     );
   }

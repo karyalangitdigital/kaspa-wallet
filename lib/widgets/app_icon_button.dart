@@ -4,18 +4,20 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../app_providers.dart';
 
 class AppIconButton extends ConsumerWidget {
-  final IconData icon;
+  final IconData? icon;
+  final Widget? iconWidget;
   final Size size;
   final Color? color;
   final VoidCallback? onPressed;
 
   const AppIconButton({
     super.key,
-    required this.icon,
+    this.icon,
+    this.iconWidget,
     this.size = const Size(40, 40),
     this.color,
     required this.onPressed,
-  });
+  }) : assert(icon != null || iconWidget != null, 'Either icon or iconWidget must be provided');
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -27,8 +29,11 @@ class AppIconButton extends ConsumerWidget {
       width: size.width,
       child: TextButton(
         style: styles.appIconButtonStyle,
-        onPressed: onPressed,
-        child: Icon(icon, color: color ?? theme.text),
+        onPressed: () {
+          ref.read(hapticUtilProvider).tap();
+          onPressed?.call();
+        },
+        child: iconWidget ?? Icon(icon!, color: color ?? theme.text),
       ),
     );
   }

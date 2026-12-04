@@ -4,16 +4,18 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 import '../app_providers.dart';
 
 class SheetHeaderButton extends ConsumerWidget {
-  final IconData icon;
+  final IconData? icon;
+  final Widget? iconWidget;
   final bool visible;
   final VoidCallback? onPressed;
 
   const SheetHeaderButton({
     super.key,
-    required this.icon,
+    this.icon,
+    this.iconWidget,
     this.visible = true,
     required this.onPressed,
-  });
+  }) : assert(icon != null || iconWidget != null, 'Either icon or iconWidget must be provided');
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -30,8 +32,11 @@ class SheetHeaderButton extends ConsumerWidget {
         maintainState: true,
         child: TextButton(
           style: styles.sheetHeaderButtonStyle,
-          onPressed: onPressed,
-          child: Icon(icon, size: 24, color: theme.text),
+          onPressed: () {
+            ref.read(hapticUtilProvider).tap();
+            onPressed?.call();
+          },
+          child: iconWidget ?? Icon(icon!, size: 24, color: theme.text),
         ),
       ),
     );

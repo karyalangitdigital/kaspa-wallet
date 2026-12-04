@@ -17,23 +17,28 @@ class PinScreenButton extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
-    final theme = ref.watch(themeProvider);
     final styles = ref.watch(stylesProvider);
 
     return SizedBox(
       height: size,
       width: size,
-      child: InkWell(
-        borderRadius: .circular(200),
-        highlightColor: theme.primary15,
-        splashColor: theme.primary30,
-        onTap: () => onTap(text),
+      child: InkResponse(
+        splashFactory: NoSplash.splashFactory,
+        highlightColor: Colors.transparent,
+        splashColor: Colors.transparent,
+        onTap: () {
+          ref.read(hapticUtilProvider).tap();
+          onTap(text);
+        },
         child: Container(
           alignment: .center,
           child: Text(
             text,
             textAlign: .center,
-            style: styles.textStyleButtonPrimaryOutline,
+            style: styles.textStyleButtonPrimaryOutline.copyWith(
+              fontSize: 28,
+              fontWeight: FontWeight.w600,
+            ),
           ),
         ),
       ),

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../app_icons.dart';
 import '../app_providers.dart';
+import '../widgets/reicon_chevron.dart';
 import 'intro_providers.dart';
 
 class IntroBackButton extends ConsumerWidget {
@@ -14,6 +14,7 @@ class IntroBackButton extends ConsumerWidget {
     final styles = ref.watch(stylesProvider);
 
     void goBack() {
+      ref.read(hapticUtilProvider).tap();
       final intro = ref.read(introStateProvider.notifier);
       intro.goBack();
     }
@@ -24,7 +25,10 @@ class IntroBackButton extends ConsumerWidget {
       child: TextButton(
         style: styles.roundedTextButtonStyle,
         onPressed: goBack,
-        child: Icon(AppIcons.back, color: theme.text, size: 24),
+        child: ReiconChevron.left(
+          color: theme.text,
+          size: 18,
+        ),
       ),
     );
   }

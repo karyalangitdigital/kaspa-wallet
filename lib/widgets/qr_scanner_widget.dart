@@ -11,6 +11,7 @@ import '../l10n/l10n.dart';
 import '../util/platform.dart';
 import '../util/ui_util.dart';
 import 'app_icon_button.dart';
+import 'reicon_chevron.dart';
 
 class QrScannerWidget extends ConsumerStatefulWidget {
   const QrScannerWidget({super.key});
@@ -128,7 +129,10 @@ class _QrScannerWidgetState extends ConsumerState<QrScannerWidget> {
                       mainAxisAlignment: .spaceBetween,
                       children: [
                         AppIconButton(
-                          icon: Icons.arrow_back,
+                          iconWidget: const ReiconChevron.left(
+                            color: Colors.white,
+                            size: 18,
+                          ),
                           color: Colors.white,
                           onPressed: () => appRouter.pop(context),
                         ),

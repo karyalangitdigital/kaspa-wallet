@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_hooks/flutter_hooks.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
+import '../ai/ai_chat_sheet.dart';
 import '../app_providers.dart';
 import '../app_router.dart';
 import '../chain_state/chain_state.dart';
@@ -12,6 +13,7 @@ import '../main_card/main_card.dart';
 import '../settings_drawer/settings_drawer.dart';
 import '../util/routes.dart';
 import '../wallet_home/wallet_home.dart';
+import '../widgets/app_ai_icon.dart';
 import '../widgets/network_banner.dart';
 import 'lock_screen.dart';
 import 'password_lock_screen.dart';
@@ -109,6 +111,31 @@ class HomeScreen extends HookConsumerWidget {
         child: const Drawer(child: SettingsSheet()),
       ),
       extendBody: true,
+      floatingActionButton: Padding(
+        padding: const EdgeInsets.only(bottom: 84),
+        child: SizedBox(
+          width: 38,
+          height: 38,
+          child: FloatingActionButton(
+            heroTag: 'kaspa_ai_fab',
+            backgroundColor: theme.primary,
+            elevation: 0,
+            highlightElevation: 0,
+            focusElevation: 0,
+            hoverElevation: 0,
+            splashColor: Colors.transparent,
+            onPressed: () {
+              ref.read(hapticUtilProvider).tap();
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const AiChatSheet(),
+                ),
+              );
+            },
+            child: AppAiIcon(size: 19, color: theme.backgroundDark),
+          ),
+        ),
+      ),
       body: SafeArea(
         maintainBottomViewPadding: true,
         child: ClipRect(

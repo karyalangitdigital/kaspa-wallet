@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:reicon_flutter/reicon_flutter.dart';
 
 import '../core/core_providers.dart';
 import '../l10n/l10n.dart';
@@ -37,7 +38,7 @@ class BuySettingsItem extends ConsumerWidget {
     return DoubleLineItem(
       heading: l10n.buyKaspaTitle,
       defaultMethod: const BuySettingItem(),
-      icon: Icons.currency_exchange,
+      reiconPath: Reicon.outline.cardCoin,
       onPressed: showBuySheet,
     );
   }

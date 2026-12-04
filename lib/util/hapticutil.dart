@@ -16,6 +16,16 @@ class HapticUtil {
     HapticFeedback.mediumImpact();
   }
 
+  /// Feedback for light tap
+  Future<void> tap() async {
+    HapticFeedback.lightImpact();
+  }
+
+  /// Feedback for selection click
+  Future<void> selection() async {
+    HapticFeedback.selectionClick();
+  }
+
   /// Feedback for fingerprint success
   /// iOS-only, since Android already gives us feedback on success
   Future<void> fingerprintSuccess() async {

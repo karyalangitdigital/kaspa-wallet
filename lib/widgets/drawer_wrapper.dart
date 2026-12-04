@@ -20,13 +20,6 @@ class DrawerWrapper extends ConsumerWidget {
     return Container(
       decoration: BoxDecoration(
         color: theme.backgroundDark,
-        boxShadow: [
-          BoxShadow(
-            color: theme.barrierWeakest,
-            offset: Offset(-5, 0),
-            blurRadius: 20,
-          ),
-        ],
       ),
       child: SafeArea(
         minimum: .only(top: 60, bottom: bottom),

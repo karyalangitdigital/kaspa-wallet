@@ -3,11 +3,15 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../app_providers.dart';
+import '../themes/themes.dart';
+import '../widgets/reicon_icon.dart';
 
 class DoubleLineItemTwo extends ConsumerWidget {
   final String heading;
   final String text;
-  final IconData icon;
+  final IconData? icon;
+  final String? reiconPath;
+  final Widget? iconWidget;
   final double iconSize;
   final VoidCallback onPressed;
   final bool disabled;
@@ -16,11 +20,27 @@ class DoubleLineItemTwo extends ConsumerWidget {
     super.key,
     required this.heading,
     required this.text,
-    required this.icon,
+    this.icon,
+    this.reiconPath,
+    this.iconWidget,
     this.iconSize = 24,
     required this.onPressed,
     this.disabled = false,
   });
+
+  Widget _buildIcon(BaseTheme theme) {
+    final color = disabled ? theme.primary45 : theme.primary;
+    if (iconWidget != null) {
+      return iconWidget!;
+    }
+    if (reiconPath != null) {
+      return ReiconIcon(reiconPath!, size: iconSize, color: color);
+    }
+    if (icon != null) {
+      return Icon(icon, color: color, size: iconSize);
+    }
+    return const SizedBox.shrink();
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -42,11 +62,7 @@ class DoubleLineItemTwo extends ConsumerWidget {
                 margin: const .directional(end: 13),
                 child: Container(
                   margin: const .all(3),
-                  child: Icon(
-                    icon,
-                    color: disabled ? theme.primary45 : theme.primary,
-                    size: iconSize,
-                  ),
+                  child: _buildIcon(theme),
                 ),
               ),
               Column(

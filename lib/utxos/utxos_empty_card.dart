@@ -16,43 +16,14 @@ class UtxosEmptyCard extends ConsumerWidget {
       decoration: BoxDecoration(
         color: theme.backgroundDark,
         borderRadius: .circular(10),
+        border: Border.all(color: theme.text15, width: 0.5),
         boxShadow: [theme.boxShadow],
       ),
-      child: IntrinsicHeight(
-        child: Row(
-          mainAxisAlignment: .spaceBetween,
-          children: [
-            Container(
-              width: 7.0,
-              decoration: BoxDecoration(
-                borderRadius: .only(
-                  topLeft: .circular(10),
-                  bottomLeft: .circular(10),
-                ),
-                color: theme.primary,
-                boxShadow: [theme.boxShadow],
-              ),
-            ),
-            Flexible(
-              child: Container(
-                padding: const .symmetric(vertical: 14, horizontal: 15),
-                child: RichText(
-                  textAlign: .center,
-                  text: _getExampleHeaderSpan(context, ref),
-                ),
-              ),
-            ),
-            Container(
-              width: 7.0,
-              decoration: BoxDecoration(
-                borderRadius: const .only(
-                  topRight: .circular(10),
-                  bottomRight: .circular(10),
-                ),
-                color: theme.primary,
-              ),
-            ),
-          ],
+      child: Container(
+        padding: const .symmetric(vertical: 14, horizontal: 15),
+        child: RichText(
+          textAlign: .center,
+          text: _getExampleHeaderSpan(context, ref),
         ),
       ),
     );

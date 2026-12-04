@@ -3,21 +3,40 @@ import 'package:flutter_riverpod/flutter_riverpod.dart';
 
 import '../app_icons.dart';
 import '../app_providers.dart';
+import '../themes/themes.dart';
+import '../widgets/reicon_icon.dart';
 
 //Settings item without any dropdown option but rather a direct functionality
 class SingleLineItem extends ConsumerWidget {
   final String heading;
-  final IconData settingIcon;
+  final IconData? settingIcon;
+  final String? reiconPath;
+  final Widget? iconWidget;
   final double iconSize;
   final VoidCallback? onPressed;
 
   const SingleLineItem({
     super.key,
     required this.heading,
-    required this.settingIcon,
+    this.settingIcon,
+    this.reiconPath,
+    this.iconWidget,
     this.iconSize = 24,
     this.onPressed,
   });
+
+  Widget _buildIcon(BaseTheme theme) {
+    if (iconWidget != null) {
+      return iconWidget!;
+    }
+    if (reiconPath != null) {
+      return ReiconIcon(reiconPath!, size: iconSize, color: theme.primary);
+    }
+    if (settingIcon != null) {
+      return Icon(settingIcon, color: theme.primary, size: iconSize);
+    }
+    return const SizedBox.shrink();
+  }
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -32,8 +51,8 @@ class SingleLineItem extends ConsumerWidget {
       AppIcons.transferfunds: (2, 4),
     };
 
-    final start = margins[settingIcon]?.$1 ?? 3;
-    final end = margins[settingIcon]?.$2 ?? 3;
+    final start = settingIcon != null ? (margins[settingIcon]?.$1 ?? 3) : 3.0;
+    final end = settingIcon != null ? (margins[settingIcon]?.$2 ?? 3) : 3.0;
 
     return TextButton(
       style: styles.defaultTextButtonStyle,
@@ -47,7 +66,7 @@ class SingleLineItem extends ConsumerWidget {
               margin: const .directional(end: 13),
               child: Container(
                 margin: .directional(top: 3, start: start, bottom: 3, end: end),
-                child: Icon(settingIcon, color: theme.primary, size: iconSize),
+                child: _buildIcon(theme),
               ),
             ),
             Expanded(

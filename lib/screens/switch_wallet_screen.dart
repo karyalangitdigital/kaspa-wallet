@@ -56,7 +56,7 @@ class SwitchWalletScreen extends HookConsumerWidget {
             children: [
               Flexible(
                 child: FractionallySizedBox(
-                  widthFactor: 0.4,
+                  widthFactor: 0.28,
                   child: Image.asset('assets/kaspa.png'),
                 ),
               ),

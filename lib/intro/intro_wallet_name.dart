@@ -122,13 +122,13 @@ class IntroWalletName extends HookConsumerWidget {
           ),
           ActionButtonsWrapper(
             buttons: [
-              PrimaryButton(
-                title: l10n.nextButton,
-                onPressed: submitAndContinue,
-              ),
               PrimaryOutlineButton(
                 title: l10n.goBackButton,
                 onPressed: goBack,
+              ),
+              PrimaryButton(
+                title: l10n.nextButton,
+                onPressed: submitAndContinue,
               ),
             ],
           ),

@@ -9,6 +9,7 @@ import '../l10n/l10n.dart';
 import '../util/numberutil.dart';
 import '../util/ui_util.dart';
 import '../widgets/address_widgets.dart';
+import '../widgets/reicon_chevron.dart';
 import 'utxos_empty_card.dart';
 
 typedef _AddressGroup = ({String address, List<Utxo> utxos});
@@ -110,7 +111,7 @@ class _AddressGroupHeader extends ConsumerWidget {
                     .ltr => 0.25,
                   },
                   duration: const Duration(milliseconds: 200),
-                  child: Icon(Icons.chevron_right, color: theme.text),
+                  child: ReiconChevron.right(color: theme.text, size: 16),
                 ),
                 const SizedBox(width: 8),
                 Expanded(

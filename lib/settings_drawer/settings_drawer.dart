@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:reicon_flutter/reicon_flutter.dart';
 
-import '../app_icons.dart';
+import '../ai/ai_chat_sheet.dart';
 import '../app_providers.dart';
 import '../app_router.dart';
 import '../contacts/contacts_widget.dart';
 import '../l10n/l10n.dart';
 import '../settings_advanced/advanced_menu.dart';
+import '../widgets/app_advanced_icon.dart';
+import '../widgets/app_ai_icon.dart';
 import '../widgets/gradient_widgets.dart';
-import '../widgets/item_divider.dart';
 import 'accounts_area.dart';
 import 'contact_support_settings_item.dart';
 import 'currency_settings_item.dart';
@@ -204,7 +206,7 @@ class _SettingsSheetState extends ConsumerState<SettingsSheet>
 
           SingleLineItem(
             heading: l10n.securityHeader,
-            settingIcon: AppIcons.security,
+            reiconPath: Reicon.outline.shieldSecurity,
             onPressed: () async {
               final authUtil = ref.read(authUtilProvider);
               final auth = await authUtil.authenticate(
@@ -219,8 +221,7 @@ class _SettingsSheetState extends ConsumerState<SettingsSheet>
           ),
           SingleLineItem(
             heading: l10n.networkHeader,
-            settingIcon: Icons.language,
-            iconSize: 28,
+            reiconPath: Reicon.outline.globe,
             onPressed: () {
               setState(() => _networkOpen = true);
               _networkController.forward();
@@ -231,8 +232,19 @@ class _SettingsSheetState extends ConsumerState<SettingsSheet>
             child: SettingsHeader(title: l10n.manage),
           ),
           SingleLineItem(
+            heading: 'Kaspa Assistant',
+            iconWidget: AppAiIcon(color: theme.primary, size: 24),
+            onPressed: () {
+              Navigator.of(context).push(
+                MaterialPageRoute(
+                  builder: (_) => const AiChatSheet(),
+                ),
+              );
+            },
+          ),
+          SingleLineItem(
             heading: l10n.contactsHeader,
-            settingIcon: AppIcons.contact,
+            reiconPath: Reicon.outline.addressBook,
             onPressed: () {
               setState(() => _contactsOpen = true);
               _contactsController.forward();
@@ -240,8 +252,7 @@ class _SettingsSheetState extends ConsumerState<SettingsSheet>
           ),
           SingleLineItem(
             heading: l10n.advancedHeader,
-            settingIcon: Icons.settings_applications,
-            iconSize: 30,
+            iconWidget: AppAdvancedIcon(color: theme.primary, size: 24),
             onPressed: () {
               setState(() => _advancedOpen = true);
               _advancedController.forward();
@@ -270,10 +281,11 @@ class _SettingsSheetState extends ConsumerState<SettingsSheet>
                     children: [
                       ListView.separated(
                         primary: false,
+                        physics: const ClampingScrollPhysics(),
                         padding: const .only(top: 15),
                         itemCount: items.length,
                         itemBuilder: (_, index) => items[index],
-                        separatorBuilder: (_, _) => const ItemDivider(),
+                        separatorBuilder: (_, _) => const SizedBox.shrink(),
                       ),
                       const ListTopGradient(),
                     ],

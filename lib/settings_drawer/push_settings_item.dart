@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:kaspium_push/push.dart';
 
-import '../app_icons.dart';
 import '../app_providers.dart';
 import '../app_router.dart';
 import '../l10n/l10n.dart';
@@ -12,6 +11,7 @@ import '../push/push_settings_dialog.dart';
 import '../push/watched_addresses_sheet.dart';
 import '../util/caseconverter.dart';
 import '../util/ui_util.dart';
+import '../widgets/app_notification_icon.dart';
 import '../widgets/dialog.dart';
 import '../widgets/sheet_util.dart';
 import 'double_line_item.dart';
@@ -172,12 +172,14 @@ class PushSettingsItem extends ConsumerWidget {
       );
     }
 
+    final theme = ref.watch(themeProvider);
+
     return DoubleLineItem(
       heading: l10n.notifications,
       defaultMethod: SelectionItem(
         CaseChange.toUpperCase(pushEnabled ? l10n.on : l10n.off, ref),
       ),
-      icon: AppIcons.notifications,
+      iconWidget: AppNotificationIcon(color: theme.primary, size: 24),
       onPressed: showPushSettingsDialog,
       onLongPress: showNotificationsInfoDialog,
     );

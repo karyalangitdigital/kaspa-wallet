@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:reicon_flutter/reicon_flutter.dart';
 
 import '../app_providers.dart';
 import '../l10n/l10n.dart';
@@ -24,8 +25,7 @@ class SignMessageSettingsEntry extends ConsumerWidget {
     return DoubleLineItemTwo(
       heading: l10n.signMessage,
       text: l10n.signMessageDescription,
-      icon: Icons.edit_outlined,
-      iconSize: 28,
+      reiconPath: Reicon.outline.messageEdit,
       onPressed: showSignMessage,
     );
   }

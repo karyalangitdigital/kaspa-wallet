@@ -24,7 +24,7 @@ class IntroWelcome extends ConsumerWidget {
               children: [
                 Expanded(
                   child: FractionallySizedBox(
-                    widthFactor: 0.4,
+                    widthFactor: 0.28,
                     child: FittedBox(
                       fit: .fitWidth,
                       child: Image.asset('assets/kaspa.png'),

@@ -29,13 +29,14 @@ class PrimaryOutlineButton extends ConsumerWidget {
               borderRadius: .circular(100),
               boxShadow: [theme.boxShadowButton],
             ),
-            height: 55,
+            height: 48,
             child: OutlinedButton(
               style: disabled
                   ? styles.disabledPrimaryOutlinedButtonStyle
                   : styles.outlinedPrimaryButtonStyle,
               onPressed: () {
                 if (!disabled) {
+                  ref.read(hapticUtilProvider).tap();
                   onPressed?.call();
                 }
               },
@@ -84,13 +85,14 @@ class PrimaryOutlineDarkButton extends ConsumerWidget {
               borderRadius: .circular(100),
               boxShadow: [theme.boxShadowButton],
             ),
-            height: 55,
+            height: 48,
             child: OutlinedButton(
               style: disabled
                   ? styles.disabledPrimaryOutlinedDarkButtonStyle
                   : styles.outlinedPrimaryDarkButtonStyle,
               onPressed: () {
                 if (!disabled) {
+                  ref.read(hapticUtilProvider).tap();
                   onPressed?.call();
                 }
               },

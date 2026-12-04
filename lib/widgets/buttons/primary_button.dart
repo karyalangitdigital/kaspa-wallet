@@ -28,7 +28,7 @@ class PrimaryButton extends ConsumerWidget {
               borderRadius: .circular(100),
               boxShadow: [theme.boxShadowButton],
             ),
-            height: 55,
+            height: 48,
             child: TextButton(
               style: disabled
                   ? styles.disabledPrimaryButtonStyle
@@ -44,6 +44,7 @@ class PrimaryButton extends ConsumerWidget {
               ),
               onPressed: () {
                 if (!disabled) {
+                  ref.read(hapticUtilProvider).tap();
                   onPressed?.call();
                 }
               },

@@ -102,6 +102,7 @@ class WordsWidget extends ConsumerWidget {
                 ),
               ),
               onPressed: () {
+                ref.read(hapticUtilProvider).tap();
                 final notifier = ref.read(wordSelectedProvider.notifier);
                 notifier.update((state) => Event(word));
               },
@@ -146,6 +147,7 @@ class KeyWidget extends ConsumerWidget {
           onPressed: !enabled
               ? null
               : () {
+                  ref.read(hapticUtilProvider).tap();
                   final notifier = ref.read(wordPrefixProvider.notifier);
                   if (keyId == kBackspaceKey) {
                     final state = notifier.state;

@@ -27,7 +27,7 @@ class TextOutlineButton extends ConsumerWidget {
             borderRadius: .circular(100),
             boxShadow: [theme.boxShadowButton],
           ),
-          height: 55,
+          height: 48,
           child: OutlinedButton(
             style: styles.outlinedButtonStyle,
             child: FittedBox(
@@ -41,6 +41,7 @@ class TextOutlineButton extends ConsumerWidget {
             ),
             onPressed: () {
               if (!disabled) {
+                ref.read(hapticUtilProvider).tap();
                 onPressed?.call();
               }
             },

@@ -16,6 +16,7 @@ import '../util/ui_util.dart';
 import '../wallet_address/address_selection_sheet.dart';
 import '../wallet_address/wallet_address.dart';
 import '../widgets/action_buttons_wrapper.dart';
+import '../widgets/app_copy_icon.dart';
 import '../widgets/buttons/primary_outline_button.dart';
 import '../widgets/qr_code_widget.dart';
 import '../widgets/sheet_handle.dart';
@@ -138,7 +139,7 @@ class ReceiveSheet extends HookConsumerWidget {
               Padding(
                 padding: const .directional(top: 10, end: 10),
                 child: SheetHeaderButton(
-                  icon: Icons.copy,
+                  iconWidget: AppCopyIcon(color: theme.text, size: 24),
                   onPressed: copyAddress,
                 ),
               ),

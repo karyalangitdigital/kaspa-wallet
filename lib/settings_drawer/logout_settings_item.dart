@@ -1,9 +1,10 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../app_icons.dart';
+import '../app_providers.dart';
 import '../app_router.dart';
 import '../l10n/l10n.dart';
+import '../widgets/app_logout_icon.dart';
 import '../widgets/dialog.dart';
 import 'single_line_item.dart';
 
@@ -13,6 +14,7 @@ class LogoutSettingsItem extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = l10nOf(context);
+    final theme = ref.watch(themeProvider);
 
     void logout() => AppDialogs.showConfirmDialog(
       context,
@@ -24,7 +26,7 @@ class LogoutSettingsItem extends ConsumerWidget {
 
     return SingleLineItem(
       heading: l10n.logoutOrSwitchWallet,
-      settingIcon: AppIcons.logout,
+      iconWidget: AppLogoutIcon(color: theme.primary, size: 24),
       onPressed: logout,
     );
   }

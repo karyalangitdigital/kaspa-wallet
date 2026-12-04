@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../app_icons.dart';
 import '../app_providers.dart';
 import '../wallet_address/wallet_addresses_sheet.dart';
 import '../widgets/sheet_util.dart';
@@ -23,16 +22,15 @@ class AccountSwitcher extends ConsumerWidget {
       );
     }
 
-    return Container(
+    return SizedBox(
       height: 36,
       width: 36,
-      decoration: const BoxDecoration(shape: .circle),
       child: TextButton(
         style: styles.roundButtonStyle,
         onPressed: showAccountsSheet,
         child: Icon(
-          AppIcons.accountswitcher,
-          size: 36,
+          Icons.more_horiz,
+          size: 26,
           color: theme.primary,
         ),
       ),

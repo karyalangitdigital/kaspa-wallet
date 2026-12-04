@@ -27,10 +27,13 @@ class ActionButton extends ConsumerWidget {
         borderRadius: .circular(100),
         boxShadow: [theme.boxShadowButton],
       ),
-      height: 55,
+      height: 48,
       child: TextButton(
         style: styles.primaryButtonStyle,
-        onPressed: onPressed,
+        onPressed: () {
+          ref.read(hapticUtilProvider).tap();
+          onPressed?.call();
+        },
         child: FittedBox(
           fit: .scaleDown,
           child: Text(

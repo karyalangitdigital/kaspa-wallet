@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:hooks_riverpod/hooks_riverpod.dart';
 
-import '../app_icons.dart';
 import '../app_providers.dart';
 import '../l10n/l10n.dart';
 // import '../settings/kasplex_settings.dart';
@@ -9,7 +8,7 @@ import '../settings_drawer/settings_header.dart';
 import '../widgets/app_icon_button.dart';
 import '../widgets/drawer_wrapper.dart';
 import '../widgets/gradient_widgets.dart';
-import '../widgets/item_divider.dart';
+import '../widgets/reicon_chevron.dart';
 import 'address_discovery_settings_entry.dart';
 import 'compound_utxos_settings_entry.dart';
 import 'kpub_settings_entry.dart';
@@ -24,6 +23,7 @@ class AdvancedMenu extends ConsumerWidget {
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
+    final theme = ref.watch(themeProvider);
     final styles = ref.watch(stylesProvider);
     final l10n = l10nOf(context);
 
@@ -50,7 +50,7 @@ class AdvancedMenu extends ConsumerWidget {
                 Padding(
                   padding: const .symmetric(horizontal: 10),
                   child: AppIconButton(
-                    icon: AppIcons.back,
+                    iconWidget: ReiconChevron.left(color: theme.text, size: 18),
                     onPressed: onBackAction,
                   ),
                 ),
@@ -66,7 +66,7 @@ class AdvancedMenu extends ConsumerWidget {
               children: [
                 ListView.separated(
                   padding: const .only(top: 15),
-                  separatorBuilder: (_, _) => const ItemDivider(),
+                  separatorBuilder: (_, _) => const SizedBox.shrink(),
                   itemCount: items.length,
                   itemBuilder: (_, index) => items[index],
                 ),

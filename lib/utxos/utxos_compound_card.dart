@@ -27,57 +27,30 @@ class UtxosCompoundCard extends ConsumerWidget {
       decoration: BoxDecoration(
         color: theme.backgroundDark,
         borderRadius: .circular(10),
+        border: Border.all(color: theme.text15, width: 0.5),
         boxShadow: [theme.boxShadow],
       ),
       child: TextButton(
         style: styles.cardButtonStyle,
         onPressed: compound,
-        child: IntrinsicHeight(
-          child: Row(
+        child: Padding(
+          padding: const .symmetric(vertical: 10, horizontal: 15),
+          child: Column(
             children: [
-              Container(
-                width: 7,
-                decoration: BoxDecoration(
-                  borderRadius: const .only(
-                    topLeft: .circular(10),
-                    bottomLeft: .circular(10),
-                  ),
-                  color: theme.primary,
-                ),
+              Text(
+                l10n.utxoCompoundCardTitle,
+                maxLines: 1,
+                overflow: .ellipsis,
+                textAlign: .center,
+                style: styles.textStyleSettingItemHeader,
               ),
-              Expanded(
-                child: Padding(
-                  padding: const .symmetric(vertical: 10, horizontal: 15),
-                  child: Column(
-                    children: [
-                      Text(
-                        l10n.utxoCompoundCardTitle,
-                        maxLines: 1,
-                        overflow: .ellipsis,
-                        textAlign: .center,
-                        style: styles.textStyleSettingItemHeader,
-                      ),
-                      const SizedBox(height: 2),
-                      Text(
-                        l10n.utxoCompoundCardDescription(utxoCount),
-                        maxLines: 2,
-                        overflow: .ellipsis,
-                        textAlign: .center,
-                        style: styles.textStyleTransactionWelcome,
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-              Container(
-                width: 7,
-                decoration: BoxDecoration(
-                  borderRadius: const .only(
-                    topRight: .circular(10),
-                    bottomRight: .circular(10),
-                  ),
-                  color: theme.primary,
-                ),
+              const SizedBox(height: 2),
+              Text(
+                l10n.utxoCompoundCardDescription(utxoCount),
+                maxLines: 2,
+                overflow: .ellipsis,
+                textAlign: .center,
+                style: styles.textStyleTransactionWelcome,
               ),
             ],
           ),

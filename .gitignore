@@ -2,6 +2,8 @@ android/.project
 android/.settings
 android/key.properties
 android/app/release
+android/app/google-services.json
+android/app/upload-keystore.jks
 # Miscellaneous
 *.class
 *.log
@@ -14,6 +16,8 @@ android/app/release
 .svn/
 .aab
 .apk
+.env
+*.jks
 
 # IntelliJ related
 *.iml

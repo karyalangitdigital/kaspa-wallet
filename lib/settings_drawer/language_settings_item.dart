@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
+import '../app_providers.dart';
 import '../l10n/l10n.dart';
 import '../settings/available_language.dart';
-import '../settings/settings_providers.dart';
+import '../widgets/app_language_icon.dart';
 import 'double_line_item.dart';
 import 'language_dialog.dart';
 
@@ -13,6 +14,7 @@ class LanguageSettingsItem extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final language = ref.watch(languageProvider);
+    final theme = ref.watch(themeProvider);
     final l10n = l10nOf(context);
 
     Future<void> showLanguageDialog() async {
@@ -30,7 +32,7 @@ class LanguageSettingsItem extends ConsumerWidget {
     return DoubleLineItem(
       heading: l10n.language,
       defaultMethod: language,
-      icon: Icons.translate,
+      iconWidget: AppLanguageIcon(color: theme.primary, size: 24),
       onPressed: showLanguageDialog,
     );
   }

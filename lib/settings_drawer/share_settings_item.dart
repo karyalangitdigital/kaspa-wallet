@@ -1,7 +1,7 @@
 import 'package:flutter/widgets.dart';
+import 'package:reicon_flutter/reicon_flutter.dart';
 import 'package:share_plus/share_plus.dart';
 
-import '../app_icons.dart';
 import '../l10n/l10n.dart';
 import '../util/ui_util.dart';
 import 'single_line_item.dart';
@@ -29,7 +29,7 @@ class ShareSettingsItem extends StatelessWidget {
 
     return SingleLineItem(
       heading: l10n.shareKaspium,
-      settingIcon: AppIcons.share,
+      reiconPath: Reicon.outline.share,
       onPressed: share,
     );
   }

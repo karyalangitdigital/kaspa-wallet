@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:reicon_flutter/reicon_flutter.dart';
 
 import '../core/core_providers.dart';
 import '../l10n/l10n.dart';
@@ -26,8 +27,7 @@ class TxReportSettingsEntry extends ConsumerWidget {
     return DoubleLineItemTwo(
       heading: l10n.txReport,
       text: l10n.txReportSubtitle,
-      icon: Icons.download,
-      iconSize: 28,
+      reiconPath: Reicon.outline.documentText,
       onPressed: transactionReport,
     );
   }

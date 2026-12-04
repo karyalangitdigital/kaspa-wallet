@@ -1,10 +1,10 @@
 import 'package:flutter/widgets.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
-import '../app_icons.dart';
 import '../app_providers.dart';
 import '../l10n/l10n.dart';
 import '../util/ui_util.dart';
+import '../widgets/app_key_icon.dart';
 import '../widgets/sheet_util.dart';
 import 'seed_backup_sheet.dart';
 import 'single_line_item.dart';
@@ -15,6 +15,7 @@ class SecretPhraseSettingsItem extends ConsumerWidget {
   @override
   Widget build(BuildContext context, WidgetRef ref) {
     final l10n = l10nOf(context);
+    final theme = ref.watch(themeProvider);
 
     Future<void> backupSecretPhrase() async {
       final authUtil = ref.read(authUtilProvider);
@@ -38,7 +39,7 @@ class SecretPhraseSettingsItem extends ConsumerWidget {
 
     return SingleLineItem(
       heading: l10n.backupSecretPhrase,
-      settingIcon: AppIcons.backupseed,
+      iconWidget: AppKeyIcon(color: theme.primary, size: 24),
       onPressed: backupSecretPhrase,
     );
   }

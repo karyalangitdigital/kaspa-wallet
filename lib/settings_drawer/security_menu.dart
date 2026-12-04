@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
+import 'package:reicon_flutter/reicon_flutter.dart';
 
-import '../app_icons.dart';
 import '../app_providers.dart';
 import '../app_router.dart';
 import '../l10n/l10n.dart';
@@ -10,7 +10,7 @@ import '../settings/device_unlock_option.dart';
 import '../widgets/app_icon_button.dart';
 import '../widgets/app_simpledialog.dart';
 import '../widgets/drawer_wrapper.dart';
-import '../widgets/item_divider.dart';
+import '../widgets/reicon_chevron.dart';
 import '../widgets/sheet_util.dart';
 import 'disable_password_sheet.dart';
 import 'double_line_item.dart';
@@ -66,21 +66,21 @@ class _SecurityMenuState extends ConsumerState<SecurityMenu> {
         DoubleLineItem(
           heading: l10n.authMethod,
           defaultMethod: _authMethod,
-          icon: AppIcons.fingerprint,
+          reiconPath: Reicon.outline.fingerprint,
           onPressed: _authMethodDialog,
         ),
       // Authenticate on Launch
       DoubleLineItem(
         heading: l10n.lockAppSetting,
         defaultMethod: _getSetting(walletAuth.authOnLaunch),
-        icon: AppIcons.lock,
+        reiconPath: Reicon.outline.lock,
         onPressed: _authOnLaunchDialog,
       ),
       // Autolock
       DoubleLineItem(
         heading: l10n.autoLockHeader,
         defaultMethod: _getSetting(walletAuth.autoLock),
-        icon: Icons.sync_lock,
+        reiconPath: Reicon.outline.clock,
         onPressed: _autoLockDialog,
         disabled: walletAuth.authOnLaunch == false,
       ),
@@ -88,7 +88,7 @@ class _SecurityMenuState extends ConsumerState<SecurityMenu> {
         if (walletAuth.isEncrypted) ...[
           SingleLineItem(
             heading: l10n.disableWalletPassword,
-            settingIcon: AppIcons.walletpassworddisabled,
+            reiconPath: Reicon.outline.lockPasswordOpen,
             onPressed: () => Sheets.showAppHeightNineSheet(
               context: context,
               widget: const DisablePasswordSheet(),
@@ -98,7 +98,7 @@ class _SecurityMenuState extends ConsumerState<SecurityMenu> {
         ] else
           SingleLineItem(
             heading: l10n.setWalletPassword,
-            settingIcon: AppIcons.walletpassword,
+            reiconPath: Reicon.outline.passwordCheck,
             onPressed: () => Sheets.showAppHeightNineSheet(
               context: context,
               widget: const SetPasswordSheet(),
@@ -120,7 +120,7 @@ class _SecurityMenuState extends ConsumerState<SecurityMenu> {
                     Padding(
                       padding: const .symmetric(horizontal: 10),
                       child: AppIconButton(
-                        icon: AppIcons.back,
+                        iconWidget: ReiconChevron.left(color: theme.text, size: 18),
                         onPressed: widget.onBackAction,
                       ),
                     ),
@@ -139,7 +139,7 @@ class _SecurityMenuState extends ConsumerState<SecurityMenu> {
                 ListView.separated(
                   padding: const .only(top: 15),
                   itemCount: items.length,
-                  separatorBuilder: (_, _) => const ItemDivider(),
+                  separatorBuilder: (_, _) => const SizedBox.shrink(),
                   itemBuilder: (_, index) => items[index],
                 ),
               ],
