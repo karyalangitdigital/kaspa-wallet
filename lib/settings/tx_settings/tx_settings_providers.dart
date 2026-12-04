@@ -4,8 +4,7 @@ import '../settings_providers.dart';
 import 'tx_settings_notifier.dart';
 import 'tx_settings_types.dart';
 
-final txSettingsProvider =
-    StateNotifierProvider<TxSettingsStateNotifier, TxSettings>((ref) {
+final txSettingsProvider = StateNotifierProvider<TxSettingsStateNotifier, TxSettings>((ref) {
   final repository = ref.watch(settingsRepositoryProvider);
 
   return TxSettingsStateNotifier(repository);

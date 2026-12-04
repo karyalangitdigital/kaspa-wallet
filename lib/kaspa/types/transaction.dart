@@ -28,12 +28,10 @@ sealed class UtxoEntry with _$UtxoEntry {
     required ScriptPublicKey scriptPublicKey,
     required BigInt blockDaaScore,
     required bool isCoinbase,
-    @JsonKey(fromJson: maybeHexToBytes, toJson: maybeBytesToHex)
-    Uint8List? covenantId,
+    @JsonKey(fromJson: maybeHexToBytes, toJson: maybeBytesToHex) Uint8List? covenantId,
   }) = _UtxoEntry;
 
-  factory UtxoEntry.fromJson(Map<String, dynamic> json) =>
-      _$UtxoEntryFromJson(json);
+  factory UtxoEntry.fromJson(Map<String, dynamic> json) => _$UtxoEntryFromJson(json);
 
   @override
   bool operator ==(Object other) {
@@ -43,29 +41,24 @@ sealed class UtxoEntry with _$UtxoEntry {
                 (identical(other.amount, amount) || other.amount == amount) &&
                 (identical(other.scriptPublicKey, scriptPublicKey) ||
                     other.scriptPublicKey == scriptPublicKey) &&
-                (identical(other.isCoinbase, isCoinbase) ||
-                    other.isCoinbase == isCoinbase)) &&
-            (identical(other.covenantId, covenantId) ||
-                other.covenantId?.hex == covenantId?.hex);
+                (identical(other.isCoinbase, isCoinbase) || other.isCoinbase == isCoinbase)) &&
+            (identical(other.covenantId, covenantId) || other.covenantId?.hex == covenantId?.hex);
   }
 
   @JsonKey(includeToJson: false, includeFromJson: false)
   @override
-  int get hashCode =>
-      Object.hash(runtimeType, amount, scriptPublicKey, isCoinbase);
+  int get hashCode => Object.hash(runtimeType, amount, scriptPublicKey, isCoinbase);
 }
 
 @freezed
 sealed class ScriptPublicKey with _$ScriptPublicKey {
   const ScriptPublicKey._();
   const factory ScriptPublicKey({
-    @JsonKey(fromJson: hexToBytes, toJson: bytesToHex)
-    required Uint8List scriptPublicKey,
+    @JsonKey(fromJson: hexToBytes, toJson: bytesToHex) required Uint8List scriptPublicKey,
     /*uint16*/ required int version,
   }) = _ScriptPublicKey;
 
-  factory ScriptPublicKey.fromJson(Map<String, dynamic> json) =>
-      _$ScriptPublicKeyFromJson(json);
+  factory ScriptPublicKey.fromJson(Map<String, dynamic> json) => _$ScriptPublicKeyFromJson(json);
 }
 
 @freezed
@@ -76,8 +69,7 @@ sealed class Outpoint with _$Outpoint {
     required int /*uint32*/ index,
   }) = _Outpoint;
 
-  factory Outpoint.fromJson(Map<String, dynamic> json) =>
-      _$OutpointFromJson(json);
+  factory Outpoint.fromJson(Map<String, dynamic> json) => _$OutpointFromJson(json);
 }
 
 int _sigOpCountFromJson(Object? value) {
@@ -106,8 +98,7 @@ sealed class TransactionInput with _$TransactionInput {
     int? previousOutpointAmount,
   }) = _TransactionInput;
 
-  factory TransactionInput.fromJson(Map<String, dynamic> json) =>
-      _$TransactionInputFromJson(json);
+  factory TransactionInput.fromJson(Map<String, dynamic> json) => _$TransactionInputFromJson(json);
 
   Outpoint get previousOutpoint => Outpoint(
     transactionId: previousOutpointHash,
@@ -149,8 +140,7 @@ sealed class Transaction with _$Transaction {
     @Default('') String payload,
   }) = _Transaction;
 
-  factory Transaction.fromJson(Map<String, dynamic> json) =>
-      _$TransactionFromJson(json);
+  factory Transaction.fromJson(Map<String, dynamic> json) => _$TransactionFromJson(json);
 
   bool get isCoinbase => inputs.isEmpty;
 }

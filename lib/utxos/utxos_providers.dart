@@ -108,5 +108,4 @@ final spendableUtxosProvider = Provider.autoDispose((ref) {
   return spendableUtxos;
 });
 
-final selectedUtxosProvider =
-    StateProvider.autoDispose<ISet<Utxo>>((ref) => ISet());
+final selectedUtxosProvider = StateProvider.autoDispose<ISet<Utxo>>((ref) => ISet());

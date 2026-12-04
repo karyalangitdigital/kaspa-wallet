@@ -24,9 +24,7 @@ class RadioItem extends ConsumerWidget {
 
     return RadioListTile(
       title: Text(title, style: styles.textStyleParagraphNormal),
-      subtitle: subtitle != null
-          ? Text(subtitle, style: styles.textStyleParagraph)
-          : null,
+      subtitle: subtitle != null ? Text(subtitle, style: styles.textStyleParagraph) : null,
       contentPadding: .zero,
       value: value,
       activeColor: theme.primary,

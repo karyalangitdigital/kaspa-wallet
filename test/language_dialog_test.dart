@@ -27,9 +27,7 @@ void main() {
 
     // Labels of different widths must share a leading edge; if the options
     // were centred, the wider label would start further left.
-    final options = tester
-        .widgetList<SimpleDialogOption>(find.byType(SimpleDialogOption))
-        .length;
+    final options = tester.widgetList<SimpleDialogOption>(find.byType(SimpleDialogOption)).length;
     expect(options, AvailableLanguage.values.length);
 
     final edges = find
@@ -70,9 +68,7 @@ void main() {
       find.byType(SimpleDialogOption),
     );
     final enabled = options.where((o) => o.onPressed != null).length;
-    final available = AvailableLanguage.values
-        .where(LanguageSetting.isAvailable)
-        .length;
+    final available = AvailableLanguage.values.where(LanguageSetting.isAvailable).length;
 
     // All languages are available today, so this guards against the options
     // being wired up non-tappable rather than against the disabled styling.

@@ -26,9 +26,7 @@ class LanguageDialog extends ConsumerWidget {
             builder: (context) {
               final isAvailable = LanguageSetting.isAvailable(value);
               return SimpleDialogOption(
-                onPressed: isAvailable
-                    ? () => appRouter.pop(context, withResult: value)
-                    : null,
+                onPressed: isAvailable ? () => appRouter.pop(context, withResult: value) : null,
                 child: Padding(
                   padding: const .symmetric(vertical: 8),
                   child: Text(

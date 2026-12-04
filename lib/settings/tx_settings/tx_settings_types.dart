@@ -14,6 +14,5 @@ sealed class TxSettings with _$TxSettings {
     @Default(TxFilter.all) TxFilter txFilter,
   }) = _TxSettings;
 
-  factory TxSettings.fromJson(Map<String, dynamic> json) =>
-      _$TxSettingsFromJson(json);
+  factory TxSettings.fromJson(Map<String, dynamic> json) => _$TxSettingsFromJson(json);
 }

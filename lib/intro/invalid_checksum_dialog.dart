@@ -65,7 +65,7 @@ class InvalidChecksumDialog extends HookConsumerWidget {
             style: styles.textStyleDialogOptions,
           ),
           onPressed: () => appRouter.pop(context, withResult: isChecked.value),
-        )
+        ),
       ],
     );
   }

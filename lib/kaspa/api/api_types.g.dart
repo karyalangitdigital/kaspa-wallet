@@ -12,12 +12,11 @@ _ApiActiveAddress _$ApiActiveAddressFromJson(Map json) => _ApiActiveAddress(
   lastTxBlockTime: (json['lastTxBlockTime'] as num?)?.toInt(),
 );
 
-Map<String, dynamic> _$ApiActiveAddressToJson(_ApiActiveAddress instance) =>
-    <String, dynamic>{
-      'address': instance.address,
-      'active': instance.active,
-      'lastTxBlockTime': ?instance.lastTxBlockTime,
-    };
+Map<String, dynamic> _$ApiActiveAddressToJson(_ApiActiveAddress instance) => <String, dynamic>{
+  'address': instance.address,
+  'active': instance.active,
+  'lastTxBlockTime': ?instance.lastTxBlockTime,
+};
 
 _ApiTxId _$ApiTxIdFromJson(Map json) => _ApiTxId(
   transactionId: json['transaction_id'] as String,

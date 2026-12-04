@@ -7,8 +7,10 @@ const kKaspaApiSettingsKey = '_kKaspaApiSettingsKey';
 
 extension KaspaApiSettingsExtension on SettingsRepository {
   KaspaApiSettings getKaspaApiSettings() {
-    return box.tryGet<KaspaApiSettings>(kKaspaApiSettingsKey,
-            typeFactory: KaspaApiSettings.fromJson) ??
+    return box.tryGet<KaspaApiSettings>(
+          kKaspaApiSettingsKey,
+          typeFactory: KaspaApiSettings.fromJson,
+        ) ??
         const KaspaApiSettings();
   }
 
@@ -19,8 +21,7 @@ extension KaspaApiSettingsExtension on SettingsRepository {
 
 class KaspaApiSettingsNotifier extends StateNotifier<KaspaApiSettings> {
   final SettingsRepository repository;
-  KaspaApiSettingsNotifier(this.repository)
-      : super(repository.getKaspaApiSettings());
+  KaspaApiSettingsNotifier(this.repository) : super(repository.getKaspaApiSettings());
 
   Future<void> setApiUrl(
     String apiUrl, {

@@ -7,10 +7,8 @@ import "package:pointycastle/ecc/curves/secp256k1.dart";
 import 'package:pointycastle/src/utils.dart';
 
 final zero32 = Uint8List.fromList(List.generate(32, (index) => 0));
-final egGroupOrder = HEX
-    .decode("fffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141");
-final ecP = HEX
-    .decode("fffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f");
+final egGroupOrder = HEX.decode("fffffffffffffffffffffffffffffffebaaedce6af48a03bbfd25e8cd0364141");
+final ecP = HEX.decode("fffffffffffffffffffffffffffffffffffffffffffffffffffffffefffffc2f");
 final secp256k1 = ECCurve_secp256k1();
 final n = secp256k1.n;
 final G = secp256k1.G;
@@ -135,8 +133,7 @@ Uint8List _encodeBigInt(BigInt number) {
 
   if (number > BigInt.zero) {
     rawSize = (number.bitLength + 7) >> 3;
-    needsPaddingByte =
-        ((number >> (rawSize - 1) * 8) & negativeFlag) == negativeFlag ? 1 : 0;
+    needsPaddingByte = ((number >> (rawSize - 1) * 8) & negativeFlag) == negativeFlag ? 1 : 0;
 
     if (rawSize < 32) {
       needsPaddingByte = 1;

@@ -95,36 +95,31 @@ class SharedPrefsUtil {
     return set(has_shown_root_warning, true);
   }
 
-  bool getHasSeenRootWarning() =>
-      get(has_shown_root_warning, defaultValue: false);
+  bool getHasSeenRootWarning() => get(has_shown_root_warning, defaultValue: false);
 
   Future<void> setFirstLaunch() => set(first_launch_key, false);
   bool getFirstLaunch() => get(first_launch_key, defaultValue: true);
 
-  Future<void> setFirstContactAdded(bool value) =>
-      set(firstcontact_added, value);
+  Future<void> setFirstContactAdded(bool value) => set(firstcontact_added, value);
 
   bool getFirstContactAdded() => get(firstcontact_added, defaultValue: false);
 
   Future<void> setNoticeShown(bool value) => set(notice_shown, value);
   bool getNoticeShown() => get(notice_shown, defaultValue: false);
 
-  Future<void> setAuthMethod(AuthenticationMethod method) =>
-      set(auth_method, method.getId());
+  Future<void> setAuthMethod(AuthenticationMethod method) => set(auth_method, method.getId());
 
   AuthenticationMethod getAuthMethod() => AuthenticationMethod(
     getEnum(auth_method, AuthMethod.values, .BIOMETRICS),
   );
 
-  Future<void> setCurrency(AvailableCurrency currency) =>
-      set(cur_currency, currency.getId());
+  Future<void> setCurrency(AvailableCurrency currency) => set(cur_currency, currency.getId());
 
   AvailableCurrency getCurrency() => AvailableCurrency(
     getEnum(cur_currency, AvailableCurrencies.values, .USD),
   );
 
-  Future<void> setLanguage(LanguageSetting language) =>
-      set(cur_language, language.getId());
+  Future<void> setLanguage(LanguageSetting language) => set(cur_language, language.getId());
 
   LanguageSetting getLanguage() => LanguageSetting(
     getEnum(cur_language, AvailableLanguage.values, .DEFAULT),

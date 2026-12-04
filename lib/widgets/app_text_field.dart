@@ -25,9 +25,7 @@ class TextFieldButton extends ConsumerWidget {
       height: 48,
       width: 48,
       child: TextButton(
-        style: widget != null
-            ? styles.tokenTextFieldButtonStyle
-            : styles.appIconButtonStyle,
+        style: widget != null ? styles.tokenTextFieldButtonStyle : styles.appIconButtonStyle,
         onPressed: onPressed,
         child: widget ?? Icon(icon, size: 20, color: theme.primary),
       ),
@@ -153,12 +151,8 @@ class AppTextField extends ConsumerWidget {
                   border: .none,
                   hintText: hintText,
                   hintStyle: styles.textStyleAppTextFieldHint,
-                  prefixIcon: prefixButton == null
-                      ? const SizedBox()
-                      : const SizedBox(width: 48),
-                  suffixIcon: suffixButton == null
-                      ? const SizedBox()
-                      : const SizedBox(width: 48),
+                  prefixIcon: prefixButton == null ? const SizedBox() : const SizedBox(width: 48),
+                  suffixIcon: suffixButton == null ? const SizedBox() : const SizedBox(width: 48),
                 ),
               ),
               Row(
@@ -171,9 +165,7 @@ class AppTextField extends ConsumerWidget {
                           ),
                           firstChild: prefixButton!,
                           secondChild: const SizedBox(width: 48),
-                          crossFadeState: prefixShowFirstCondition!
-                              ? .showFirst
-                              : .showSecond,
+                          crossFadeState: prefixShowFirstCondition! ? .showFirst : .showSecond,
                         )
                       : prefixButton ?? const SizedBox(),
                   fadeSuffixOnCondition != null && suffixButton != null
@@ -183,9 +175,7 @@ class AppTextField extends ConsumerWidget {
                           ),
                           firstChild: suffixButton!,
                           secondChild: const SizedBox(width: 48),
-                          crossFadeState: suffixShowFirstCondition!
-                              ? .showFirst
-                              : .showSecond,
+                          crossFadeState: suffixShowFirstCondition! ? .showFirst : .showSecond,
                         )
                       : suffixButton ?? const SizedBox(),
                 ],

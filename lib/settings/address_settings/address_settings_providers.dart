@@ -6,9 +6,9 @@ import 'address_settings_types.dart';
 
 final addressSettingsProvider =
     StateNotifierProvider<AddressSettingsStateNotifier, AddressSettings>((ref) {
-  final repository = ref.watch(settingsRepositoryProvider);
-  return AddressSettingsStateNotifier(repository);
-});
+      final repository = ref.watch(settingsRepositoryProvider);
+      return AddressSettingsStateNotifier(repository);
+    });
 
 final addressFilterProvider = Provider.autoDispose((ref) {
   final settings = ref.watch(addressSettingsProvider);

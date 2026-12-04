@@ -44,13 +44,12 @@ VirtualChainChanged decodeVirtualChainChanged(
   );
 }
 
-RpcDataVerbosityLevel encodeDataVerbosity(DataVerbosity verbosity) =>
-    switch (verbosity) {
-      .none => .NONE,
-      .low => .LOW,
-      .high => .HIGH,
-      .full => .FULL,
-    };
+RpcDataVerbosityLevel encodeDataVerbosity(DataVerbosity verbosity) => switch (verbosity) {
+  .none => .NONE,
+  .low => .LOW,
+  .high => .HIGH,
+  .full => .FULL,
+};
 
 Transaction decodeOptionalTransaction(
   RpcOptionalTransaction tx, {
@@ -72,9 +71,7 @@ Transaction decodeOptionalTransaction(
     acceptingBlockBlueScore: acceptingBlockBlueScore,
     inputs: tx.inputs.mapIndexed((index, e) {
       final verboseData = e.verboseData;
-      final utxoEntry = verboseData.hasUtxoEntry()
-          ? verboseData.utxoEntry
-          : null;
+      final utxoEntry = verboseData.hasUtxoEntry() ? verboseData.utxoEntry : null;
       final address = utxoEntry?.verboseData.scriptPublicKeyAddress;
 
       return TransactionInput(
