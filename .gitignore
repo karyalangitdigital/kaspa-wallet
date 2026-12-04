@@ -40,9 +40,6 @@ ios/Flutter/.last_build_id
 .pub/
 build/
 
-# Android related
-# NOTE: the Gradle wrapper (gradlew, gradlew.bat, gradle-wrapper.jar) is
-# intentionally tracked so CI can build without a preinstalled Gradle.
 **/android/.gradle
 **/android/captures/
 **/android/local.properties
