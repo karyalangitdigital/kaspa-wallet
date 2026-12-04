@@ -56,7 +56,9 @@ jobs:
 
       - name: Upload SARIF report
         uses: github/codeql-action/upload-sarif@v3
-        if: always()
+        # OSV only writes the SARIF file when it finds something, so a clean
+        # scan has nothing to upload.
+        if: always() && hashFiles('osv-results.sarif') != ''
         with:
           sarif_file: osv-results.sarif
           category: osv-scanner
