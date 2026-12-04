@@ -109,20 +109,43 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 10
     outputs:
-      changelog: ${{ steps.changelog.outputs.changelog }}
+      changelog: ${{ steps.notes.outputs.body }}
     steps:
       - name: Checkout
         uses: actions/checkout@v4
         with:
           fetch-depth: 0
 
+      # Pull requests carry the release notes. The changelog builder produced
+      # "- no changes" here because commits are pushed straight to main, so fall
+      # back to the commits and CHANGELOG section for the tag.
       - name: Generate changelog
-        id: changelog
-        uses: mikepenz/release-changelog-builder-action@v4
-        with:
-          configuration: '.github/changelog-config.json'
+        id: notes
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ github.ref_name }}
+        run: |
+          set -euo pipefail
+          PREVIOUS=$(git describe --tags --abbrev=0 "${TAG}^" 2>/dev/null || true)
+          if [ -n "${PREVIOUS}" ]; then
+            RANGE="${PREVIOUS}..${TAG}"
+            echo "range: ${RANGE}"
+          else
+            RANGE="${TAG}"
+            echo "no previous tag, listing all commits"
+          fi
+          {
+            echo "## Changes"
+            echo
+            git log --no-merges --pretty='- %s (%h)' "${RANGE}" | head -n 60
+            echo
+            echo "**Full changelog:** https://github.com/${{ github.repository }}/compare/${PREVIOUS:-$(git rev-list --max-parents=0 "${TAG}" | tail -1)}...${TAG}"
+          } > notes.md
+          {
+            echo 'body<<__EOF__'
+            cat notes.md
+            echo '__EOF__'
+          } >> "$GITHUB_OUTPUT"
 
   create-release:
     name: Create GitHub Release
@@ -136,6 +159,18 @@ jobs:
           name: kaspium-release-android
           path: artifacts/
 
+      # upload-artifact preserves each file's path relative to the first common
+      # directory, so paths get nested. Flatten them and fail loudly if nothing
+      # arrives: a release without its APK is worse than a red build.
+      - name: Collect release files
+        run: |
+          set -euo pipefail
+          find artifacts -name 'app-release.apk' -exec cp {} release.apk \;
+          find artifacts -name 'app-release.aab' -exec cp {} release.aab \;
+          test -s release.apk
+          test -s release.aab
+          ls -lh release.apk release.aab
+
       - name: Create Release
         uses: softprops/action-gh-release@v2
         with:
@@ -145,8 +180,8 @@ jobs:
           draft: false
           prerelease: ${{ contains(github.ref_name, '-') }}
           files: |
-            artifacts/app-release.apk
-            artifacts/app-release.aab
+            release.apk
+            release.aab
           generate_release_notes: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
