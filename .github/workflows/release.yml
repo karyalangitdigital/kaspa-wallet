@@ -160,16 +160,16 @@ jobs:
           path: artifacts/
 
       # upload-artifact preserves each file's path relative to the first common
-      # directory, so paths get nested. Flatten them and fail loudly if nothing
-      # arrives: a release without its APK is worse than a red build.
+      # directory, so paths get nested. Copy to stable names and fail loudly if
+      # nothing arrives: a release without its APK is worse than a red build.
       - name: Collect release files
         run: |
           set -euo pipefail
-          find artifacts -name 'app-release.apk' -exec cp {} release.apk \;
-          find artifacts -name 'app-release.aab' -exec cp {} release.aab \;
-          test -s release.apk
-          test -s release.aab
-          ls -lh release.apk release.aab
+          find artifacts -name 'app-release.apk' -exec cp {} app-release.apk \;
+          find artifacts -name 'app-release.aab' -exec cp {} app-release.aab \;
+          test -s app-release.apk
+          test -s app-release.aab
+          ls -lh app-release.apk app-release.aab
 
       - name: Create Release
         uses: softprops/action-gh-release@v2
@@ -180,8 +180,8 @@ jobs:
           draft: false
           prerelease: ${{ contains(github.ref_name, '-') }}
           files: |
-            release.apk
-            release.aab
+            app-release.apk
+            app-release.aab
           generate_release_notes: false
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
