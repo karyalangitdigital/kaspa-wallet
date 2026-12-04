@@ -51,6 +51,24 @@ void main() {
     await tempDir.delete(recursive: true);
   });
 
+  /// Waits until [condition] holds, with a hard cap so a real regression fails
+  /// instead of hanging. A fixed `pumpEventQueue()` is not enough here: it only
+  /// drains a bounded number of event-loop turns, which the syncer's Hive
+  /// writes can exceed when the whole suite runs in parallel.
+  Future<void> waitUntil(
+    bool Function() condition, {
+    Duration timeout = const Duration(seconds: 5),
+    String? reason,
+  }) async {
+    final deadline = DateTime.now().add(timeout);
+    while (!condition()) {
+      if (DateTime.now().isAfter(deadline)) {
+        fail('timed out waiting${reason == null ? '' : ' for $reason'}');
+      }
+      await Future<void>.delayed(const Duration(milliseconds: 5));
+    }
+  }
+
   AddressTxSyncer syncerFor(FakeKaspaApi api, {int pageSize = 2}) {
     cache.api = api.service;
     return AddressTxSyncer(
@@ -769,7 +787,10 @@ void main() {
       );
 
       await syncer.reconcile([kAddressA]);
-      await pumpEventQueue();
+      await waitUntil(
+        () => cache.txCount == 2 && paused,
+        reason: 'the first page to be cached and the syncer paused',
+      );
 
       expect(api.cursorsFor(kAddressA), [(null, null)]);
       expect(cache.txCount, 2);

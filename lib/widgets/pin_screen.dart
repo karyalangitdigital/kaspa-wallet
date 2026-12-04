@@ -101,7 +101,7 @@ class _PinScreenState extends ConsumerState<PinScreen> with SingleTickerProvider
                 setState(() {
                   _controller.value = 0;
                 });
-                // TODO - check logic here
+                // Put the wallet into a cooldown and move to the lockout screen.
                 pinLockout.updateLockDate().then((_) {
                   if (!mounted) return;
                   appRouter.lockoutkWithTransition(context);

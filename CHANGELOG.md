@@ -8,12 +8,18 @@ versions follow [Semantic Versioning](https://semver.org/).
 
 ### Added
 
-- Security workflow: CodeQL analysis, gitleaks secret scanning over the full git
-  history, and dependency review on pull requests.
+- Security workflow: gitleaks secret scanning over the full git history plus
+  OSV-Scanner over `pubspec.lock` (CodeQL and dependency-review cannot read the
+  pub ecosystem, so neither is used).
 - `CODEOWNERS` routing review requests for crypto, storage, auth and CI paths.
-- Tests for `PinLockout` (lockout escalation, deadline parsing) and for the
-  Gemini API-key handling (`test/pin_lockout_test.dart`,
-  `test/gemini_service_test.dart`, `test/kaspa_utils_test.dart`).
+- Tests for `TxBuilder` (fee, change, dust, input cap, explicit selection,
+  compound), `PinLockout`, Gemini API-key handling, uint64 amount encoding, and
+  real widget tests for `AddressOneLineText` replacing the empty placeholder.
+
+### Security
+
+- Repository security features enabled: Dependabot alerts and security updates,
+  secret scanning push protection, non-provider pattern scanning.
 
 ### Fixed
 
