@@ -44,6 +44,5 @@ sealed class Amount with _$Amount {
   String get symbolLabel => tokenInfo.symbolLabel;
 
   @override
-  String toString() =>
-      value.toStringAsFixed(min(tokenInfo.decimals, value.scale));
+  String toString() => value.toStringAsFixed(min(tokenInfo.decimals, value.scale));
 }

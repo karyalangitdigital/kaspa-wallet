@@ -39,7 +39,8 @@ String sign(String privateKey, String message, String aux) {
 
   var t = d ^ bigFromBytes(taggedHash("BIP0340/aux", baux));
 
-  BigInt k0 = bigFromBytes(
+  BigInt k0 =
+      bigFromBytes(
         taggedHash(
           "BIP0340/nonce",
           bigToBytes(t) + bigToBytes(P.x!.toBigInteger()!) + bmessage,
@@ -116,7 +117,7 @@ bool verify(String? publicKey, String message, String signature) {
 
   // and we them in these checks which I don't understand
   if ((Rx.sign == 0 && Ry!.sign == 0) ||
-      (Ry! % BigInt.two != BigInt.zero /* is odd */) ||
+      (Ry! % BigInt.two != BigInt.zero /* is odd */ ) ||
       (Rx != bigFromBytes(r))) {
     return false;
   }

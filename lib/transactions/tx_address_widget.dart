@@ -18,16 +18,18 @@ class TxAddressWidget extends ConsumerWidget {
     final data = address.substring(index);
 
     return RichText(
-      text: TextSpan(children: [
-        TextSpan(
-          text: prefix,
-          style: styles.textStyleCurrencyAlt.copyWith(color: theme.primary60),
-        ),
-        TextSpan(
-          text: data,
-          style: styles.textStyleCurrencyAlt,
-        ),
-      ]),
+      text: TextSpan(
+        children: [
+          TextSpan(
+            text: prefix,
+            style: styles.textStyleCurrencyAlt.copyWith(color: theme.primary60),
+          ),
+          TextSpan(
+            text: data,
+            style: styles.textStyleCurrencyAlt,
+          ),
+        ],
+      ),
       maxLines: 1,
       overflow: .ellipsis,
     );

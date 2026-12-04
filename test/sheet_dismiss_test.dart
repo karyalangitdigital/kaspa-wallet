@@ -51,12 +51,14 @@ void main() {
     await tester.pumpAndSettle();
 
     expect(popInvocations, [false], reason: 'pop should have been vetoed');
-    expect(find.text('sheet-content'), findsOneWidget,
-        reason: 'route should still be present');
+    expect(find.text('sheet-content'), findsOneWidget, reason: 'route should still be present');
 
     final settledRect = tester.getRect(find.byType(BottomSheet));
-    expect(settledRect.top, moreOrLessEquals(restRect.top, epsilon: 1),
-        reason: 'sheet should have animated back to its resting position');
+    expect(
+      settledRect.top,
+      moreOrLessEquals(restRect.top, epsilon: 1),
+      reason: 'sheet should have animated back to its resting position',
+    );
   });
 
   testWidgets('drag-dismiss pops the sheet when allowed', (tester) async {

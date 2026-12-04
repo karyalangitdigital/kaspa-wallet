@@ -72,11 +72,13 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
       langName = language.language.descriptiveName;
     } catch (_) {}
 
-    ref.read(aiChatProvider.notifier).sendMessage(
-      text,
-      languageCode: langCode,
-      languageName: langName,
-    );
+    ref
+        .read(aiChatProvider.notifier)
+        .sendMessage(
+          text,
+          languageCode: langCode,
+          languageName: langName,
+        );
     _scrollToBottom(force: true);
   }
 
@@ -172,139 +174,140 @@ class _AiChatSheetState extends ConsumerState<AiChatSheet> {
             ),
             const SizedBox(height: 4),
 
-          // Quick Suggestion Chips
-          SizedBox(
-            height: 44,
-            child: ListView.separated(
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
-              scrollDirection: Axis.horizontal,
-              itemCount: KaspaKnowledgeBase.getQuickSuggestions(localeStr).length,
-              separatorBuilder: (_, _) => const SizedBox(width: 8),
-              itemBuilder: (context, index) {
-                final suggestions = KaspaKnowledgeBase.getQuickSuggestions(localeStr);
-                final suggestion = suggestions[index];
-                return ActionChip(
-                  label: Text(
-                    suggestion,
-                    style: styles.textStyleParagraphSmall.copyWith(
-                      fontSize: 12.0,
-                      color: theme.primary,
-                    ),
-                  ),
-                  backgroundColor: theme.backgroundDarkest,
-                  side: BorderSide(color: theme.primary30, width: 0.8),
-                  shape: RoundedRectangleBorder(
-                    borderRadius: BorderRadius.circular(16),
-                  ),
-                  onPressed: () => _sendMessage(suggestion),
-                );
-              },
-            ),
-          ),
-
-          // Message List
-          Expanded(
-            child: ListView.builder(
-              controller: _scrollController,
-              reverse: true,
-              keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
-              padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
-              itemCount: chatState.messages.length + (chatState.isThinking ? 1 : 0),
-              itemBuilder: (context, index) {
-                final hasThinking = chatState.isThinking;
-                if (hasThinking && index == 0) {
-                  return _buildLoadingBubble(theme, styles);
-                }
-                final messageIndex = hasThinking
-                    ? chatState.messages.length - index
-                    : chatState.messages.length - 1 - index;
-                if (messageIndex < 0 || messageIndex >= chatState.messages.length) {
-                  return const SizedBox.shrink();
-                }
-                final message = chatState.messages[messageIndex];
-                final isLast = messageIndex == chatState.messages.length - 1;
-                final isGeneratingThis = isLast && (chatState.isGenerating || chatState.isThinking);
-                return _buildMessageBubble(
-                  message,
-                  theme,
-                  styles,
-                  isGenerating: isGeneratingThis,
-                  localeStr: localeStr,
-                );
-              },
-            ),
-          ),
-
-          // Input Bar
-          Container(
-            padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
-            decoration: BoxDecoration(
-              color: theme.backgroundDark,
-            ),
-            child: Container(
-              decoration: BoxDecoration(
-                color: theme.backgroundDarkest,
-                borderRadius: BorderRadius.circular(24),
-                border: Border.all(color: theme.text15, width: 0.5),
-              ),
-              padding: const EdgeInsets.only(left: 16, right: 6, top: 4, bottom: 4),
-              child: Row(
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  Expanded(
-                    child: TextField(
-                      controller: _textController,
-                      focusNode: _focusNode,
-                      style: styles.textStyleParagraph,
-                      maxLines: 4,
-                      minLines: 1,
-                      textInputAction: TextInputAction.send,
-                      onSubmitted: (_) => _sendMessage(),
-                      decoration: InputDecoration(
-                        hintText: KaspaKnowledgeBase.getInputHint(localeStr),
-                        hintStyle: styles.textStyleParagraphSmall.copyWith(
-                          color: theme.text30,
-                        ),
-                        border: InputBorder.none,
-                        isDense: true,
-                        contentPadding: const EdgeInsets.symmetric(vertical: 8),
-                      ),
-                    ),
-                  ),
-                  const SizedBox(width: 6),
-                  GestureDetector(
-                    onTap: chatState.isGenerating
-                        ? () => ref.read(aiChatProvider.notifier).stopGeneration()
-                        : () => _sendMessage(),
-                    child: Container(
-                      width: 36,
-                      height: 36,
-                      decoration: BoxDecoration(
+            // Quick Suggestion Chips
+            SizedBox(
+              height: 44,
+              child: ListView.separated(
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 6),
+                scrollDirection: Axis.horizontal,
+                itemCount: KaspaKnowledgeBase.getQuickSuggestions(localeStr).length,
+                separatorBuilder: (_, _) => const SizedBox(width: 8),
+                itemBuilder: (context, index) {
+                  final suggestions = KaspaKnowledgeBase.getQuickSuggestions(localeStr);
+                  final suggestion = suggestions[index];
+                  return ActionChip(
+                    label: Text(
+                      suggestion,
+                      style: styles.textStyleParagraphSmall.copyWith(
+                        fontSize: 12.0,
                         color: theme.primary,
-                        shape: BoxShape.circle,
-                      ),
-                      child: Center(
-                        child: chatState.isGenerating
-                            ? AppStopIcon(
-                                size: 18,
-                                color: theme.backgroundDark,
-                              )
-                            : AppSendIcon(
-                                size: 18,
-                                color: theme.backgroundDark,
-                              ),
                       ),
                     ),
-                  ),
-                ],
+                    backgroundColor: theme.backgroundDarkest,
+                    side: BorderSide(color: theme.primary30, width: 0.8),
+                    shape: RoundedRectangleBorder(
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    onPressed: () => _sendMessage(suggestion),
+                  );
+                },
               ),
             ),
-          ),
-        ],
+
+            // Message List
+            Expanded(
+              child: ListView.builder(
+                controller: _scrollController,
+                reverse: true,
+                keyboardDismissBehavior: ScrollViewKeyboardDismissBehavior.onDrag,
+                padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                itemCount: chatState.messages.length + (chatState.isThinking ? 1 : 0),
+                itemBuilder: (context, index) {
+                  final hasThinking = chatState.isThinking;
+                  if (hasThinking && index == 0) {
+                    return _buildLoadingBubble(theme, styles);
+                  }
+                  final messageIndex = hasThinking
+                      ? chatState.messages.length - index
+                      : chatState.messages.length - 1 - index;
+                  if (messageIndex < 0 || messageIndex >= chatState.messages.length) {
+                    return const SizedBox.shrink();
+                  }
+                  final message = chatState.messages[messageIndex];
+                  final isLast = messageIndex == chatState.messages.length - 1;
+                  final isGeneratingThis =
+                      isLast && (chatState.isGenerating || chatState.isThinking);
+                  return _buildMessageBubble(
+                    message,
+                    theme,
+                    styles,
+                    isGenerating: isGeneratingThis,
+                    localeStr: localeStr,
+                  );
+                },
+              ),
+            ),
+
+            // Input Bar
+            Container(
+              padding: const EdgeInsets.symmetric(horizontal: 14, vertical: 8),
+              decoration: BoxDecoration(
+                color: theme.backgroundDark,
+              ),
+              child: Container(
+                decoration: BoxDecoration(
+                  color: theme.backgroundDarkest,
+                  borderRadius: BorderRadius.circular(24),
+                  border: Border.all(color: theme.text15, width: 0.5),
+                ),
+                padding: const EdgeInsets.only(left: 16, right: 6, top: 4, bottom: 4),
+                child: Row(
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    Expanded(
+                      child: TextField(
+                        controller: _textController,
+                        focusNode: _focusNode,
+                        style: styles.textStyleParagraph,
+                        maxLines: 4,
+                        minLines: 1,
+                        textInputAction: TextInputAction.send,
+                        onSubmitted: (_) => _sendMessage(),
+                        decoration: InputDecoration(
+                          hintText: KaspaKnowledgeBase.getInputHint(localeStr),
+                          hintStyle: styles.textStyleParagraphSmall.copyWith(
+                            color: theme.text30,
+                          ),
+                          border: InputBorder.none,
+                          isDense: true,
+                          contentPadding: const EdgeInsets.symmetric(vertical: 8),
+                        ),
+                      ),
+                    ),
+                    const SizedBox(width: 6),
+                    GestureDetector(
+                      onTap: chatState.isGenerating
+                          ? () => ref.read(aiChatProvider.notifier).stopGeneration()
+                          : () => _sendMessage(),
+                      child: Container(
+                        width: 36,
+                        height: 36,
+                        decoration: BoxDecoration(
+                          color: theme.primary,
+                          shape: BoxShape.circle,
+                        ),
+                        child: Center(
+                          child: chatState.isGenerating
+                              ? AppStopIcon(
+                                  size: 18,
+                                  color: theme.backgroundDark,
+                                )
+                              : AppSendIcon(
+                                  size: 18,
+                                  color: theme.backgroundDark,
+                                ),
+                        ),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
-    ),
-  );
-}
+    );
+  }
 
   Widget _buildLoadingBubble(dynamic theme, dynamic styles) {
     return Padding(
@@ -518,8 +521,7 @@ class AiTypingDots extends StatefulWidget {
   State<AiTypingDots> createState() => _AiTypingDotsState();
 }
 
-class _AiTypingDotsState extends State<AiTypingDots>
-    with SingleTickerProviderStateMixin {
+class _AiTypingDotsState extends State<AiTypingDots> with SingleTickerProviderStateMixin {
   late final AnimationController _controller;
 
   @override
@@ -591,4 +593,3 @@ class _AiTypingDotsState extends State<AiTypingDots>
     );
   }
 }
-

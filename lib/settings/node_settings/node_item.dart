@@ -134,11 +134,10 @@ class NodeItem extends ConsumerWidget {
                                       return daa.maybeWhen(
                                         data: (value) => Text(
                                           value.toString(),
-                                          style: styles.textStyleAddressText60
-                                              .copyWith(
-                                                fontSize: AppFontSizes.smallest,
-                                                height: 1.2,
-                                              ),
+                                          style: styles.textStyleAddressText60.copyWith(
+                                            fontSize: AppFontSizes.smallest,
+                                            height: 1.2,
+                                          ),
                                         ),
                                         orElse: () => const SizedBox(),
                                       );

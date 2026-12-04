@@ -62,19 +62,17 @@ _BoxInfoByNetwork _$BoxInfoByNetworkFromJson(Map json) => _BoxInfoByNetwork(
   simnet: BoxInfo.fromJson(Map<String, dynamic>.from(json['simnet'] as Map)),
 );
 
-Map<String, dynamic> _$BoxInfoByNetworkToJson(_BoxInfoByNetwork instance) =>
-    <String, dynamic>{
-      'mainnet': instance.mainnet.toJson(),
-      'testnet': instance.testnet.toJson(),
-      'devnet': instance.devnet.toJson(),
-      'simnet': instance.simnet.toJson(),
-    };
+Map<String, dynamic> _$BoxInfoByNetworkToJson(_BoxInfoByNetwork instance) => <String, dynamic>{
+  'mainnet': instance.mainnet.toJson(),
+  'testnet': instance.testnet.toJson(),
+  'devnet': instance.devnet.toJson(),
+  'simnet': instance.simnet.toJson(),
+};
 
-_WalletKindLocalHdSchnorr _$WalletKindLocalHdSchnorrFromJson(Map json) =>
-    _WalletKindLocalHdSchnorr(
-      viewOnly: json['viewOnly'] as bool? ?? false,
-      $type: json['runtimeType'] as String?,
-    );
+_WalletKindLocalHdSchnorr _$WalletKindLocalHdSchnorrFromJson(Map json) => _WalletKindLocalHdSchnorr(
+  viewOnly: json['viewOnly'] as bool? ?? false,
+  $type: json['runtimeType'] as String?,
+);
 
 Map<String, dynamic> _$WalletKindLocalHdSchnorrToJson(
   _WalletKindLocalHdSchnorr instance,
@@ -83,11 +81,10 @@ Map<String, dynamic> _$WalletKindLocalHdSchnorrToJson(
   'runtimeType': instance.$type,
 };
 
-_WalletKindLocalHdEcdsa _$WalletKindLocalHdEcdsaFromJson(Map json) =>
-    _WalletKindLocalHdEcdsa(
-      viewOnly: json['viewOnly'] as bool? ?? false,
-      $type: json['runtimeType'] as String?,
-    );
+_WalletKindLocalHdEcdsa _$WalletKindLocalHdEcdsaFromJson(Map json) => _WalletKindLocalHdEcdsa(
+  viewOnly: json['viewOnly'] as bool? ?? false,
+  $type: json['runtimeType'] as String?,
+);
 
 Map<String, dynamic> _$WalletKindLocalHdEcdsaToJson(
   _WalletKindLocalHdEcdsa instance,
@@ -96,11 +93,10 @@ Map<String, dynamic> _$WalletKindLocalHdEcdsaToJson(
   'runtimeType': instance.$type,
 };
 
-_WalletKindLocalHdLegacy _$WalletKindLocalHdLegacyFromJson(Map json) =>
-    _WalletKindLocalHdLegacy(
-      mainPubKey: json['mainPubKey'] as String,
-      $type: json['runtimeType'] as String?,
-    );
+_WalletKindLocalHdLegacy _$WalletKindLocalHdLegacyFromJson(Map json) => _WalletKindLocalHdLegacy(
+  mainPubKey: json['mainPubKey'] as String,
+  $type: json['runtimeType'] as String?,
+);
 
 Map<String, dynamic> _$WalletKindLocalHdLegacyToJson(
   _WalletKindLocalHdLegacy instance,
@@ -124,31 +120,28 @@ _WalletInfo _$WalletInfoFromJson(Map json) => _WalletInfo(
   usesBip39Passphrase: json['usesBip39Passphrase'] as bool? ?? false,
 );
 
-Map<String, dynamic> _$WalletInfoToJson(_WalletInfo instance) =>
-    <String, dynamic>{
-      'name': instance.name,
-      'kind': instance.kind.toJson(),
-      'wid': instance.wid,
-      'boxInfo': ?instance.boxInfo?.toJson(),
-      'mainnetPublicKey': instance.mainnetPublicKey,
-      'usesBip39Passphrase': instance.usesBip39Passphrase,
-    };
+Map<String, dynamic> _$WalletInfoToJson(_WalletInfo instance) => <String, dynamic>{
+  'name': instance.name,
+  'kind': instance.kind.toJson(),
+  'wid': instance.wid,
+  'boxInfo': ?instance.boxInfo?.toJson(),
+  'mainnetPublicKey': instance.mainnetPublicKey,
+  'usesBip39Passphrase': instance.usesBip39Passphrase,
+};
 
 _WalletBundle _$WalletBundleFromJson(Map json) => _WalletBundle(
   wallets: json['wallets'] == null
       ? null
       : IList<WalletInfo>.fromJson(
           json['wallets'],
-          (value) =>
-              WalletInfo.fromJson(Map<String, dynamic>.from(value as Map)),
+          (value) => WalletInfo.fromJson(Map<String, dynamic>.from(value as Map)),
         ),
   selected: json['selected'] == null
       ? null
       : WalletInfo.fromJson(Map<String, dynamic>.from(json['selected'] as Map)),
 );
 
-Map<String, dynamic> _$WalletBundleToJson(_WalletBundle instance) =>
-    <String, dynamic>{
-      'wallets': ?instance.wallets?.toJson((value) => value.toJson()),
-      'selected': ?instance.selected?.toJson(),
-    };
+Map<String, dynamic> _$WalletBundleToJson(_WalletBundle instance) => <String, dynamic>{
+  'wallets': ?instance.wallets?.toJson((value) => value.toJson()),
+  'selected': ?instance.selected?.toJson(),
+};

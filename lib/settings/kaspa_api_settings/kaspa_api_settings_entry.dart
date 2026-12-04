@@ -26,9 +26,7 @@ class KaspaApiSettingsUrlEntry extends ConsumerWidget {
     }
 
     final schemeIndex = kaspaApiUrl.indexOf('://');
-    final displayUrl = schemeIndex != -1
-        ? kaspaApiUrl.substring(schemeIndex + 3)
-        : kaspaApiUrl;
+    final displayUrl = schemeIndex != -1 ? kaspaApiUrl.substring(schemeIndex + 3) : kaspaApiUrl;
 
     return DoubleLineItem(
       heading: 'Kaspa API',

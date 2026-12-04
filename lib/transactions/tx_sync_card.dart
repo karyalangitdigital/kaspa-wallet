@@ -68,9 +68,7 @@ class TxSyncCard extends ConsumerWidget {
                     borderRadius: .circular(2),
                     child: LinearProgressIndicator(
                       minHeight: 4,
-                      value: progress.total > 0
-                          ? progress.completed / progress.total
-                          : null,
+                      value: progress.total > 0 ? progress.completed / progress.total : null,
                       backgroundColor: theme.backgroundDarkest,
                       color: theme.primary,
                     ),

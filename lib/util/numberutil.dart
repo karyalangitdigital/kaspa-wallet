@@ -119,8 +119,7 @@ class NumberUtil {
       final amount = getStringFromRaw(amountRaw, decimals, precision);
       return amount;
     } else {
-      final amount =
-          getDecimalFromRaw(amountRaw, decimals).toStringAsFixed(precision);
+      final amount = getDecimalFromRaw(amountRaw, decimals).toStringAsFixed(precision);
       return '~$amount';
     }
   }
@@ -129,8 +128,7 @@ class NumberUtil {
   /// be parsed. Expects "." to be decimal separator
   /// @param amount $1,512
   /// @returns 1.512
-  static String sanitizeNumber(String input,
-      {int maxDecimalDigits = maxDecimalDigits}) {
+  static String sanitizeNumber(String input, {int maxDecimalDigits = maxDecimalDigits}) {
     String sanitized = "";
     List<String> splitStr = input.split(".");
     if (splitStr.length > 1) {

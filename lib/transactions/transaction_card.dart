@@ -110,8 +110,9 @@ class TransactionCard extends ConsumerWidget {
                             children: [
                               TextSpan(
                                 text: formatedValue,
-                                style: styles.textStyleTransactionAmount
-                                    .copyWith(fontSize: AppFontSizes.small),
+                                style: styles.textStyleTransactionAmount.copyWith(
+                                  fontSize: AppFontSizes.small,
+                                ),
                               ),
                               TextSpan(
                                 text: ' $kasSymbol',

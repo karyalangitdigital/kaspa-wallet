@@ -17,8 +17,9 @@ void main() {
     test("test private key generation", () {
       final hdSeed = BIP32.fromSeed(
         HEX.decode(
-          "6607599b768ce88470b3b20919f9c63bff663e2f1ec3e3072d22fd9da3847784c361d5accc3b411019f5c81dd3e4ccf9fd1fddb232bfc9bfe23864e2e6ee793f",
-        ) as Uint8List,
+              "6607599b768ce88470b3b20919f9c63bff663e2f1ec3e3072d22fd9da3847784c361d5accc3b411019f5c81dd3e4ccf9fd1fddb232bfc9bfe23864e2e6ee793f",
+            )
+            as Uint8List,
         defichainTestnet,
       );
 

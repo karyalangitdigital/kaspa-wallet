@@ -24,8 +24,9 @@ BigInt bigFromBytes(List<int> bytes) {
 
 var secp256k1 = ECDomainParameters("secp256k1");
 var curveP = BigInt.parse(
-    'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFC2F',
-    radix: 16);
+  'FFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFFEFFFFFC2F',
+  radix: 16,
+);
 
 // helper methods:
 // liftX returns Y for this X

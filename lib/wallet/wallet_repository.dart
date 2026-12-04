@@ -24,16 +24,15 @@ extension WalletSettings on SettingsRepository {
   }
 
   Future<void> setWalletEntries(List<WalletInfo> entries) => box.setList(
-        _kWalletEntriesKey,
-        entries,
-        convert: (e) => e.toJson(),
-      );
+    _kWalletEntriesKey,
+    entries,
+    convert: (e) => e.toJson(),
+  );
 
   WalletInfo? getSelectedWallet() =>
       box.tryGet(_kSelectedWalletKey, typeFactory: WalletInfo.fromJson);
 
-  Future<void> setSelectedWallet(WalletInfo? wallet) =>
-      box.set(_kSelectedWalletKey, wallet);
+  Future<void> setSelectedWallet(WalletInfo? wallet) => box.set(_kSelectedWalletKey, wallet);
 }
 
 class WalletRepository {
@@ -47,19 +46,17 @@ class WalletRepository {
     required this.vault,
   });
 
-  WalletVault vaultForWallet(WalletInfo wallet) =>
-      WalletVault(wallet.wid, vault);
+  WalletVault vaultForWallet(WalletInfo wallet) => WalletVault(wallet.wid, vault);
 
   WalletBundle get walletBundle => WalletBundle(
-        wallets: settings.getWalletEntries()?.lock,
-        selected: settings.getSelectedWallet(),
-      );
+    wallets: settings.getWalletEntries()?.lock,
+    selected: settings.getSelectedWallet(),
+  );
 
   Future<void> updateWallets(IList<WalletInfo> entries) =>
       settings.setWalletEntries(entries.unlock);
 
-  Future<void> updateSelected(WalletInfo? wallet) =>
-      settings.setSelectedWallet(wallet);
+  Future<void> updateSelected(WalletInfo? wallet) => settings.setSelectedWallet(wallet);
 
   Future<void> openWalletBoxes(
     WalletInfo wallet, {
