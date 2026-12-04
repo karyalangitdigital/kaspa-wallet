@@ -184,8 +184,7 @@ void main() {
     });
     cache.api = api.service;
     await cache.addWalletTxIds([
-      for (final id in ['old-1', 'old-2'])
-        ApiTxId(transactionId: id, blockTime: 0),
+      for (final id in ['old-1', 'old-2']) ApiTxId(transactionId: id, blockTime: 0),
     ]);
     expect(cache.newestIndexedBlockTime, lessThan(2));
 

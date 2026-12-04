@@ -19,7 +19,8 @@ List<dynamic> validAll = [];
 
 void main() {
   Map<String, dynamic> fixtures = json.decode(
-      File('./test/bip32/fixtures.json').readAsStringSync(encoding: utf8));
+    File('./test/bip32/fixtures.json').readAsStringSync(encoding: utf8),
+  );
   for (var f in (fixtures['valid'] as List<dynamic>)) {
     f['master']['network'] = f['network'];
     f['master']['children'] = f['children'];
@@ -227,10 +228,7 @@ void verify(BIP32 hd, prv, f, network) {
   expect(hd.isNeutered(), !prv);
 
   if (f['children'] == null) return;
-  if (!prv &&
-      (f['children'] as List<dynamic>)
-          .map((fc) => fc['hardened'])
-          .contains(true)) return;
+  if (!prv && (f['children'] as List<dynamic>).map((fc) => fc['hardened']).contains(true)) return;
 
   for (var cf in (f['children'] as List<dynamic>)) {
     var chd = hd.derivePath(cf['path']);

@@ -32,11 +32,9 @@ class ContactsWidget extends ConsumerWidget {
     final styles = ref.watch(stylesProvider);
     final l10n = l10nOf(context);
 
-    Future<void> importContacts() =>
-        contacts_helper.importContacts(ref, context);
+    Future<void> importContacts() => contacts_helper.importContacts(ref, context);
 
-    Future<void> exportContacts() =>
-        contacts_helper.exportContacts(ref, context);
+    Future<void> exportContacts() => contacts_helper.exportContacts(ref, context);
 
     void addContact() {
       Sheets.showAppHeightNineSheet(

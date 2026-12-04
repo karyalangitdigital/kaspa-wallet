@@ -3,8 +3,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:kaspium_wallet/kaspa/kaspa.dart';
 
 void main() {
-  final address =
-      'kaspa:precqv0krj3r6uyyfa36ga7s0u9jct0v4wg8ctsfde2gkrsgwgw8jgxfzfc98';
+  final address = 'kaspa:precqv0krj3r6uyyfa36ga7s0u9jct0v4wg8ctsfde2gkrsgwgw8jgxfzfc98';
 
   test('Uri with invalid address', () {
     final uriStr = 'kaspa:invalid';
@@ -55,8 +54,7 @@ void main() {
   test('Uri with address, amount and label', () {
     final label = 'My Address';
     final amount = Amount.value(Decimal.parse('1.234'));
-    final uriStr =
-        '$address?amount=$amount&label=${Uri.encodeComponent(label)}';
+    final uriStr = '$address?amount=$amount&label=${Uri.encodeComponent(label)}';
     final uri = KaspaUri.tryParse(uriStr);
 
     expect(uri, isNot(null));
@@ -76,8 +74,7 @@ void main() {
       'label': Uri.encodeComponent(label),
       'message': Uri.encodeComponent(message),
     };
-    final uriStr =
-        '$address?${params.entries.map((e) => '${e.key}=${e.value}').join('&')}';
+    final uriStr = '$address?${params.entries.map((e) => '${e.key}=${e.value}').join('&')}';
     final uri = KaspaUri.tryParse(uriStr);
 
     expect(uri, isNot(null));

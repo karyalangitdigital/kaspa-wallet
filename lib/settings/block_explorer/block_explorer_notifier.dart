@@ -23,8 +23,7 @@ extension BlockExplorerSettingsExtension on SettingsRepository {
 class BlockExplorerNotifier extends StateNotifier<BlockExplorerSettings> {
   final SettingsRepository repository;
 
-  BlockExplorerNotifier(this.repository)
-      : super(repository.getBlockExplorerSettings());
+  BlockExplorerNotifier(this.repository) : super(repository.getBlockExplorerSettings());
 
   Future<void> updateBlockExplorer(
     BlockExplorer explorer, {

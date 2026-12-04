@@ -34,9 +34,7 @@ final _remoteSourceProvider = FutureProvider((ref) async {
 
   final data = jsonDecode(response.body);
   if (data case {'assets': {'source': List<dynamic> currencies}}) {
-    return currencies
-        .mapNotNull((e) => (e as Map<String, dynamic>)['code'] as String?)
-        .toList();
+    return currencies.mapNotNull((e) => (e as Map<String, dynamic>)['code'] as String?).toList();
   }
   return kDefaultCurrencies;
 });

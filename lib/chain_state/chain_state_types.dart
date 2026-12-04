@@ -10,8 +10,7 @@ sealed class ChainState with _$ChainState {
     required BigInt virtualSelectedParentBlueScore,
   }) = _ChainState;
 
-  factory ChainState.fromJson(Map<String, dynamic> json) =>
-      _$ChainStateFromJson(json);
+  factory ChainState.fromJson(Map<String, dynamic> json) => _$ChainStateFromJson(json);
 
   static ChainState empty = ChainState(
     virtualDaaScore: .zero,

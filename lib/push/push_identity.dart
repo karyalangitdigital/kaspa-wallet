@@ -35,8 +35,7 @@ String signPushRequest(String body, {required String privateKey}) =>
 String supportIdFor(ClientId clientId) {
   final prefix = clientId.substring(0, _kSupportIdLength);
   final groups = [
-    for (var i = 0; i < prefix.length; i += 4)
-      prefix.substring(i, min(i + 4, prefix.length)),
+    for (var i = 0; i < prefix.length; i += 4) prefix.substring(i, min(i + 4, prefix.length)),
   ];
   return groups.join('-');
 }

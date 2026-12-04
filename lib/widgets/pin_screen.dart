@@ -43,9 +43,8 @@ class PinScreen extends ConsumerStatefulWidget {
   ConsumerState<PinScreen> createState() => _PinScreenState();
 }
 
-class _PinScreenState extends ConsumerState<PinScreen>
-    with SingleTickerProviderStateMixin {
-  static const int MAX_ATTEMPTS = 5;
+class _PinScreenState extends ConsumerState<PinScreen> with SingleTickerProviderStateMixin {
+  static const int MAX_ATTEMPTS = kMaxPinAttempts;
 
   AppLocalizations get l10n => widget.l10n;
 
@@ -172,8 +171,7 @@ class _PinScreenState extends ConsumerState<PinScreen>
       late int lastFilledIndex;
       for (int i = 0; i < _dotStates.length; i++) {
         if (_dotStates[i] == AppIcons.dotfilled) {
-          if (i == _dotStates.length ||
-              _dotStates[i + 1] == AppIcons.dotemtpy) {
+          if (i == _dotStates.length || _dotStates[i + 1] == AppIcons.dotemtpy) {
             lastFilledIndex = i;
             break;
           }
@@ -241,147 +239,149 @@ class _PinScreenState extends ConsumerState<PinScreen>
 
     return Scaffold(
       resizeToAvoidBottomInset: false,
-      body: LayoutBuilder(builder: (context, constraints) {
-        final size = Size(constraints.maxWidth, constraints.maxHeight);
-        return Container(
-          constraints: .expand(),
-          child: Material(
-            color: widget.pinScreenBackgroundColor ?? theme.backgroundDark,
-            child: Column(
-              children: [
-                Container(
-                  margin: .only(top: size.height * 0.1),
-                  child: Column(
-                    children: [
-                      // Header
-                      Container(
-                        margin: .symmetric(horizontal: 40),
-                        child: AutoSizeText(
-                          _header,
-                          style: styles.textStylePinScreenHeaderColored,
-                          textAlign: .center,
-                          maxLines: 1,
-                          stepGranularity: 0.1,
-                        ),
-                      ),
-                      // Descripttion
-                      Container(
-                        margin: .symmetric(horizontal: 40, vertical: 10),
-                        child: AutoSizeText(
-                          widget.description,
-                          style: styles.textStyleParagraph,
-                          textAlign: .center,
-                          maxLines: 1,
-                          stepGranularity: 0.1,
-                        ),
-                      ),
-                      // Dots
-                      Container(
-                        margin: .directional(
-                          start: size.width * 0.25 + _animation.value,
-                          end: size.width * 0.25 - _animation.value,
-                          top: size.height * 0.02,
-                        ),
-                        child: Row(
-                          mainAxisAlignment: .spaceAround,
-                          children: [
-                            for (int i = 0; i < _pinLength; i++)
-                              Icon(
-                                _dotStates[i],
-                                color: theme.primary,
-                                size: 20,
-                              ),
-                          ],
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                Expanded(
-                  child: Container(
-                    margin: .only(
-                      left: size.width * 0.07,
-                      right: size.width * 0.07,
-                      bottom: size.height * 0.05,
-                      top: size.height * 0.05,
-                    ),
+      body: LayoutBuilder(
+        builder: (context, constraints) {
+          final size = Size(constraints.maxWidth, constraints.maxHeight);
+          return Container(
+            constraints: .expand(),
+            child: Material(
+              color: widget.pinScreenBackgroundColor ?? theme.backgroundDark,
+              child: Column(
+                children: [
+                  Container(
+                    margin: .only(top: size.height * 0.1),
                     child: Column(
-                      crossAxisAlignment: .center,
-                      mainAxisAlignment: .end,
                       children: [
+                        // Header
                         Container(
-                          margin: .only(bottom: size.height * 0.01),
-                          child: Row(
-                            mainAxisAlignment: .spaceAround,
-                            children: [
-                              PinScreenButton(text: '1', onTap: onKeyTap),
-                              PinScreenButton(text: '2', onTap: onKeyTap),
-                              PinScreenButton(text: '3', onTap: onKeyTap),
-                            ],
+                          margin: .symmetric(horizontal: 40),
+                          child: AutoSizeText(
+                            _header,
+                            style: styles.textStylePinScreenHeaderColored,
+                            textAlign: .center,
+                            maxLines: 1,
+                            stepGranularity: 0.1,
                           ),
                         ),
+                        // Descripttion
                         Container(
-                          margin: .only(bottom: size.height * 0.01),
-                          child: Row(
-                            mainAxisAlignment: .spaceAround,
-                            children: [
-                              PinScreenButton(text: '4', onTap: onKeyTap),
-                              PinScreenButton(text: '5', onTap: onKeyTap),
-                              PinScreenButton(text: '6', onTap: onKeyTap),
-                            ],
+                          margin: .symmetric(horizontal: 40, vertical: 10),
+                          child: AutoSizeText(
+                            widget.description,
+                            style: styles.textStyleParagraph,
+                            textAlign: .center,
+                            maxLines: 1,
+                            stepGranularity: 0.1,
                           ),
                         ),
+                        // Dots
                         Container(
-                          margin: .only(bottom: size.height * 0.01),
-                          child: Row(
-                            mainAxisAlignment: .spaceAround,
-                            children: [
-                              PinScreenButton(text: '7', onTap: onKeyTap),
-                              PinScreenButton(text: '8', onTap: onKeyTap),
-                              PinScreenButton(text: '9', onTap: onKeyTap),
-                            ],
+                          margin: .directional(
+                            start: size.width * 0.25 + _animation.value,
+                            end: size.width * 0.25 - _animation.value,
+                            top: size.height * 0.02,
                           ),
-                        ),
-                        Container(
-                          margin: .only(bottom: size.height * 0.009),
                           child: Row(
                             mainAxisAlignment: .spaceAround,
                             children: [
-                              SizedBox(height: buttonSize, width: buttonSize),
-                              PinScreenButton(text: '0', onTap: onKeyTap),
-                              SizedBox(
-                                height: buttonSize,
-                                width: buttonSize,
-                                child: InkResponse(
-                                  splashFactory: NoSplash.splashFactory,
-                                  highlightColor: Colors.transparent,
-                                  splashColor: Colors.transparent,
-                                  onTap: () {
-                                    ref.read(hapticUtilProvider).tap();
-                                    _backSpace();
-                                  },
-                                  child: Container(
-                                    alignment: const AlignmentDirectional(0, 0),
-                                    child: Icon(
-                                      Icons.backspace,
-                                      color: theme.primary,
-                                      size: 22,
-                                    ),
-                                  ),
+                              for (int i = 0; i < _pinLength; i++)
+                                Icon(
+                                  _dotStates[i],
+                                  color: theme.primary,
+                                  size: 20,
                                 ),
-                              ),
                             ],
                           ),
                         ),
                       ],
                     ),
                   ),
-                ),
-              ],
+                  Expanded(
+                    child: Container(
+                      margin: .only(
+                        left: size.width * 0.07,
+                        right: size.width * 0.07,
+                        bottom: size.height * 0.05,
+                        top: size.height * 0.05,
+                      ),
+                      child: Column(
+                        crossAxisAlignment: .center,
+                        mainAxisAlignment: .end,
+                        children: [
+                          Container(
+                            margin: .only(bottom: size.height * 0.01),
+                            child: Row(
+                              mainAxisAlignment: .spaceAround,
+                              children: [
+                                PinScreenButton(text: '1', onTap: onKeyTap),
+                                PinScreenButton(text: '2', onTap: onKeyTap),
+                                PinScreenButton(text: '3', onTap: onKeyTap),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            margin: .only(bottom: size.height * 0.01),
+                            child: Row(
+                              mainAxisAlignment: .spaceAround,
+                              children: [
+                                PinScreenButton(text: '4', onTap: onKeyTap),
+                                PinScreenButton(text: '5', onTap: onKeyTap),
+                                PinScreenButton(text: '6', onTap: onKeyTap),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            margin: .only(bottom: size.height * 0.01),
+                            child: Row(
+                              mainAxisAlignment: .spaceAround,
+                              children: [
+                                PinScreenButton(text: '7', onTap: onKeyTap),
+                                PinScreenButton(text: '8', onTap: onKeyTap),
+                                PinScreenButton(text: '9', onTap: onKeyTap),
+                              ],
+                            ),
+                          ),
+                          Container(
+                            margin: .only(bottom: size.height * 0.009),
+                            child: Row(
+                              mainAxisAlignment: .spaceAround,
+                              children: [
+                                SizedBox(height: buttonSize, width: buttonSize),
+                                PinScreenButton(text: '0', onTap: onKeyTap),
+                                SizedBox(
+                                  height: buttonSize,
+                                  width: buttonSize,
+                                  child: InkResponse(
+                                    splashFactory: NoSplash.splashFactory,
+                                    highlightColor: Colors.transparent,
+                                    splashColor: Colors.transparent,
+                                    onTap: () {
+                                      ref.read(hapticUtilProvider).tap();
+                                      _backSpace();
+                                    },
+                                    child: Container(
+                                      alignment: const AlignmentDirectional(0, 0),
+                                      child: Icon(
+                                        Icons.backspace,
+                                        color: theme.primary,
+                                        size: 22,
+                                      ),
+                                    ),
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ],
+              ),
             ),
-          ),
-        );
-      }),
+          );
+        },
+      ),
     );
   }
 }

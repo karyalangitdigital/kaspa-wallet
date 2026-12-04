@@ -26,20 +26,16 @@ sealed class WalletAddress with _$WalletAddress {
     @Default(true) bool used,
   }) = _WalletAddress;
 
-  static String keyForAddressAtIndex(int index, {required AddressType type}) =>
-      '$type#$index';
+  static String keyForAddressAtIndex(int index, {required AddressType type}) => '$type#$index';
 
   String get encoded => address.encoded;
   String get key => keyForAddressAtIndex(index, type: type);
 
-  factory WalletAddress.fromJson(Map<String, dynamic> json) =>
-      _$WalletAddressFromJson(json);
+  factory WalletAddress.fromJson(Map<String, dynamic> json) => _$WalletAddressFromJson(json);
 
   String getShortName() {
     List<String> splitName = name.split(' ');
-    if (splitName.length > 1 &&
-        splitName[0].isNotEmpty &&
-        splitName[1].isNotEmpty) {
+    if (splitName.length > 1 && splitName[0].isNotEmpty && splitName[1].isNotEmpty) {
       String firstChar = splitName[0].substring(0, 1);
       String secondPart = splitName[1].substring(0, 1);
       if ((int.tryParse(splitName[1]) ?? 0) >= 10) {

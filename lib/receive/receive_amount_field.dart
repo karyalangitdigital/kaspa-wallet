@@ -65,14 +65,13 @@ class ReceiveAmountField extends HookConsumerWidget {
       final notifier = ref.read(amountProvider.notifier);
       final value = switch (fiatMode) {
         true => () {
-            final price = ref.read(kaspaPriceProvider);
-            final fiatValue = fiatFormatter.tryParse(text);
-            if (price.price == .zero || fiatValue == null) {
-              return null;
-            }
-            return (fiatValue / price.price)
-                .toDecimal(scaleOnInfinitePrecision: 8);
-          }(),
+          final price = ref.read(kaspaPriceProvider);
+          final fiatValue = fiatFormatter.tryParse(text);
+          if (price.price == .zero || fiatValue == null) {
+            return null;
+          }
+          return (fiatValue / price.price).toDecimal(scaleOnInfinitePrecision: 8);
+        }(),
         false => kaspaFormatter.tryParse(text),
       };
 

@@ -14,8 +14,7 @@ class VoidClientChannel extends ClientChannel {
   VoidClientChannel() : super('');
 
   @override
-  ClientConnection createConnection() =>
-      throw Exception('Void Client: createConnection');
+  ClientConnection createConnection() => throw Exception('Void Client: createConnection');
 }
 
 class VoidClient extends GrpcClient {

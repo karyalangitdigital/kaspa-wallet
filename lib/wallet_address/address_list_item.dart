@@ -70,9 +70,7 @@ class AddressListItem extends ConsumerWidget {
                   child: Center(
                     child: AppWalletIcon(
                       size: 30,
-                      color: accounts.isAddressSelected(address)
-                          ? theme.success
-                          : theme.primary,
+                      color: accounts.isAddressSelected(address) ? theme.success : theme.primary,
                     ),
                   ),
                 ),
@@ -120,7 +118,7 @@ class AddressListItem extends ConsumerWidget {
                       Padding(
                         padding: const .directional(top: 4, start: 20),
                         child: BalanceRowWidget(address: address),
-                      )
+                      ),
                     ],
                   ),
                 ),

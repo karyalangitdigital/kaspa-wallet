@@ -26,13 +26,12 @@ class PushSettingsItem extends ConsumerWidget {
 
     final pushEnabled = ref.watch(pushEnabledProvider);
 
-    Future<bool?> showWatchedAddressesSheet() =>
-        Sheets.showAppHeightNineSheet<bool>(
-          context: context,
-          theme: ref.read(themeProvider),
-          fullHeight: true,
-          widget: const WatchedAddressesSheet(),
-        );
+    Future<bool?> showWatchedAddressesSheet() => Sheets.showAppHeightNineSheet<bool>(
+      context: context,
+      theme: ref.read(themeProvider),
+      fullHeight: true,
+      widget: const WatchedAddressesSheet(),
+    );
 
     Future<void> changePushSettings(bool enable) async {
       AppDialogs.showInProgressDialog(
@@ -48,9 +47,7 @@ class PushSettingsItem extends ConsumerWidget {
         UIUtil.showSnackbar(l10n.notificationsClaimPending);
       } catch (e) {
         UIUtil.showSnackbar(
-          enable
-              ? l10n.notificationsEnableFailed
-              : l10n.notificationsDisableFailed,
+          enable ? l10n.notificationsEnableFailed : l10n.notificationsDisableFailed,
         );
       }
       if (!context.mounted) return;
@@ -62,9 +59,7 @@ class PushSettingsItem extends ConsumerWidget {
       final auth = await authUtil.authenticate(
         context,
         enable ? l10n.notificationsEnablePin : l10n.notificationsDisablePin,
-        enable
-            ? l10n.notificationsEnableBiometrics
-            : l10n.notificationsDisableBiometrics,
+        enable ? l10n.notificationsEnableBiometrics : l10n.notificationsDisableBiometrics,
       );
 
       if (!auth) return;

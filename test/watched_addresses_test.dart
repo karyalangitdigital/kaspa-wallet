@@ -1,8 +1,7 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:kaspium_wallet/push/push_types.dart';
 
-List<String> addresses(int count) =>
-    [for (var i = count - 1; i >= 0; --i) 'address_$i'];
+List<String> addresses(int count) => [for (var i = count - 1; i >= 0; --i) 'address_$i'];
 
 void main() {
   group('WatchPreferences.watchedAddresses', () {
