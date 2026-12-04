@@ -44,8 +44,7 @@ class AddressTxSyncer extends SafeChangeNotifier {
   int _completed = 0;
   int _queued = 0;
 
-  TxSyncProgress get progress =>
-      TxSyncProgress(completed: _completed, total: _queued);
+  TxSyncProgress get progress => TxSyncProgress(completed: _completed, total: _queued);
 
   bool get isSyncing => _running;
 

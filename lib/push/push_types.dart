@@ -32,8 +32,7 @@ sealed class PushOptions with _$PushOptions {
     @Default(false) bool enabled,
   }) = _PushOptions;
 
-  factory PushOptions.fromJson(Map<String, dynamic> json) =>
-      _$PushOptionsFromJson(json);
+  factory PushOptions.fromJson(Map<String, dynamic> json) => _$PushOptionsFromJson(json);
 }
 
 const kMaxWatchedAddressesPerAccount = 100;
@@ -70,8 +69,7 @@ sealed class WatchPreferences with _$WatchPreferences {
     if (autoWatch && windowSize > 0) {
       final window = newestFirst
           .where(
-            (a) =>
-                !pinnedAddresses.contains(a) && !excludedAddresses.contains(a),
+            (a) => !pinnedAddresses.contains(a) && !excludedAddresses.contains(a),
           )
           .take(windowSize);
       watched.addAll(window);
@@ -80,8 +78,7 @@ sealed class WatchPreferences with _$WatchPreferences {
     return watched.take(kMaxWatchedAddressesPerAccount).toList()..sort();
   }
 
-  factory WatchPreferences.fromJson(Map<String, dynamic> json) =>
-      _$WatchPreferencesFromJson(json);
+  factory WatchPreferences.fromJson(Map<String, dynamic> json) => _$WatchPreferencesFromJson(json);
 }
 
 @freezed
@@ -100,8 +97,7 @@ sealed class PushSettings with _$PushSettings {
 
   bool get pushEnabled => options.enabled;
 
-  factory PushSettings.fromJson(Map<String, dynamic> json) =>
-      _$PushInfoFromJson(json);
+  factory PushSettings.fromJson(Map<String, dynamic> json) => _$PushInfoFromJson(json);
 }
 
 @freezed
@@ -117,6 +113,5 @@ sealed class PushApiData with _$PushApiData {
     String? claim,
   }) = _PushApiData;
 
-  factory PushApiData.fromJson(Map<String, dynamic> json) =>
-      _$PushApiDataFromJson(json);
+  factory PushApiData.fromJson(Map<String, dynamic> json) => _$PushApiDataFromJson(json);
 }

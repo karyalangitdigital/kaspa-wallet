@@ -5,13 +5,11 @@ import 'wallet_settings_types.dart';
 
 extension WalletSettingsExtension on SettingsRepository {
   WalletSettings getWalletSettings(String key) {
-    return box.tryGet<WalletSettings>(key,
-            typeFactory: WalletSettings.fromJson) ??
+    return box.tryGet<WalletSettings>(key, typeFactory: WalletSettings.fromJson) ??
         WalletSettings();
   }
 
-  Future<void> setWalletSettings(
-      String key, WalletSettings walletSettings) async {
+  Future<void> setWalletSettings(String key, WalletSettings walletSettings) async {
     await box.set(key, walletSettings);
   }
 }

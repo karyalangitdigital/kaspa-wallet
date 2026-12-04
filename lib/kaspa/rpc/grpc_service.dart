@@ -100,14 +100,11 @@ class GrpcService implements RpcService {
   }) async {
     final request = KaspadRequest(
       id: _generateId(),
-      getVirtualChainFromBlockV2Request:
-          GetVirtualChainFromBlockV2RequestMessage(
-            startHash: startHash,
-            dataVerbosityLevel: encodeDataVerbosity(verbosity),
-            minConfirmationCount: minConfirmationCount != null
-                ? Int64(minConfirmationCount)
-                : null,
-          ),
+      getVirtualChainFromBlockV2Request: GetVirtualChainFromBlockV2RequestMessage(
+        startHash: startHash,
+        dataVerbosityLevel: encodeDataVerbosity(verbosity),
+        minConfirmationCount: minConfirmationCount != null ? Int64(minConfirmationCount) : null,
+      ),
     );
 
     final response = await client.call(request);
@@ -171,12 +168,11 @@ class GrpcService implements RpcService {
   }) async {
     final request = KaspadRequest(
       id: _generateId(),
-      getMempoolEntriesByAddressesRequest:
-          GetMempoolEntriesByAddressesRequestMessage(
-            addresses: addresses,
-            filterTransactionPool: filterTransactionPool,
-            includeOrphanPool: includeOrphanPool,
-          ),
+      getMempoolEntriesByAddressesRequest: GetMempoolEntriesByAddressesRequestMessage(
+        addresses: addresses,
+        filterTransactionPool: filterTransactionPool,
+        includeOrphanPool: includeOrphanPool,
+      ),
     );
 
     final response = await client.call(request);
@@ -237,10 +233,9 @@ class GrpcService implements RpcService {
   ) async {
     final request = KaspadRequest(
       id: _generateId(),
-      submitTransactionReplacementRequest:
-          SubmitTransactionReplacementRequestMessage(
-            transaction: encodeTransaction(transaction),
-          ),
+      submitTransactionReplacementRequest: SubmitTransactionReplacementRequestMessage(
+        transaction: encodeTransaction(transaction),
+      ),
     );
 
     final response = await client.call(request);
@@ -333,10 +328,9 @@ class GrpcService implements RpcService {
   Stream<BigInt> notifyVirtualDaaScoreChanged() {
     final request = KaspadRequest(
       id: _generateId(),
-      notifyVirtualDaaScoreChangedRequest:
-          NotifyVirtualDaaScoreChangedRequestMessage(
-            command: .NOTIFY_START,
-          ),
+      notifyVirtualDaaScoreChangedRequest: NotifyVirtualDaaScoreChangedRequestMessage(
+        command: .NOTIFY_START,
+      ),
     );
 
     return client.subscribe(request).notifications.map((event) {
@@ -349,10 +343,9 @@ class GrpcService implements RpcService {
   Future<void> stopNotifyingVirtualDaaScoreChanged() async {
     final request = KaspadRequest(
       id: _generateId(),
-      notifyVirtualDaaScoreChangedRequest:
-          NotifyVirtualDaaScoreChangedRequestMessage(
-            command: .NOTIFY_STOP,
-          ),
+      notifyVirtualDaaScoreChangedRequest: NotifyVirtualDaaScoreChangedRequestMessage(
+        command: .NOTIFY_STOP,
+      ),
     );
 
     final response = await client.call(request);
@@ -368,10 +361,9 @@ class GrpcService implements RpcService {
   Stream<BigInt> notifySinkBlueScoreChanged() {
     final request = KaspadRequest(
       id: _generateId(),
-      notifySinkBlueScoreChangedRequest:
-          NotifySinkBlueScoreChangedRequestMessage(
-            command: .NOTIFY_START,
-          ),
+      notifySinkBlueScoreChangedRequest: NotifySinkBlueScoreChangedRequestMessage(
+        command: .NOTIFY_START,
+      ),
     );
 
     return client.subscribe(request).notifications.map((event) {
@@ -384,10 +376,9 @@ class GrpcService implements RpcService {
   Future<void> stopNotifyingSinkBlueScoreChanged() async {
     final request = KaspadRequest(
       id: _generateId(),
-      notifySinkBlueScoreChangedRequest:
-          NotifySinkBlueScoreChangedRequestMessage(
-            command: .NOTIFY_STOP,
-          ),
+      notifySinkBlueScoreChangedRequest: NotifySinkBlueScoreChangedRequestMessage(
+        command: .NOTIFY_STOP,
+      ),
     );
 
     final response = await client.call(request);

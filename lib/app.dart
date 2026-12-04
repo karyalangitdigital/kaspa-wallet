@@ -121,8 +121,7 @@ class App extends HookConsumerWidget {
                       surface: theme.backgroundDark,
                     ),
                   ),
-                  localizationsDelegates:
-                      AppLocalizations.localizationsDelegates,
+                  localizationsDelegates: AppLocalizations.localizationsDelegates,
                   supportedLocales: AppLocalizations.supportedLocales,
                   locale: language.getLocale(),
                   initialRoute: appRouter.initialRoute,

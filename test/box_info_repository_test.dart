@@ -11,8 +11,7 @@ import 'package:kaspium_wallet/wallet/wallet_types.dart';
 const kWid = 'test-wallet';
 const kNetworkId = 'mainnet';
 
-BoxKeys _keys(String name) =>
-    BoxKeys(boxKey: '$name-box', encryptionKey: '$name-key');
+BoxKeys _keys(String name) => BoxKeys(boxKey: '$name-box', encryptionKey: '$name-key');
 
 BoxInfo _legacyBoxInfo() => BoxInfo(
   address: _keys('address'),
@@ -73,10 +72,13 @@ void main() {
     test('backfills txSync on a legacy bundle without touching other keys', () {
       final legacy = _legacyBoxInfo();
       final settings = SettingsRepository(GenericBox(box));
-      settings.setBoxInfoBundle(kWid, BoxInfoBundle(
-        byNetworkId: {kNetworkId: legacy},
-        wasMigrated: true,
-      ));
+      settings.setBoxInfoBundle(
+        kWid,
+        BoxInfoBundle(
+          byNetworkId: {kNetworkId: legacy},
+          wasMigrated: true,
+        ),
+      );
 
       final boxInfo = repository.getBoxInfo(kWid, kNetworkId);
 
@@ -90,15 +92,16 @@ void main() {
 
     test('persists the backfilled keys', () {
       final settings = SettingsRepository(GenericBox(box));
-      settings.setBoxInfoBundle(kWid, BoxInfoBundle(
-        byNetworkId: {kNetworkId: _legacyBoxInfo()},
-        wasMigrated: true,
-      ));
+      settings.setBoxInfoBundle(
+        kWid,
+        BoxInfoBundle(
+          byNetworkId: {kNetworkId: _legacyBoxInfo()},
+          wasMigrated: true,
+        ),
+      );
 
       final generated = repository.getBoxInfo(kWid, kNetworkId);
-      final stored = repository
-          .getBoxInfoBundle(kWid)
-          .byNetworkId[kNetworkId];
+      final stored = repository.getBoxInfoBundle(kWid).byNetworkId[kNetworkId];
 
       expect(stored?.txSync, generated.txSync);
     });
@@ -117,9 +120,9 @@ void main() {
 
       await box.close();
       final reopened = await Hive.openBox('settings');
-      final stored = BoxInfoRepository(SettingsRepository(GenericBox(reopened)))
-          .getBoxInfoBundle(kWid)
-          .byNetworkId[kNetworkId];
+      final stored = BoxInfoRepository(
+        SettingsRepository(GenericBox(reopened)),
+      ).getBoxInfoBundle(kWid).byNetworkId[kNetworkId];
 
       expect(stored, boxInfo);
       box = reopened;

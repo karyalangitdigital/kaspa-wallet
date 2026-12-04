@@ -35,8 +35,7 @@ class AddressThreeLineText extends ConsumerWidget {
     final addressPartFour = address.substring(secondLineIndex, checksumIndex);
     final addressPartFive = address.substring(checksumIndex);
 
-    final mapping = <AddressTextType,
-        (TextStyle, TextStyle, TextStyle, TextStyle, TextStyle)>{
+    final mapping = <AddressTextType, (TextStyle, TextStyle, TextStyle, TextStyle, TextStyle)>{
       AddressTextType.PRIMARY60: (
         styles.textStyleAddressPrimary60,
         styles.textStyleAddressText60,
@@ -56,14 +55,14 @@ class AddressThreeLineText extends ConsumerWidget {
         styles.textStyleAddressText90,
         styles.textStyleAddressText90,
         styles.textStyleAddressText90,
-        styles.textStyleAddressSuccess
+        styles.textStyleAddressSuccess,
       ),
       AddressTextType.SUCCESS_FULL: (
         styles.textStyleAddressSuccess,
         styles.textStyleAddressSuccess,
         styles.textStyleAddressSuccess,
         styles.textStyleAddressSuccess,
-        styles.textStyleAddressSuccess
+        styles.textStyleAddressSuccess,
       ),
     };
 
@@ -111,7 +110,7 @@ class AddressThreeLineText extends ConsumerWidget {
               ),
             ],
           ),
-        )
+        ),
       ],
     );
   }

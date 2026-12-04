@@ -1,21 +1,20 @@
 import '../types.dart';
 import 'wallet.dart';
 
-typedef LegacyPubKeyCallback = Future<Uint8List> Function({
-  required int typeIndex,
-  required int index,
-});
+typedef LegacyPubKeyCallback =
+    Future<Uint8List> Function({
+      required int typeIndex,
+      required int index,
+    });
 
 abstract class HdAddressGenerator {
   Address get mainAddress;
   AddressPrefix get addressPrefix => mainAddress.prefix;
 
   const HdAddressGenerator();
-  Future<Address> receiveAddressAtIndex(int index) =>
-      addressAtIndex(typeIndex: 0, index: index);
+  Future<Address> receiveAddressAtIndex(int index) => addressAtIndex(typeIndex: 0, index: index);
 
-  Future<Address> changeAddressAtIndex(int index) =>
-      addressAtIndex(typeIndex: 1, index: index);
+  Future<Address> changeAddressAtIndex(int index) => addressAtIndex(typeIndex: 1, index: index);
 
   Future<Address> addressAtIndex({
     required int typeIndex,

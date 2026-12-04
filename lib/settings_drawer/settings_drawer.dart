@@ -33,8 +33,7 @@ class SettingsSheet extends ConsumerStatefulWidget {
   ConsumerState<SettingsSheet> createState() => _SettingsSheetState();
 }
 
-class _SettingsSheetState extends ConsumerState<SettingsSheet>
-    with TickerProviderStateMixin {
+class _SettingsSheetState extends ConsumerState<SettingsSheet> with TickerProviderStateMixin {
   late final AnimationController _contactsController;
   late final Animation<Offset> _contactsOffsetFloat;
 

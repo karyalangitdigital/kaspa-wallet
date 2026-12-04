@@ -57,9 +57,9 @@ final balanceNotifierProvider = ChangeNotifierProvider.autoDispose((ref) {
 
   ref.listen(utxosChangedDebouncedProvider, (_, next) async {
     if (next.asData?.value case final message?) {
-      final addresses = Set.of(message.removed
-          .followedBy(message.added)
-          .map((utxo) => utxo.address));
+      final addresses = Set.of(
+        message.removed.followedBy(message.added).map((utxo) => utxo.address),
+      );
       await notifier.refresh(addresses);
     }
   });
@@ -85,14 +85,15 @@ final totalBalanceProvider = Provider.autoDispose((ref) {
   return totalBalance;
 });
 
-final balanceForAddressProvider =
-    Provider.family.autoDispose<Amount, String>((ref, address) {
+final balanceForAddressProvider = Provider.family.autoDispose<Amount, String>((ref, address) {
   final notifier = ref.watch(balanceNotifierProvider);
   return notifier.balanceForAddress(address);
 });
 
-final formatedBalanceForAddressProvider =
-    Provider.family.autoDispose<String, String>((ref, address) {
+final formatedBalanceForAddressProvider = Provider.family.autoDispose<String, String>((
+  ref,
+  address,
+) {
   final balance = ref.watch(balanceForAddressProvider(address));
   return NumberUtil.formatedAmount(balance);
 });
@@ -143,16 +144,14 @@ final formatedKaspaPriceProvider = Provider.autoDispose((ref) {
   return '$priceStr / $symbol';
 });
 
-final fiatValueForAddressProvider =
-    Provider.autoDispose.family<Decimal, String>((ref, address) {
+final fiatValueForAddressProvider = Provider.autoDispose.family<Decimal, String>((ref, address) {
   final price = ref.watch(kaspaPriceProvider);
   final balance = ref.watch(balanceForAddressProvider(address));
 
   return balance.value * price.price;
 });
 
-final formatedFiatForAddressProvider =
-    Provider.autoDispose.family<String, String>((ref, address) {
+final formatedFiatForAddressProvider = Provider.autoDispose.family<String, String>((ref, address) {
   final balance = ref.watch(fiatValueForAddressProvider(address));
   final currency = ref.watch(currencyProvider);
 
@@ -162,8 +161,7 @@ final formatedFiatForAddressProvider =
   return formatter.format(balance);
 });
 
-final formatedFiatForAmountProvider =
-    Provider.autoDispose.family<String, Amount>((ref, value) {
+final formatedFiatForAmountProvider = Provider.autoDispose.family<String, Amount>((ref, value) {
   final price = ref.watch(kaspaPriceProvider);
   final currency = ref.watch(currencyProvider);
 
@@ -174,8 +172,7 @@ final formatedFiatForAmountProvider =
   return formatter.format(fiatValue);
 });
 
-final fiatForAmountProvider =
-    Provider.autoDispose.family<String, Amount>((ref, value) {
+final fiatForAmountProvider = Provider.autoDispose.family<String, Amount>((ref, value) {
   final price = ref.watch(kaspaPriceProvider);
   final currency = ref.watch(currencyProvider);
 
@@ -185,10 +182,7 @@ final fiatForAmountProvider =
   }
   final format = currency.numberFormat();
   final formatter = DecimalFormatter(format);
-  return formatter
-      .format(fiatValue)
-      .replaceAll(format.currencySymbol, '')
-      .trim();
+  return formatter.format(fiatValue).replaceAll(format.currencySymbol, '').trim();
 });
 
 final kaspaFormatterProvider = Provider((ref) {

@@ -114,8 +114,7 @@ class LanguageSetting implements SettingSelectionItem {
     if (localeStr == 'default') {
       return null;
     } else if (localeStr == 'zh-Hans' || localeStr == 'zh-Hant') {
-      return Locale.fromSubtags(
-          languageCode: 'zh', scriptCode: localeStr.split('-')[1]);
+      return Locale.fromSubtags(languageCode: 'zh', scriptCode: localeStr.split('-')[1]);
     }
     return Locale(localeStr);
   }

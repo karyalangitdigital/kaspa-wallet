@@ -5,6 +5,15 @@ import 'package:shared_preferences/shared_preferences.dart';
 import 'ai_chat_message.dart';
 import 'kaspa_knowledge_base.dart';
 
+/// Raised when the assistant cannot run, with a message meant for the user.
+class GeminiException implements Exception {
+  final String message;
+  const GeminiException(this.message);
+
+  @override
+  String toString() => message;
+}
+
 class GeminiService {
   static const String _prefApiKey = 'kaspa_gemini_api_key';
   static const String _prefModel = 'kaspa_gemini_model';
@@ -32,6 +41,23 @@ class GeminiService {
       return customKey.trim();
     }
     return _defaultApiKey;
+  }
+
+  /// True when the user has supplied their own API key. Without one the
+  /// assistant cannot reach Gemini, so callers should ask for a key instead of
+  /// surfacing a generic network error.
+  bool get hasApiKey => apiKey.trim().isNotEmpty;
+
+  /// Returns the configured key, or throws a message the UI can show as-is.
+  String requireApiKey() {
+    final key = apiKey.trim();
+    if (key.isEmpty) {
+      throw const GeminiException(
+        'Kaspa Assistant belum aktif. Buka pengaturan asisten dan masukkan '
+        'API key Gemini Anda sendiri.',
+      );
+    }
+    return key;
   }
 
   String get selectedModel {
@@ -66,7 +92,7 @@ class GeminiService {
     required List<AiChatMessage> history,
     String? systemInstructionText,
   }) async {
-    final key = apiKey;
+    final key = requireApiKey();
     final primaryModel = selectedModel;
 
     // List of models to try in sequence if one is unavailable
@@ -99,9 +125,7 @@ class GeminiService {
     contents.add(systemAck);
 
     // Add recent conversation history (up to last 10 messages)
-    final recentHistory = history.length > 10
-        ? history.sublist(history.length - 10)
-        : history;
+    final recentHistory = history.length > 10 ? history.sublist(history.length - 10) : history;
 
     for (final msg in recentHistory) {
       if (msg.isError) continue;
@@ -157,11 +181,13 @@ class GeminiService {
       );
 
       try {
-        final response = await http.post(
-          url,
-          headers: {'Content-Type': 'application/json'},
-          body: jsonEncode(requestBody),
-        ).timeout(const Duration(seconds: 30));
+        final response = await http
+            .post(
+              url,
+              headers: {'Content-Type': 'application/json'},
+              body: jsonEncode(requestBody),
+            )
+            .timeout(const Duration(seconds: 30));
 
         if (response.statusCode == 200) {
           final data = jsonDecode(response.body) as Map<String, dynamic>;
@@ -195,7 +221,7 @@ class GeminiService {
     required List<AiChatMessage> history,
     String? systemInstructionText,
   }) async* {
-    final key = apiKey;
+    final key = requireApiKey();
     final primaryModel = selectedModel;
 
     final modelsToTry = <String>[
@@ -226,9 +252,7 @@ class GeminiService {
     contents.add(systemInstruction);
     contents.add(systemAck);
 
-    final recentHistory = history.length > 10
-        ? history.sublist(history.length - 10)
-        : history;
+    final recentHistory = history.length > 10 ? history.sublist(history.length - 10) : history;
 
     for (final msg in recentHistory) {
       if (msg.isError) continue;
@@ -293,9 +317,7 @@ class GeminiService {
 
         if (response.statusCode == 200) {
           bool yieldedAny = false;
-          final stream = response.stream
-              .transform(utf8.decoder)
-              .transform(const LineSplitter());
+          final stream = response.stream.transform(utf8.decoder).transform(const LineSplitter());
 
           await for (final line in stream) {
             final trimmed = line.trim();

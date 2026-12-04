@@ -8,5 +8,4 @@ part of 'wallet_settings_types.dart';
 
 _WalletSettings _$WalletSettingsFromJson(Map json) => _WalletSettings();
 
-Map<String, dynamic> _$WalletSettingsToJson(_WalletSettings instance) =>
-    <String, dynamic>{};
+Map<String, dynamic> _$WalletSettingsToJson(_WalletSettings instance) => <String, dynamic>{};

@@ -45,9 +45,7 @@ class TxBuilder {
     List<Utxo>? selectedUtxos,
   }) {
     if (selectedUtxos case final selectedUtxos? when selectedUtxos.isNotEmpty) {
-      _selectedUtxos = selectedUtxos
-          .take(kMaxInputsPerTransaction)
-          .toList(growable: false);
+      _selectedUtxos = selectedUtxos.take(kMaxInputsPerTransaction).toList(growable: false);
     } else {
       _selectedUtxos = _selectUtxos(amount: amount);
     }
@@ -56,9 +54,7 @@ class TxBuilder {
   }
 
   RawTransaction createCompoundTx() {
-    _selectedUtxos = utxos
-        .take(kMaxInputsPerTransaction)
-        .toList(growable: false);
+    _selectedUtxos = utxos.take(kMaxInputsPerTransaction).toList(growable: false);
 
     return _createCompoundTx();
   }
@@ -213,8 +209,7 @@ class TxBuilder {
       available += utxo.utxoEntry.amount;
 
       final count = selectedUtxos.length;
-      if ((available >= target && count > 1) ||
-          count == kMaxInputsPerTransaction) {
+      if ((available >= target && count > 1) || count == kMaxInputsPerTransaction) {
         break;
       }
     }
