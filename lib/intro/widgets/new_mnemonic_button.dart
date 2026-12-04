@@ -18,8 +18,7 @@ class NewMnemonicButton extends ConsumerWidget {
   Widget build(BuildContext context, WidgetRef ref) {
     final styles = ref.watch(stylesProvider);
     final l10n = l10nOf(context);
-    final text =
-        strength == 128 ? l10n.secretPhrase12Words : l10n.secretPhrase24Words;
+    final text = strength == 128 ? l10n.secretPhrase12Words : l10n.secretPhrase24Words;
 
     void generateNewMnemonic() {
       final notifier = ref.read(introDataProvider.notifier);

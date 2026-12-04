@@ -18,13 +18,11 @@ sealed class BlockExplorer with _$BlockExplorer {
     required String txUrl,
   }) = _BlockExplorer;
 
-  String urlForAddress(String address) =>
-      addressUrl.replaceFirst(kParamPattern, address);
+  String urlForAddress(String address) => addressUrl.replaceFirst(kParamPattern, address);
 
   String urlForTx(String hash) => txUrl.replaceFirst(kParamPattern, hash);
 
-  factory BlockExplorer.fromJson(Map<String, dynamic> json) =>
-      _$BlockExplorerFromJson(json);
+  factory BlockExplorer.fromJson(Map<String, dynamic> json) => _$BlockExplorerFromJson(json);
 }
 
 const kKaspaExplorerMainnet = BlockExplorer(

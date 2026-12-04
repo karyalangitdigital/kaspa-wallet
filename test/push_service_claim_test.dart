@@ -40,15 +40,16 @@ void main() {
     });
 
     return http.runWithClient(
-      () => PushService(
-        claimInbox: inbox,
-        clockOffset: MemoryClockOffsetStore(),
-        claimTimeout: const Duration(milliseconds: 200),
-      ).updateToken(
-        clientId: identity.clientId,
-        privateKey: identity.privateKey,
-        token: token,
-      ),
+      () =>
+          PushService(
+            claimInbox: inbox,
+            clockOffset: MemoryClockOffsetStore(),
+            claimTimeout: const Duration(milliseconds: 200),
+          ).updateToken(
+            clientId: identity.clientId,
+            privateKey: identity.privateKey,
+            token: token,
+          ),
       () => client,
     );
   }

@@ -57,4 +57,3 @@ class ContactListBottomGradient extends StatelessWidget {
     return const SizedBox.shrink();
   }
 }
-

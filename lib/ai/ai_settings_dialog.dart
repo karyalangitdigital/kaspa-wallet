@@ -57,8 +57,7 @@ class _AiSettingsDialogState extends ConsumerState<AiSettingsDialog> {
     try {
       localeStr = ref.watch(languageProvider).getLocaleString();
     } catch (_) {}
-    final isIndo = (localeStr ?? 'id').startsWith('id') ||
-        (localeStr ?? 'id').startsWith('ms');
+    final isIndo = (localeStr ?? 'id').startsWith('id') || (localeStr ?? 'id').startsWith('ms');
 
     Future<void> saveKey() async {
       final key = _controller.text.trim();

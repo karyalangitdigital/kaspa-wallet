@@ -22,8 +22,7 @@ class WalletBundleNotifier extends StateNotifier<WalletBundle> {
     state = state.copyWith(wallets: wallets);
   }
 
-  Future<void> selectWallet(WalletInfo wallet, String networkId) =>
-      switchWallet(wallet, networkId);
+  Future<void> selectWallet(WalletInfo wallet, String networkId) => switchWallet(wallet, networkId);
 
   Future<void> logout(String networkId) async {
     final wallet = state.selected;
@@ -85,14 +84,16 @@ class WalletBundleNotifier extends StateNotifier<WalletBundle> {
   Future<WalletInfo> setupWallet(WalletData walletData) async {
     final wallet = generateWalletInfo(walletData);
 
-    await walletData.mapOrNull(seed: (data) async {
-      final walletVault = WalletVault(wallet.wid, repository.vault);
-      await walletVault.setSeed(
-        data.seed,
-        mnemonic: data.mnemonic,
-        password: data.password,
-      );
-    });
+    await walletData.mapOrNull(
+      seed: (data) async {
+        final walletVault = WalletVault(wallet.wid, repository.vault);
+        await walletVault.setSeed(
+          data.seed,
+          mnemonic: data.mnemonic,
+          password: data.password,
+        );
+      },
+    );
 
     await addWallet(wallet);
     return wallet;

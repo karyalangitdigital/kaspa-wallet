@@ -108,8 +108,7 @@ class AddressDiscoverySheet extends HookConsumerWidget {
         scanIndexes.value = (
           receive: ScanIndexes(
             start: receiveIndexes.start,
-            scanned:
-                result.receive.scanIndexes.scanned ?? receiveIndexes.scanned,
+            scanned: result.receive.scanIndexes.scanned ?? receiveIndexes.scanned,
             last: result.receive.scanIndexes.last ?? receiveIndexes.last,
           ),
           change: ScanIndexes(
@@ -202,8 +201,7 @@ class _ChainSummary extends ConsumerWidget {
     final styles = ref.watch(stylesProvider);
     final l10n = l10nOf(context);
 
-    String indexText(int? index) =>
-        index != null && index >= 0 ? '$index' : '-';
+    String indexText(int? index) => index != null && index >= 0 ? '$index' : '-';
 
     Widget row(String label, int? index) => Padding(
       padding: const .only(top: 8),
@@ -301,9 +299,7 @@ class _ScanOutcomeView extends ConsumerWidget {
     final l10n = l10nOf(context);
 
     final found = outcome.found;
-    final foundMessage = found > 0
-        ? l10n.scanFoundAddresses(found)
-        : l10n.scanFoundNoAddresses;
+    final foundMessage = found > 0 ? l10n.scanFoundAddresses(found) : l10n.scanFoundNoAddresses;
 
     return Column(
       mainAxisSize: .min,
@@ -317,8 +313,7 @@ class _ScanOutcomeView extends ConsumerWidget {
           },
           style: styles.textStyleParagraph,
         ),
-        if (outcome.end == .stopped)
-          Text(foundMessage, style: styles.textStyleParagraph),
+        if (outcome.end == .stopped) Text(foundMessage, style: styles.textStyleParagraph),
         if (found > 0) ...[
           const SizedBox(height: 2),
           Text(

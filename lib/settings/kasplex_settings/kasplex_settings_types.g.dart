@@ -16,9 +16,8 @@ _Krc20Settings _$Krc20SettingsFromJson(Map json) => _Krc20Settings(
       const {},
 );
 
-Map<String, dynamic> _$Krc20SettingsToJson(_Krc20Settings instance) =>
-    <String, dynamic>{
-      'krc20Enabled': instance.krc20Enabled,
-      'userConfirmed': instance.userConfirmed,
-      'apiUrlByNetworkId': instance.apiUrlByNetworkId,
-    };
+Map<String, dynamic> _$Krc20SettingsToJson(_Krc20Settings instance) => <String, dynamic>{
+  'krc20Enabled': instance.krc20Enabled,
+  'userConfirmed': instance.userConfirmed,
+  'apiUrlByNetworkId': instance.apiUrlByNetworkId,
+};

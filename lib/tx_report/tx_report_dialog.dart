@@ -77,12 +77,14 @@ class DownloadTxsDialog extends HookConsumerWidget {
 
           final reportItems = txNotifier.loadedTxs.reversed
               .where((tx) => tx.apiTx.isAccepted)
-              .map((tx) => convertTx(
-                    tx,
-                    addresses: addresses,
-                    txNotes: txNotes,
-                    l10n: l10n,
-                  ));
+              .map(
+                (tx) => convertTx(
+                  tx,
+                  addresses: addresses,
+                  txNotes: txNotes,
+                  l10n: l10n,
+                ),
+              );
 
           final csvLines = reportItems
               .map<String?>((item) {
@@ -114,8 +116,7 @@ class DownloadTxsDialog extends HookConsumerWidget {
       try {
         final exportTime = DateTime.now();
         final format = DateFormat('yyyyMMdd_HHmmss');
-        final fileName =
-            "kaspium_transactions_${format.format(exportTime)}.csv";
+        final fileName = "kaspium_transactions_${format.format(exportTime)}.csv";
         final baseDiractory = await getTemporaryDirectory();
         final txFile = File('${baseDiractory.path}/$fileName');
         await txFile.writeAsString(csv.value);

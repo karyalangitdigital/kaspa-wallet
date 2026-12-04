@@ -68,11 +68,7 @@ class PushSettingsNotifier extends AutoDisposeNotifier<PushSettings> {
 
     final addresses = enabled
         ? state.watchPreferences.watchedAddresses(
-            ref
-                .read(addressNotifierProvider)
-                .receiveAddresses
-                .reversed
-                .map((a) => a.encoded),
+            ref.read(addressNotifierProvider).receiveAddresses.reversed.map((a) => a.encoded),
           )
         : <String>[];
 
@@ -85,9 +81,7 @@ class PushSettingsNotifier extends AutoDisposeNotifier<PushSettings> {
       options: options,
       addresses: addresses,
     );
-    if (result == .unknownClient &&
-        tokenSettings.published &&
-        tokenSettings.token.isNotEmpty) {
+    if (result == .unknownClient && tokenSettings.published && tokenSettings.token.isNotEmpty) {
       await repository.markEnabledUnsynced(except: state.accountId);
       await tokenNotifier.setPublished(false);
       result = await service.updateSettings(
@@ -123,10 +117,7 @@ class PushSettingsNotifier extends AutoDisposeNotifier<PushSettings> {
     required Set<String> excluded,
   }) {
     final preferences = WatchPreferences.derive(
-      addresses: ref
-          .read(addressNotifierProvider)
-          .receiveAddresses
-          .map((a) => a.encoded),
+      addresses: ref.read(addressNotifierProvider).receiveAddresses.map((a) => a.encoded),
       pinned: pinned,
       excluded: excluded,
     );

@@ -10,6 +10,5 @@ sealed class Contact with _$Contact {
     required String address,
   }) = _Contact;
 
-  factory Contact.fromJson(Map<String, dynamic> json) =>
-      _$ContactFromJson(json);
+  factory Contact.fromJson(Map<String, dynamic> json) => _$ContactFromJson(json);
 }

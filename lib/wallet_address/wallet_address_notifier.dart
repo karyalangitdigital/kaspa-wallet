@@ -7,8 +7,7 @@ import 'wallet_address.dart';
 import 'wallet_address_aware.dart';
 import 'wallet_address_manager.dart';
 
-class WalletAddressNotifier extends SafeChangeNotifier
-    implements WalletAddressAware {
+class WalletAddressNotifier extends SafeChangeNotifier implements WalletAddressAware {
   late final WalletAddressManager _receive;
   late final WalletAddressManager _change;
 
@@ -25,18 +24,14 @@ class WalletAddressNotifier extends SafeChangeNotifier
   );
 
   WalletAddress get receiveAddress =>
-      _receive.nextUnusedAddress ??
-      _receive.lastUsedAddress ??
-      defaultReceiveAddress;
+      _receive.nextUnusedAddress ?? _receive.lastUsedAddress ?? defaultReceiveAddress;
   WalletAddress get selected => receiveAddress;
 
-  WalletAddress? getReceiveAddressWithIndex(int index) =>
-      _receive.addressAtIndex(index);
-  WalletAddress? getChangeAddressWithIndex(int index) =>
-      _change.addressAtIndex(index);
+  WalletAddress? getReceiveAddressWithIndex(int index) => _receive.addressAtIndex(index);
+  WalletAddress? getChangeAddressWithIndex(int index) => _change.addressAtIndex(index);
 
-  IList<WalletAddress> get receiveAddresses => _receive.activeAddresses
-      .addAll(receiveAddress.used ? const [] : [receiveAddress]);
+  IList<WalletAddress> get receiveAddresses =>
+      _receive.activeAddresses.addAll(receiveAddress.used ? const [] : [receiveAddress]);
   IList<WalletAddress> get changeAddresses => _change.activeAddresses;
 
   int get lastUsedReceiveIndex => _receive.lastUsedIndex;
@@ -44,8 +39,7 @@ class WalletAddressNotifier extends SafeChangeNotifier
 
   @override
   IList<String> get allAddresses {
-    final addresses =
-        IList(_receive.allAddresses.followedBy(_change.allAddresses));
+    final addresses = IList(_receive.allAddresses.followedBy(_change.allAddresses));
     if (addresses.isEmpty) {
       return IList([defaultReceiveAddress.encoded]);
     }
@@ -54,10 +48,8 @@ class WalletAddressNotifier extends SafeChangeNotifier
 
   @override
   IList<String> get activeAddresses => IList(
-        _receive.activeAddresses
-            .followedBy(_change.activeAddresses)
-            .map((e) => e.encoded),
-      );
+    _receive.activeAddresses.followedBy(_change.activeAddresses).map((e) => e.encoded),
+  );
 
   Future<WalletAddress> get changeAddress async {
     final index = _change.nextUnusedIndex;
@@ -134,8 +126,7 @@ class WalletAddressNotifier extends SafeChangeNotifier
     return indexOfChangeAddress(address) != null;
   }
 
-  int? indexOfReceiveAddress(String address) =>
-      _receive.indexOfAddress(address);
+  int? indexOfReceiveAddress(String address) => _receive.indexOfAddress(address);
 
   int? indexOfChangeAddress(String address) => _change.indexOfAddress(address);
 

@@ -65,22 +65,21 @@ TxReportItem convertTx(
       .fold(BigInt.zero, sumRaw);
 
   final receiveRaw = txOutputs
-      .where(
-          (output) => addresses.containsAddress(output.scriptPublicKeyAddress))
+      .where((output) => addresses.containsAddress(output.scriptPublicKeyAddress))
       .map((output) => output.amount)
       .fold(BigInt.zero, sumRaw);
 
-  final feeRaw = txInputs.map((e) => e.amount).fold(BigInt.zero, sumRaw) -
+  final feeRaw =
+      txInputs.map((e) => e.amount).fold(BigInt.zero, sumRaw) -
       txOutputs.map((e) => e.amount).fold(BigInt.zero, sumRaw);
 
-  final isAllMyOutput = txOutputs.isNotEmpty &&
-      !txOutputs.any((output) =>
-          !addresses.containsAddress(output.scriptPublicKeyAddress));
-  final isAllMyInput = txInputs.isNotEmpty &&
-      !txInputs.any((input) => !addresses.containsAddress(input.address));
+  final isAllMyOutput =
+      txOutputs.isNotEmpty &&
+      !txOutputs.any((output) => !addresses.containsAddress(output.scriptPublicKeyAddress));
+  final isAllMyInput =
+      txInputs.isNotEmpty && !txInputs.any((input) => !addresses.containsAddress(input.address));
 
-  final isAnyMyInput =
-      txInputs.any((input) => addresses.containsAddress(input.address));
+  final isAnyMyInput = txInputs.any((input) => addresses.containsAddress(input.address));
 
   final isCompound = isAllMyInput && isAllMyOutput && txOutputs.length == 1;
   final isSendToSelf = isAllMyInput && isAllMyOutput && txOutputs.isNotEmpty;
@@ -93,8 +92,7 @@ TxReportItem convertTx(
   }
 
   if (isSendToSelf) {
-    final description =
-        isCompound ? l10n.txReportFeeForCompound : l10n.txReportFeeForSelfSend;
+    final description = isCompound ? l10n.txReportFeeForCompound : l10n.txReportFeeForSelfSend;
 
     return TxReportItem(
       timestamp: tx.apiTx.blockTime,

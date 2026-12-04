@@ -24,9 +24,7 @@ class KasplexSettingsApiUrlEntry extends ConsumerWidget {
     }
 
     final schemeIndex = kasplexApiUrl.indexOf('://');
-    final displayUrl = schemeIndex != -1
-        ? kasplexApiUrl.substring(schemeIndex + 3)
-        : kasplexApiUrl;
+    final displayUrl = schemeIndex != -1 ? kasplexApiUrl.substring(schemeIndex + 3) : kasplexApiUrl;
 
     return DoubleLineItem(
       heading: 'Kasplex API',

@@ -24,7 +24,6 @@ linter:
     - avoid_catches_without_on_clauses
     - avoid_empty_else
     - avoid_init_to_null
-    - avoid_null_checks_in_equality_operators
     - avoid_return_types_on_setters
     - await_only_futures
     - camel_case_types
@@ -41,7 +40,6 @@ linter:
     - no_wildcard_variable_uses
     - non_constant_identifier_names
     - null_check_on_nullable_type_parameter
-    - nullable_type_in_catch_clause
     - only_throw_errors
     - overridden_fields
     - package_names
@@ -71,7 +69,6 @@ linter:
     - sort_child_properties_last
     - sort_constructors_first
     - sort_pub_dependencies
-    - test_types_in_expect
     - throw_in_finally
     - tighten_type_of_initializing_formals
     - type_annotate_public_apis
