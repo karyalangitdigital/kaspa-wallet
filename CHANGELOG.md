@@ -4,6 +4,25 @@ All notable changes to Kaspium Wallet are documented here.
 Format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/);
 versions follow [Semantic Versioning](https://semver.org/).
 
+## [Unreleased]
+
+### Changed
+
+- Dependencies: `protobuf` 6.1.0, `cupertino_icons` 2.0.0,
+  `qr_code_scanner_plus` 2.5.0, `flutter_secure_storage` 10.3.4,
+  `local_auth` 3.0.2, `shared_preferences` 2.5.6, `share_plus` 13.3.1,
+  `stream_transform` 2.1.2, `url_launcher` 6.3.3, `build_runner` 2.15.1.
+- CI actions moved to their current majors (`checkout` v7,
+  `upload-artifact` v7, `download-artifact` v8, `codecov-action` v7).
+
+### Notes
+
+- `flutter_secure_storage` deliberately stays on the 10.x line. v11 removes the
+  deprecated ciphers and makes data written by earlier versions unreadable,
+  which would silently drop the stored seed for existing installs. Upgrading
+  needs a migration plus a device test with a pre-existing wallet, tracked on
+  the open Dependabot PR.
+
 ## [1.3.2] - 2026-12-04
 
 Released so the signed APK on GitHub actually contains the fixes below; the
