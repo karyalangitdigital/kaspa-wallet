@@ -100,8 +100,7 @@ void _addScriptPublicKey(
 }
 
 void _addOutput(RawOutput output, int txVersion, BytesBuilder builder) {
-  // TODO - convert BigInt to bytes with fixed padding
-  builder.add(output.value.toInt64().toBytes());
+  builder.add(bigIntToUint64Le(output.value));
   _addScriptPublicKey(output.scriptPublicKey, builder);
   if (txVersion >= 1) {
     builder.addByte(output.covenant != null ? 1 : 0);

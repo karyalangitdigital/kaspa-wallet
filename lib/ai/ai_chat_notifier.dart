@@ -196,8 +196,10 @@ class AiChatNotifier extends StateNotifier<AiChatState> {
       final errorMessage = AiChatMessage(
         id: (DateTime.now().millisecondsSinceEpoch + 1).toString(),
         role: ChatRole.model,
-        text:
-            '❌ Terjadi kendala saat menghubungi AI: $e\n\nPastikan koneksi internet aktif atau periksa pengaturan API key Anda.',
+        text: e is GeminiException
+            ? '❌ ${e.message}'
+            : '❌ Terjadi kendala saat menghubungi AI: $e\n\n'
+                  'Pastikan koneksi internet aktif atau periksa pengaturan API key Anda.',
         timestamp: DateTime.now(),
         isError: true,
       );

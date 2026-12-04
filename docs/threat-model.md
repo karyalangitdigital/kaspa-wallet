@@ -90,7 +90,7 @@ Based on STRIDE (Spoofing, Tampering, Repudiation, Information Disclosure, Denia
 | Vector | Likelihood | Impact | Mitigation |
 |--------|------------|--------|------------|
 | Biometric bypass | Low | High | `local_auth` with `biometricOnly: true`; fallback to PIN |
-| PIN brute force | Medium | High | Rate limiting in `WalletAuthNotifier`; secure storage lockout |
+| PIN brute force | Medium | High | 5 attempts, escalating lockout (1 min → 5 → 15 min → 24 h) enforced in `PinLockout`; deadlines stored as ISO-8601 UTC so they survive locale changes |
 | Root/jailbreak | Medium | High | No root detection (Flutter limitation); Keystore hardware-backed |
 
 ### T6: Supply Chain
@@ -114,7 +114,9 @@ Based on STRIDE (Spoofing, Tampering, Repudiation, Information Disclosure, Denia
 | Certificate pinning | Not implemented | ❌ TODO |
 | Root detection | Not implemented | ❌ TODO |
 | Clipboard auto-clear | Not implemented | ❌ TODO |
-| Dependency scanning | Dependabot + manual review | ✅ |
+| PIN lockout | 5 attempts, escalating cooldown (1 min → 24 h), UTC deadlines | ✅ |
+| Dependency scanning | Dependabot + dependency review + CodeQL | ✅ |
+| Secret scanning | gitleaks over full history in CI | ✅ |
 | Reproducible builds | `--obfuscate --split-debug-info` | ✅ |
 
 ## Incident Response
