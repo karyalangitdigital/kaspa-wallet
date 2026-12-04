@@ -31,16 +31,14 @@ extension type const SigHashType._(int raw) {
     kSigHashSingle | kSigHashAnyOneCanPay,
   };
 
-  static SigHashType? tryRaw(int raw) =>
-      allowedValues.contains(raw) ? ._(raw) : null;
+  static SigHashType? tryRaw(int raw) => allowedValues.contains(raw) ? ._(raw) : null;
 
   static const _sigHashMask = 0x07;
 
   bool get isSigHashAll => raw & _sigHashMask == kSigHashAll;
   bool get isSigHashNone => raw & _sigHashMask == kSigHashNone;
   bool get isSigHashSingle => raw & _sigHashMask == kSigHashSingle;
-  bool get isSigHashAnyOneCanPay =>
-      raw & kSigHashAnyOneCanPay == kSigHashAnyOneCanPay;
+  bool get isSigHashAnyOneCanPay => raw & kSigHashAnyOneCanPay == kSigHashAnyOneCanPay;
 
   SigHashType operator |(SigHashType other) => .tryRaw(raw | other.raw) ?? this;
 
@@ -147,9 +145,7 @@ Uint8List _getSequencesHash({
   required SigHashType hashType,
   required SigHashReusedValues reusedValues,
 }) {
-  if (hashType.isSigHashSingle ||
-      hashType.isSigHashAnyOneCanPay ||
-      hashType.isSigHashNone) {
+  if (hashType.isSigHashSingle || hashType.isSigHashAnyOneCanPay || hashType.isSigHashNone) {
     return Uint8List(kDomainHashSize);
   }
 

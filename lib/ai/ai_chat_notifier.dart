@@ -48,18 +48,18 @@ class AiChatNotifier extends StateNotifier<AiChatState> {
   Timer? _typewriterTimer;
 
   AiChatNotifier(this._geminiService)
-      : super(
-          AiChatState(
-            messages: [
-              AiChatMessage(
-                id: 'welcome',
-                role: ChatRole.model,
-                text: KaspaKnowledgeBase.getWelcomeMessage('id'),
-                timestamp: DateTime.now(),
-              ),
-            ],
-          ),
-        );
+    : super(
+        AiChatState(
+          messages: [
+            AiChatMessage(
+              id: 'welcome',
+              role: ChatRole.model,
+              text: KaspaKnowledgeBase.getWelcomeMessage('id'),
+              timestamp: DateTime.now(),
+            ),
+          ],
+        ),
+      );
 
   @override
   void dispose() {
@@ -196,7 +196,8 @@ class AiChatNotifier extends StateNotifier<AiChatState> {
       final errorMessage = AiChatMessage(
         id: (DateTime.now().millisecondsSinceEpoch + 1).toString(),
         role: ChatRole.model,
-        text: '❌ Terjadi kendala saat menghubungi AI: $e\n\nPastikan koneksi internet aktif atau periksa pengaturan API key Anda.',
+        text:
+            '❌ Terjadi kendala saat menghubungi AI: $e\n\nPastikan koneksi internet aktif atau periksa pengaturan API key Anda.',
         timestamp: DateTime.now(),
         isError: true,
       );

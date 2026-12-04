@@ -140,8 +140,7 @@ class Database {
 
   static String generateSecureKey() => base64Encode(Hive.generateSecureKey());
 
-  static Future<void> removeBox(String boxKey) =>
-      Hive.deleteBoxFromDisk(boxKey);
+  static Future<void> removeBox(String boxKey) => Hive.deleteBoxFromDisk(boxKey);
 
   TypedBox<T> getTypedBox<T>(BoxKey boxKey) {
     assert(Hive.isBoxOpen(boxKey));

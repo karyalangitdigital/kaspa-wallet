@@ -109,11 +109,9 @@ class FeeSheet extends HookConsumerWidget {
         } else {
           final inputCount = tx.tx.inputs.length;
           final hasMaxInputs =
-              inputCount == kMaxInputsPerTransaction ||
-              inputCount == spendableUtxos.length;
+              inputCount == kMaxInputsPerTransaction || inputCount == spendableUtxos.length;
           final needsAmountAdjustment =
-              (tx.tx.outputs.length == 1 && hasMaxInputs) &&
-              newFee.raw != tx.fee.raw;
+              (tx.tx.outputs.length == 1 && hasMaxInputs) && newFee.raw != tx.fee.raw;
 
           Amount newAmount = tx.amount;
           if (needsAmountAdjustment) {
@@ -224,8 +222,7 @@ class FeeSheet extends HookConsumerWidget {
                             padding: const .symmetric(horizontal: 4),
                             child: ActionChip(
                               label: Text('${fee.$1}'),
-                              labelStyle:
-                                  styles.textStyleTransactionAmountSmall,
+                              labelStyle: styles.textStyleTransactionAmountSmall,
                               padding: const .symmetric(
                                 horizontal: 8,
                                 vertical: 12,

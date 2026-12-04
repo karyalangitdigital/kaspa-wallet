@@ -22,8 +22,7 @@ extension AddressSettingsExtension on SettingsRepository {
 class AddressSettingsStateNotifier extends StateNotifier<AddressSettings> {
   final SettingsRepository repository;
 
-  AddressSettingsStateNotifier(this.repository)
-      : super(repository.getAddressSettings());
+  AddressSettingsStateNotifier(this.repository) : super(repository.getAddressSettings());
 
   Future<void> setAddressFilter(AddressFilter filter) async {
     final settings = state.copyWith(addressFilter: filter);

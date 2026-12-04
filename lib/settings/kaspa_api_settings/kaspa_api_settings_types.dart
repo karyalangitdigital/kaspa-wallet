@@ -16,8 +16,7 @@ sealed class KaspaApiSettings with _$KaspaApiSettings {
     @Default({}) Map<String, String> apiUrlByNetworkId,
   }) = _KaspaApiSettings;
 
-  factory KaspaApiSettings.fromJson(Map<String, dynamic> json) =>
-      _$KaspaApiSettingsFromJson(json);
+  factory KaspaApiSettings.fromJson(Map<String, dynamic> json) => _$KaspaApiSettingsFromJson(json);
 
   static String defaultApiUrlForNetworkId(String networkId) {
     return switch (networkId) {

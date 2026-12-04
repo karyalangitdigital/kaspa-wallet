@@ -64,8 +64,7 @@ class UtxoCard extends ConsumerWidget {
                         crossAxisAlignment: .start,
                         children: [
                           Text(
-                            addressNotifier.nameForAddress(item.address) ??
-                                l10n.address,
+                            addressNotifier.nameForAddress(item.address) ?? l10n.address,
                             style: styles.textStyleTransactionAmountSmall,
                           ),
                           Text(

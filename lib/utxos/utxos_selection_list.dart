@@ -26,9 +26,7 @@ final _groupedUtxosProvider = Provider.autoDispose((ref) {
     groups.putIfAbsent(utxo.address, () => []).add(utxo);
   }
 
-  return groups.entries
-      .map((entry) => (address: entry.key, utxos: entry.value))
-      .toList();
+  return groups.entries.map((entry) => (address: entry.key, utxos: entry.value)).toList();
 });
 
 class _AddressGroupHeader extends ConsumerWidget {
@@ -88,9 +86,7 @@ class _AddressGroupHeader extends ConsumerWidget {
       ref
           .read(_expandedAddressesProvider.notifier)
           .update(
-            (state) => expanded
-                ? state.remove(group.address)
-                : state.add(group.address),
+            (state) => expanded ? state.remove(group.address) : state.add(group.address),
           );
     }
 
@@ -119,8 +115,7 @@ class _AddressGroupHeader extends ConsumerWidget {
                     crossAxisAlignment: .start,
                     children: [
                       Text(
-                        addressNotifier.nameForAddress(group.address) ??
-                            l10n.address,
+                        addressNotifier.nameForAddress(group.address) ?? l10n.address,
                         style: styles.textStyleTransactionAmountSmall,
                       ),
                       AddressTwoLineText(address: group.address),
@@ -256,9 +251,7 @@ class _UtxoListItem extends ConsumerWidget {
             ),
           ),
           Padding(
-            padding: lastInGroup
-                ? .zero
-                : const .directional(start: 40, end: 16),
+            padding: lastInGroup ? .zero : const .directional(start: 40, end: 16),
             child: Container(height: 1, color: theme.text05),
           ),
         ],
@@ -314,9 +307,7 @@ class UtxosSelectionList extends ConsumerWidget {
                   final Utxo utxo => _UtxoListItem(
                     key: ValueKey(utxo.outpoint),
                     item: utxo,
-                    lastInGroup:
-                        index + 1 == rows.length ||
-                        rows[index + 1] is _AddressGroup,
+                    lastInGroup: index + 1 == rows.length || rows[index + 1] is _AddressGroup,
                   ),
                   final _AddressGroup group => _AddressGroupHeader(
                     key: ValueKey(group.address),

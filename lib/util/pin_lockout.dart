@@ -11,8 +11,7 @@ class PinLockout {
   final Vault vault;
   PinLockout(this.vault);
 
-  Future<int> getUnlockAttempts() async =>
-      int.tryParse(await vault.get(_pin_attempts) ?? '0') ?? 0;
+  Future<int> getUnlockAttempts() async => int.tryParse(await vault.get(_pin_attempts) ?? '0') ?? 0;
 
   Future<int> incrementUnlockAttempts() async {
     final lockAtempts = await getUnlockAttempts() + 1;

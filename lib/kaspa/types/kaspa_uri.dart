@@ -98,8 +98,7 @@ sealed class KaspaUri with _$KaspaUri {
   }
 
   bool get hasRequiredParams => others.any((param) => param.required);
-  Iterable<KaspaUriParam> get requiredParams =>
-      others.where((param) => param.required);
+  Iterable<KaspaUriParam> get requiredParams => others.where((param) => param.required);
 
   String escape(String key, String? value) {
     if (value == null) return '';

@@ -38,8 +38,7 @@ extension ToBigInt on Int64 {
 }
 
 extension ToInt64 on BigInt {
-  Int64 toInt64() =>
-      Int64.fromBytesBigEndian(leftPadBytes(bigIntToBytesUnsigned(this), 8));
+  Int64 toInt64() => Int64.fromBytesBigEndian(leftPadBytes(bigIntToBytesUnsigned(this), 8));
 }
 
 /// Converts a `List<int>` to a [Uint8List].
@@ -103,12 +102,10 @@ String bytesUtf8ToString(Uint8List bytes) => utf8.decode(bytes);
 
 BigInt bytesToBigInt(Uint8List bytes) => p_utils.decodeBigInt(bytes);
 
-BigInt bytesToBigIntUnsigned(Uint8List bytes) =>
-    p_utils.decodeBigIntWithSign(1, bytes);
+BigInt bytesToBigIntUnsigned(Uint8List bytes) => p_utils.decodeBigIntWithSign(1, bytes);
 
 Uint8List bigIntToBytes(BigInt bigInt) => p_utils.encodeBigInt(bigInt);
-Uint8List bigIntToBytesUnsigned(BigInt bigInt) =>
-    p_utils.encodeBigIntAsUnsigned(bigInt);
+Uint8List bigIntToBytesUnsigned(BigInt bigInt) => p_utils.encodeBigIntAsUnsigned(bigInt);
 
 RegExp _hexRegExp = RegExp(r'^[0-9a-fA-F]+$');
 
@@ -125,8 +122,7 @@ String hash(String data) => blake2bDigest(data: stringToBytesUtf8(data)).hex;
 
 // mnemonic helpers
 
-String generateMnemonic({int strength = 256}) =>
-    bip39.generateMnemonic(strength: strength);
+String generateMnemonic({int strength = 256}) => bip39.generateMnemonic(strength: strength);
 
 const kMnemonicWordList = bip39.WORDLIST;
 

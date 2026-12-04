@@ -99,9 +99,7 @@ class GeminiService {
     contents.add(systemAck);
 
     // Add recent conversation history (up to last 10 messages)
-    final recentHistory = history.length > 10
-        ? history.sublist(history.length - 10)
-        : history;
+    final recentHistory = history.length > 10 ? history.sublist(history.length - 10) : history;
 
     for (final msg in recentHistory) {
       if (msg.isError) continue;
@@ -157,11 +155,13 @@ class GeminiService {
       );
 
       try {
-        final response = await http.post(
-          url,
-          headers: {'Content-Type': 'application/json'},
-          body: jsonEncode(requestBody),
-        ).timeout(const Duration(seconds: 30));
+        final response = await http
+            .post(
+              url,
+              headers: {'Content-Type': 'application/json'},
+              body: jsonEncode(requestBody),
+            )
+            .timeout(const Duration(seconds: 30));
 
         if (response.statusCode == 200) {
           final data = jsonDecode(response.body) as Map<String, dynamic>;
@@ -226,9 +226,7 @@ class GeminiService {
     contents.add(systemInstruction);
     contents.add(systemAck);
 
-    final recentHistory = history.length > 10
-        ? history.sublist(history.length - 10)
-        : history;
+    final recentHistory = history.length > 10 ? history.sublist(history.length - 10) : history;
 
     for (final msg in recentHistory) {
       if (msg.isError) continue;
@@ -293,9 +291,7 @@ class GeminiService {
 
         if (response.statusCode == 200) {
           bool yieldedAny = false;
-          final stream = response.stream
-              .transform(utf8.decoder)
-              .transform(const LineSplitter());
+          final stream = response.stream.transform(utf8.decoder).transform(const LineSplitter());
 
           await for (final line in stream) {
             final trimmed = line.trim();

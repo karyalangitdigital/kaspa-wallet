@@ -37,8 +37,7 @@ class TestVector {
 
 void main() {
   test('test signature hash', () {
-    final prevTxId =
-        "880eb9819a31821d9d2399e2f35e2433b72637e393d71ecc9b8d0250f49153c3";
+    final prevTxId = "880eb9819a31821d9d2399e2f35e2433b72637e393d71ecc9b8d0250f49153c3";
     final scriptPubKey1 = ScriptPublicKey(
       version: 0,
       scriptPublicKey: hexToBytes(
@@ -250,8 +249,7 @@ void main() {
           );
           break;
         case .prevScriptPublicKey:
-          final oldScriptPublicKey =
-              inputs[actionIndex].utxoEntry.scriptPublicKey;
+          final oldScriptPublicKey = inputs[actionIndex].utxoEntry.scriptPublicKey;
           final newScript = Uint8List.fromList([
             ...oldScriptPublicKey.scriptPublicKey,
             1,
@@ -325,8 +323,7 @@ void main() {
         hashType: .sigHashAll,
         inputIndex: 0,
         action: .noAction,
-        expectedHash:
-            "03b7ac6927b2b67100734c3cc313ff8c2e8b3ce3e746d46dd660b706a916b1f5",
+        expectedHash: "03b7ac6927b2b67100734c3cc313ff8c2e8b3ce3e746d46dd660b706a916b1f5",
       ),
       TestVector(
         name: "native-all-0-modify-input-1",
@@ -335,8 +332,7 @@ void main() {
         inputIndex: 0,
         action: .input,
         actionIndex: 1,
-        expectedHash:
-            "a9f563d86c0ef19ec2e4f483901d202e90150580b6123c3d492e26e7965f488c",
+        expectedHash: "a9f563d86c0ef19ec2e4f483901d202e90150580b6123c3d492e26e7965f488c",
       ),
       TestVector(
         name: "native-all-0-modify-compute-mass-1",
@@ -345,8 +341,7 @@ void main() {
         inputIndex: 0,
         action: .computeBudget,
         actionIndex: 1,
-        expectedHash:
-            "03b7ac6927b2b67100734c3cc313ff8c2e8b3ce3e746d46dd660b706a916b1f5",
+        expectedHash: "03b7ac6927b2b67100734c3cc313ff8c2e8b3ce3e746d46dd660b706a916b1f5",
       ),
       TestVector(
         name: "native-v1-all-0-modify-sigopcount-0",
@@ -355,8 +350,7 @@ void main() {
         inputIndex: 0,
         action: .sigOpCount,
         actionIndex: 0,
-        expectedHash:
-            "5b2657524be672e019897646b56da3d192b453d78ae5e6e5c07f029a69f5f075",
+        expectedHash: "5b2657524be672e019897646b56da3d192b453d78ae5e6e5c07f029a69f5f075",
       ),
       TestVector(
         name: "native-v1-all-0-modify-sigopcount-1",
@@ -365,8 +359,7 @@ void main() {
         inputIndex: 0,
         action: .sigOpCount,
         actionIndex: 1,
-        expectedHash:
-            "5b2657524be672e019897646b56da3d192b453d78ae5e6e5c07f029a69f5f075",
+        expectedHash: "5b2657524be672e019897646b56da3d192b453d78ae5e6e5c07f029a69f5f075",
       ),
       TestVector(
         name: "native-v1-all-0-modify-compute-budget-0",
@@ -375,8 +368,7 @@ void main() {
         inputIndex: 0,
         action: .computeBudget,
         actionIndex: 0,
-        expectedHash:
-            "5b2657524be672e019897646b56da3d192b453d78ae5e6e5c07f029a69f5f075",
+        expectedHash: "5b2657524be672e019897646b56da3d192b453d78ae5e6e5c07f029a69f5f075",
       ),
       TestVector(
         name: "native-v1-all-0-modify-compute-budget-1",
@@ -385,8 +377,7 @@ void main() {
         inputIndex: 0,
         action: .computeBudget,
         actionIndex: 1,
-        expectedHash:
-            "5b2657524be672e019897646b56da3d192b453d78ae5e6e5c07f029a69f5f075",
+        expectedHash: "5b2657524be672e019897646b56da3d192b453d78ae5e6e5c07f029a69f5f075",
       ),
       TestVector(
         name: "native-all-0-modify-output-1",
@@ -395,8 +386,7 @@ void main() {
         inputIndex: 0,
         action: .output,
         actionIndex: 1,
-        expectedHash:
-            "aad2b61bd2405dfcf7294fc2be85f325694f02dda22d0af30381cb50d8295e0a",
+        expectedHash: "aad2b61bd2405dfcf7294fc2be85f325694f02dda22d0af30381cb50d8295e0a",
       ),
       TestVector(
         name: "native-all-0-modify-sequence-1",
@@ -405,8 +395,7 @@ void main() {
         inputIndex: 0,
         action: .sequence,
         actionIndex: 1,
-        expectedHash:
-            "0818bd0a3703638d4f01014c92cf866a8903cab36df2fa2506dc0d06b94295e8",
+        expectedHash: "0818bd0a3703638d4f01014c92cf866a8903cab36df2fa2506dc0d06b94295e8",
       ),
 
       // SIG_HASH_ALL_ANYONE_CAN_PAY
@@ -416,8 +405,7 @@ void main() {
         hashType: SigHashType.sigHashAll | .sigHashAnyOneCanPay,
         inputIndex: 0,
         action: .noAction,
-        expectedHash:
-            "24821e466e53ff8e5fa93257cb17bb06131a48be4ef282e87f59d2bdc9afebc2",
+        expectedHash: "24821e466e53ff8e5fa93257cb17bb06131a48be4ef282e87f59d2bdc9afebc2",
       ),
       TestVector(
         name: "native-all-anyonecanpay-0-modify-input-0",
@@ -426,8 +414,7 @@ void main() {
         inputIndex: 0,
         action: .input,
         actionIndex: 0,
-        expectedHash:
-            "d09cb639f335ee69ac71f2ad43fd9e59052d38a7d0638de4cf989346588a7c38",
+        expectedHash: "d09cb639f335ee69ac71f2ad43fd9e59052d38a7d0638de4cf989346588a7c38",
       ),
       TestVector(
         name: "native-all-anyonecanpay-0-modify-input-1",
@@ -436,8 +423,7 @@ void main() {
         inputIndex: 0,
         action: .input,
         actionIndex: 1,
-        expectedHash:
-            "24821e466e53ff8e5fa93257cb17bb06131a48be4ef282e87f59d2bdc9afebc2",
+        expectedHash: "24821e466e53ff8e5fa93257cb17bb06131a48be4ef282e87f59d2bdc9afebc2",
       ),
       TestVector(
         name: "native-all-anyonecanpay-0-modify-sequence",
@@ -446,8 +432,7 @@ void main() {
         inputIndex: 0,
         action: .sequence,
         actionIndex: 1,
-        expectedHash:
-            "24821e466e53ff8e5fa93257cb17bb06131a48be4ef282e87f59d2bdc9afebc2",
+        expectedHash: "24821e466e53ff8e5fa93257cb17bb06131a48be4ef282e87f59d2bdc9afebc2",
       ),
 
       // SIG_HASH_NONE
@@ -457,8 +442,7 @@ void main() {
         hashType: .sigHashNone,
         inputIndex: 0,
         action: .noAction,
-        expectedHash:
-            "38ce4bc93cf9116d2e377b33ff8449c665b7b5e2f2e65303c543b9afdaa4bbba",
+        expectedHash: "38ce4bc93cf9116d2e377b33ff8449c665b7b5e2f2e65303c543b9afdaa4bbba",
       ),
       TestVector(
         name: "native-none-0-modify-output-1",
@@ -467,8 +451,7 @@ void main() {
         inputIndex: 0,
         action: .output,
         actionIndex: 1,
-        expectedHash:
-            "38ce4bc93cf9116d2e377b33ff8449c665b7b5e2f2e65303c543b9afdaa4bbba",
+        expectedHash: "38ce4bc93cf9116d2e377b33ff8449c665b7b5e2f2e65303c543b9afdaa4bbba",
       ),
       TestVector(
         name: "native-none-0-modify-sequence-0",
@@ -477,8 +460,7 @@ void main() {
         inputIndex: 0,
         action: .sequence,
         actionIndex: 0,
-        expectedHash:
-            "d9efdd5edaa0d3fd0133ee3ab731d8c20e0a1b9f3c0581601ae2075db1109268",
+        expectedHash: "d9efdd5edaa0d3fd0133ee3ab731d8c20e0a1b9f3c0581601ae2075db1109268",
       ),
       TestVector(
         name: "native-none-0-modify-sequence-1",
@@ -487,8 +469,7 @@ void main() {
         inputIndex: 0,
         action: .sequence,
         actionIndex: 1,
-        expectedHash:
-            "38ce4bc93cf9116d2e377b33ff8449c665b7b5e2f2e65303c543b9afdaa4bbba",
+        expectedHash: "38ce4bc93cf9116d2e377b33ff8449c665b7b5e2f2e65303c543b9afdaa4bbba",
       ),
 
       // SIG_HASH_NONE_ANYONE_CAN_PAY
@@ -498,8 +479,7 @@ void main() {
         hashType: SigHashType.sigHashNone | .sigHashAnyOneCanPay,
         inputIndex: 0,
         action: .noAction,
-        expectedHash:
-            "06aa9f4239491e07bb2b6bda6b0657b921aeae51e193d2c5bf9e81439cfeafa0",
+        expectedHash: "06aa9f4239491e07bb2b6bda6b0657b921aeae51e193d2c5bf9e81439cfeafa0",
       ),
       TestVector(
         name: "native-none-anyonecanpay-0-modify-amount-spent",
@@ -508,8 +488,7 @@ void main() {
         inputIndex: 0,
         action: .amountSpent,
         actionIndex: 0,
-        expectedHash:
-            "f07f45f3634d3ea8c0f2cb676f56e20993edf9be07a83bf0dfdb3debcf1441bf",
+        expectedHash: "f07f45f3634d3ea8c0f2cb676f56e20993edf9be07a83bf0dfdb3debcf1441bf",
       ),
       TestVector(
         name: "native-none-anyonecanpay-0-modify-script-public-key",
@@ -518,8 +497,7 @@ void main() {
         inputIndex: 0,
         action: .prevScriptPublicKey,
         actionIndex: 0,
-        expectedHash:
-            "20a525c54dc33b2a61201f05233c086dbe8e06e9515775181ed96550b4f2d714",
+        expectedHash: "20a525c54dc33b2a61201f05233c086dbe8e06e9515775181ed96550b4f2d714",
       ),
 
       // SIG_HASH_SINGLE
@@ -529,8 +507,7 @@ void main() {
         hashType: .sigHashSingle,
         inputIndex: 0,
         action: .noAction,
-        expectedHash:
-            "44a0b407ff7b239d447743dd503f7ad23db5b2ee4d25279bd3dffaf6b474e005",
+        expectedHash: "44a0b407ff7b239d447743dd503f7ad23db5b2ee4d25279bd3dffaf6b474e005",
       ),
       TestVector(
         name: "native-single-0-modify-output-1",
@@ -539,8 +516,7 @@ void main() {
         inputIndex: 0,
         action: .output,
         actionIndex: 1,
-        expectedHash:
-            "44a0b407ff7b239d447743dd503f7ad23db5b2ee4d25279bd3dffaf6b474e005",
+        expectedHash: "44a0b407ff7b239d447743dd503f7ad23db5b2ee4d25279bd3dffaf6b474e005",
       ),
       TestVector(
         name: "native-single-0-modify-sequence-0",
@@ -549,8 +525,7 @@ void main() {
         inputIndex: 0,
         action: .sequence,
         actionIndex: 0,
-        expectedHash:
-            "83796d22879718eee1165d4aace667bb6778075dab579c32c57be945f466a451",
+        expectedHash: "83796d22879718eee1165d4aace667bb6778075dab579c32c57be945f466a451",
       ),
       TestVector(
         name: "native-single-0-modify-sequence-1",
@@ -559,8 +534,7 @@ void main() {
         inputIndex: 0,
         action: .sequence,
         actionIndex: 1,
-        expectedHash:
-            "44a0b407ff7b239d447743dd503f7ad23db5b2ee4d25279bd3dffaf6b474e005",
+        expectedHash: "44a0b407ff7b239d447743dd503f7ad23db5b2ee4d25279bd3dffaf6b474e005",
       ),
       TestVector(
         name: "native-single-2-no-corresponding-output",
@@ -568,8 +542,7 @@ void main() {
         hashType: .sigHashSingle,
         inputIndex: 2,
         action: .noAction,
-        expectedHash:
-            "022ad967192f39d8d5895d243e025ec14cc7a79708c5e364894d4eff3cecb1b0",
+        expectedHash: "022ad967192f39d8d5895d243e025ec14cc7a79708c5e364894d4eff3cecb1b0",
       ),
       TestVector(
         name: "native-single-2-no-corresponding-output-modify-output-1",
@@ -578,8 +551,7 @@ void main() {
         inputIndex: 2,
         action: .output,
         actionIndex: 1,
-        expectedHash:
-            "022ad967192f39d8d5895d243e025ec14cc7a79708c5e364894d4eff3cecb1b0",
+        expectedHash: "022ad967192f39d8d5895d243e025ec14cc7a79708c5e364894d4eff3cecb1b0",
       ),
 
       // SIG_HASH_SINGLE_ANYONE_CAN_PAY
@@ -589,8 +561,7 @@ void main() {
         hashType: SigHashType.sigHashSingle | .sigHashAnyOneCanPay,
         inputIndex: 0,
         action: .noAction,
-        expectedHash:
-            "43b20aba775050cf9ba8d5e48fc7ed2dc6c071d23f30382aea58b7c59cfb8ed7",
+        expectedHash: "43b20aba775050cf9ba8d5e48fc7ed2dc6c071d23f30382aea58b7c59cfb8ed7",
       ),
       TestVector(
         name: "native-single-anyonecanpay-2-no-corresponding-output",
@@ -598,8 +569,7 @@ void main() {
         hashType: SigHashType.sigHashSingle | .sigHashAnyOneCanPay,
         inputIndex: 2,
         action: .noAction,
-        expectedHash:
-            "846689131fb08b77f83af1d3901076732ef09d3f8fdff945be89aa4300562e5f",
+        expectedHash: "846689131fb08b77f83af1d3901076732ef09d3f8fdff945be89aa4300562e5f",
       ),
       TestVector(
         name: "native-all-0-modify-payload",
@@ -607,8 +577,7 @@ void main() {
         hashType: .sigHashAll,
         inputIndex: 0,
         action: .payload,
-        expectedHash:
-            "72ea6c2871e0f44499f1c2b556f265d9424bfea67cca9cb343b4b040ead65525",
+        expectedHash: "72ea6c2871e0f44499f1c2b556f265d9424bfea67cca9cb343b4b040ead65525",
       ),
 
       // subnetwork transaction
@@ -618,8 +587,7 @@ void main() {
         hashType: .sigHashAll,
         inputIndex: 0,
         action: .noAction,
-        expectedHash:
-            "b2f421c933eb7e1a91f1d9e1efa3f120fe419326c0dbac487752189522550e0c",
+        expectedHash: "b2f421c933eb7e1a91f1d9e1efa3f120fe419326c0dbac487752189522550e0c",
       ),
       TestVector(
         name: "subnetwork-all-modify-payload",
@@ -627,8 +595,7 @@ void main() {
         hashType: .sigHashAll,
         inputIndex: 0,
         action: .payload,
-        expectedHash:
-            "12ab63b9aea3d58db339245a9b6e9cb6075b2253615ce0fb18104d28de4435a1",
+        expectedHash: "12ab63b9aea3d58db339245a9b6e9cb6075b2253615ce0fb18104d28de4435a1",
       ),
       TestVector(
         name: "subnetwork-all-modify-gas",
@@ -636,8 +603,7 @@ void main() {
         hashType: .sigHashAll,
         inputIndex: 0,
         action: .gas,
-        expectedHash:
-            "2501edfc0068d591160c4bd98646c6e6892cdc051182a8be3ccd6d67f104fd17",
+        expectedHash: "2501edfc0068d591160c4bd98646c6e6892cdc051182a8be3ccd6d67f104fd17",
       ),
       TestVector(
         name: "subnetwork-all-subnetwork-id",
@@ -645,8 +611,7 @@ void main() {
         hashType: .sigHashAll,
         inputIndex: 0,
         action: .subnetworkId,
-        expectedHash:
-            "a5d1230ede0dfcfd522e04123a7bcd721462fed1d3a87352031a4f6e3c4389b6",
+        expectedHash: "a5d1230ede0dfcfd522e04123a7bcd721462fed1d3a87352031a4f6e3c4389b6",
       ),
     ];
 

@@ -33,8 +33,7 @@ class QrCodeWidget extends ConsumerWidget {
         child: QrImageView(
           data: data,
           gapless: false,
-          embeddedImage:
-              showIcon ? const AssetImage('assets/qr_code_icon.png') : null,
+          embeddedImage: showIcon ? const AssetImage('assets/qr_code_icon.png') : null,
           embeddedImageStyle: QrEmbeddedImageStyle(
             size: const Size(40, 40),
           ),

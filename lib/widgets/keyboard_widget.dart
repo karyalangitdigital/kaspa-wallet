@@ -12,8 +12,7 @@ class Event<T> {
 
 const kBackspaceKey = '⌫';
 
-final wordListProvider =
-    Provider<IList<String>>((ref) => kMnemonicWordList.toIList());
+final wordListProvider = Provider<IList<String>>((ref) => kMnemonicWordList.toIList());
 
 final wordPrefixProvider = StateProvider.autoDispose((ref) {
   return '';
@@ -126,52 +125,56 @@ class KeyWidget extends ConsumerWidget {
 
     final enabled = ref.watch(enabledKeysProvider).contains(keyId);
 
-    return LayoutBuilder(builder: (context, constraints) {
-      double margin = constraints.maxWidth >= 40 ? 4 : 2;
-      return Container(
-        height: 48,
-        margin: .all(margin),
-        decoration: BoxDecoration(
-          color: theme.background,
-          borderRadius: .circular(10),
-          boxShadow: [theme.boxShadowButton],
-        ),
-        child: TextButton(
-          style: TextButton.styleFrom(
-            shape: RoundedRectangleBorder(
-              borderRadius: .circular(10),
-            ),
-            backgroundColor: theme.background,
-            foregroundColor: theme.text,
+    return LayoutBuilder(
+      builder: (context, constraints) {
+        double margin = constraints.maxWidth >= 40 ? 4 : 2;
+        return Container(
+          height: 48,
+          margin: .all(margin),
+          decoration: BoxDecoration(
+            color: theme.background,
+            borderRadius: .circular(10),
+            boxShadow: [theme.boxShadowButton],
           ),
-          onPressed: !enabled
-              ? null
-              : () {
-                  ref.read(hapticUtilProvider).tap();
-                  final notifier = ref.read(wordPrefixProvider.notifier);
-                  if (keyId == kBackspaceKey) {
-                    final state = notifier.state;
-                    if (state.isEmpty) {
-                      ref.read(wordSelectedProvider.notifier).update(
-                            (state) => Event(''),
-                          );
+          child: TextButton(
+            style: TextButton.styleFrom(
+              shape: RoundedRectangleBorder(
+                borderRadius: .circular(10),
+              ),
+              backgroundColor: theme.background,
+              foregroundColor: theme.text,
+            ),
+            onPressed: !enabled
+                ? null
+                : () {
+                    ref.read(hapticUtilProvider).tap();
+                    final notifier = ref.read(wordPrefixProvider.notifier);
+                    if (keyId == kBackspaceKey) {
+                      final state = notifier.state;
+                      if (state.isEmpty) {
+                        ref
+                            .read(wordSelectedProvider.notifier)
+                            .update(
+                              (state) => Event(''),
+                            );
+                      }
+                      notifier.update(
+                        (state) => state.isEmpty ? state : state.substring(0, state.length - 1),
+                      );
+                    } else {
+                      notifier.update((state) => state + keyId);
                     }
-                    notifier.update((state) => state.isEmpty
-                        ? state
-                        : state.substring(0, state.length - 1));
-                  } else {
-                    notifier.update((state) => state + keyId);
-                  }
-                },
-          child: Center(
-            child: Text(
-              keyId,
-              style: styles.textStyleKeyboardKey,
+                  },
+            child: Center(
+              child: Text(
+                keyId,
+                style: styles.textStyleKeyboardKey,
+              ),
             ),
           ),
-        ),
-      );
-    });
+        );
+      },
+    );
   }
 }
 

@@ -9,8 +9,10 @@ import '../wallet/wallet_types.dart';
 import 'wallet_address.dart';
 import 'wallet_address_notifier.dart';
 
-final addressBoxProvider = Provider.autoDispose
-    .family<TypedBox<WalletAddress>, WalletInfo>((ref, wallet) {
+final addressBoxProvider = Provider.autoDispose.family<TypedBox<WalletAddress>, WalletInfo>((
+  ref,
+  wallet,
+) {
   final db = ref.watch(dbProvider);
   final networkId = ref.watch(networkIdProvider);
   final repository = ref.watch(boxInfoRepositoryProvider);
@@ -37,9 +39,7 @@ final addressNotifierProvider = ChangeNotifierProvider.autoDispose((ref) {
       if (l10n == null) {
         return type == .receive ? 'Receive $index' : 'Change $index';
       }
-      return type == .receive
-          ? l10n.receiveIndexParam('$index')
-          : l10n.changeIndexParam('$index');
+      return type == .receive ? l10n.receiveIndexParam('$index') : l10n.changeIndexParam('$index');
     },
   );
 
@@ -57,9 +57,10 @@ final addressMonitorProvider = Provider.autoDispose((ref) {
     notifier.markUsed(addresses);
   });
 
-  ref.listen(
-      addressNotifierProvider.select((value) => value.lastUsedReceiveIndex),
-      (prev, next) async {
+  ref.listen(addressNotifierProvider.select((value) => value.lastUsedReceiveIndex), (
+    prev,
+    next,
+  ) async {
     if (prev == null) {
       return;
     }
@@ -76,9 +77,10 @@ final addressMonitorProvider = Provider.autoDispose((ref) {
       txNotifier.syncer.scheduleFetch(addresses);
     }
   });
-  ref.listen(
-      addressNotifierProvider.select((value) => value.lastUsedChangeIndex),
-      (prev, next) async {
+  ref.listen(addressNotifierProvider.select((value) => value.lastUsedChangeIndex), (
+    prev,
+    next,
+  ) async {
     if (prev == null) {
       return;
     }
@@ -117,8 +119,7 @@ final filteredAddressesOfTypeProvider = Provider.family
       final balanceNotifier = ref.watch(balanceNotifierProvider);
       final addresses = ref.watch(
         addressNotifierProvider.select(
-          (value) =>
-              type == .receive ? value.receiveAddresses : value.changeAddresses,
+          (value) => type == .receive ? value.receiveAddresses : value.changeAddresses,
         ),
       );
       if (filter == .nonZero) {
