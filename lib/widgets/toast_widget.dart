@@ -16,29 +16,31 @@ class ToastWidget extends ConsumerWidget {
     final theme = ref.watch(themeProvider);
     final styles = ref.watch(stylesProvider);
 
-    return LayoutBuilder(builder: (context, constratins) {
-      return Container(
-        margin: const .symmetric(horizontal: 15),
-        padding: const .symmetric(vertical: 15, horizontal: 15),
-        width: constratins.maxWidth,
-        decoration: BoxDecoration(
-          color: theme.primary,
-          borderRadius: .circular(10),
-          boxShadow: [
-            BoxShadow(
-              color: theme.barrier,
-              offset: const Offset(0, 15),
-              blurRadius: 30,
-              spreadRadius: -5,
-            ),
-          ],
-        ),
-        child: Text(
-          content,
-          style: styles.textStyleSnackbar,
-          textAlign: .start,
-        ),
-      );
-    });
+    return LayoutBuilder(
+      builder: (context, constratins) {
+        return Container(
+          margin: const .symmetric(horizontal: 15),
+          padding: const .symmetric(vertical: 15, horizontal: 15),
+          width: constratins.maxWidth,
+          decoration: BoxDecoration(
+            color: theme.primary,
+            borderRadius: .circular(10),
+            boxShadow: [
+              BoxShadow(
+                color: theme.barrier,
+                offset: const Offset(0, 15),
+                blurRadius: 30,
+                spreadRadius: -5,
+              ),
+            ],
+          ),
+          child: Text(
+            content,
+            style: styles.textStyleSnackbar,
+            textAlign: .start,
+          ),
+        );
+      },
+    );
   }
 }

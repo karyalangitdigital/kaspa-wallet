@@ -81,9 +81,7 @@ class WatchedAddressesSheet extends HookConsumerWidget {
       excluded.value = newExcluded;
     }
 
-    final latestAddresses = newestFirst
-        .take(kMaxWatchedAddressesPerAccount)
-        .toSet();
+    final latestAddresses = newestFirst.take(kMaxWatchedAddressesPerAccount).toSet();
     final allValue = watched.isEmpty
         ? false
         : (pinned.value.containsAll(latestAddresses) ? true : null);

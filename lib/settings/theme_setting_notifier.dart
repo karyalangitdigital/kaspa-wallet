@@ -6,8 +6,7 @@ import '../util/sharedprefsutil.dart';
 class ThemeSettingNotifier extends StateNotifier<ThemeSetting> {
   final SharedPrefsUtil sharedPrefsUtil;
 
-  ThemeSettingNotifier(this.sharedPrefsUtil)
-      : super(sharedPrefsUtil.getTheme());
+  ThemeSettingNotifier(this.sharedPrefsUtil) : super(sharedPrefsUtil.getTheme());
 
   Future<void> updateTheme(ThemeSetting themeSetting) {
     state = themeSetting;

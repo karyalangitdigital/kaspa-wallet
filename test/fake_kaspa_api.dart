@@ -114,8 +114,7 @@ class FakeKaspaApi {
       return _json([
         for (final entry in history.entries)
           for (final blockTime in entry.value)
-            if (wanted.contains(txId(entry.key, blockTime)))
-              _tx(entry.key, blockTime),
+            if (wanted.contains(txId(entry.key, blockTime))) _tx(entry.key, blockTime),
       ]);
     }
 
@@ -155,14 +154,11 @@ class FakeKaspaApi {
 
     return _json(
       [
-        for (final bt in page)
-          _project(_tx(address, bt), fields: fields, resolve: resolve),
+        for (final bt in page) _project(_tx(address, bt), fields: fields, resolve: resolve),
       ],
       headers: {
-        if (hasOlder && !omitCursorHeaders)
-          'x-next-page-before': '${page.last}',
-        if (hasNewer && !omitCursorHeaders)
-          'x-next-page-after': '${page.first}',
+        if (hasOlder && !omitCursorHeaders) 'x-next-page-before': '${page.last}',
+        if (hasNewer && !omitCursorHeaders) 'x-next-page-after': '${page.first}',
       },
     );
   }
@@ -197,15 +193,14 @@ class FakeKaspaApi {
     return blockTimes.reduce((a, b) => a > b ? a : b);
   }
 
-  http.Response _json(Object? body, {Map<String, String> headers = const {}}) =>
-      http.Response(
-        json.encode(body),
-        200,
-        headers: {
-          'content-type': 'application/json',
-          ...headers,
-        },
-      );
+  http.Response _json(Object? body, {Map<String, String> headers = const {}}) => http.Response(
+    json.encode(body),
+    200,
+    headers: {
+      'content-type': 'application/json',
+      ...headers,
+    },
+  );
 
   List<(int?, int?)> cursorsFor(String address) => requests
       .where((uri) => uri.path.contains(address))

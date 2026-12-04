@@ -7,8 +7,7 @@ import 'package:crypto/crypto.dart' show sha256, Digest;
 
 import 'utils/base.dart';
 
-final String ALPHABET =
-    '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
+final String ALPHABET = '123456789ABCDEFGHJKLMNPQRSTUVWXYZabcdefghijkmnopqrstuvwxyz';
 final base58 = Base(ALPHABET);
 
 Uint8List _sha256x2(Uint8List buffer) {
@@ -20,7 +19,8 @@ Uint8List _sha256x2(Uint8List buffer) {
 String encode(Uint8List payload) {
   Uint8List hash = _sha256x2(payload);
   Uint8List combine = Uint8List.fromList(
-      [payload, hash.sublist(0, 4)].expand((i) => i).toList(growable: false));
+    [payload, hash.sublist(0, 4)].expand((i) => i).toList(growable: false),
+  );
   return base58.encode(combine);
 }
 

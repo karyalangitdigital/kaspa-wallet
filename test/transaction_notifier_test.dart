@@ -235,9 +235,7 @@ void main() {
     expect(cache.txCount, 30);
     expect(ids, hasLength(30));
     expect(ids.toSet(), hasLength(30), reason: 'no duplicates');
-    final blockTimes = notifier.loadedTxs
-        .map((tx) => tx.apiTx.blockTime)
-        .toList();
+    final blockTimes = notifier.loadedTxs.map((tx) => tx.apiTx.blockTime).toList();
     expect(
       blockTimes,
       List.of(blockTimes)..sort((a, b) => b.compareTo(a)),
@@ -319,7 +317,9 @@ void main() {
     });
     final notifier = notifierFor(api);
 
-    final ids = [for (final bt in [500, 400, 300]) txId(kAddressA, bt)];
+    final ids = [
+      for (final bt in [500, 400, 300]) txId(kAddressA, bt),
+    ];
     await Future.wait([
       notifier.checkForMissingTxs(ids),
       notifier.checkForMissingTxs(ids),
@@ -336,11 +336,12 @@ void main() {
     api.bodyDelay = const Duration(milliseconds: 20);
     final notifier = notifierFor(api);
 
-    final ids = [for (final bt in [500, 400, 300]) txId(kAddressA, bt)];
+    final ids = [
+      for (final bt in [500, 400, 300]) txId(kAddressA, bt),
+    ];
     final checking = notifier.checkForMissingTxs(ids);
     await cache.addWalletTxIds([
-      for (final bt in [500, 400, 300])
-        ApiTxId(transactionId: txId(kAddressA, bt), blockTime: bt),
+      for (final bt in [500, 400, 300]) ApiTxId(transactionId: txId(kAddressA, bt), blockTime: bt),
     ]);
     final loading = notifier.loadMore();
     await Future.wait([checking, loading]);

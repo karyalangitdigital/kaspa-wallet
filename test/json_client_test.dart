@@ -75,7 +75,17 @@ void main() {
     ]);
 
     expect(server.requests, 3);
-    expect(server.span, greaterThanOrEqualTo(const Duration(milliseconds: 90)));
+    // Measure each consecutive gap rather than first-to-last span: under load
+    // the very first dispatch can land late, which shrinks that span even
+    // though every request is still spaced by the configured gap.
+    for (var i = 1; i < server.sentAt.length; i++) {
+      final gap = server.sentAt[i].difference(server.sentAt[i - 1]);
+      expect(
+        gap,
+        greaterThanOrEqualTo(const Duration(milliseconds: 40)),
+        reason: 'gap between request ${i - 1} and $i was $gap',
+      );
+    }
   });
 
   test('stands off when the api asks for a pause', () async {

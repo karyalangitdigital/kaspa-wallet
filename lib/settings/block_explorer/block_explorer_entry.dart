@@ -29,19 +29,20 @@ class BlockExplorerEntry extends ConsumerWidget {
 
   Future<void> _explorerDialog(BuildContext context, WidgetRef ref) async {
     final selection = await showAppDialog<BlockExplorer>(
-        context: context,
-        builder: (context) {
-          return AppSimpleDialog(
-            title: Padding(
-              padding: const EdgeInsets.only(bottom: 10),
-              child: Text(
-                l10nOf(context).blockExplorer,
-                style: ref.read(stylesProvider).textStyleDialogHeader,
-              ),
+      context: context,
+      builder: (context) {
+        return AppSimpleDialog(
+          title: Padding(
+            padding: const EdgeInsets.only(bottom: 10),
+            child: Text(
+              l10nOf(context).blockExplorer,
+              style: ref.read(stylesProvider).textStyleDialogHeader,
             ),
-            children: _buildExplorerOptions(context, ref),
-          );
-        });
+          ),
+          children: _buildExplorerOptions(context, ref),
+        );
+      },
+    );
     if (selection != null) {
       final notifier = ref.read(blockExplorerSettingsProvider.notifier);
       final networkId = ref.read(networkIdProvider);

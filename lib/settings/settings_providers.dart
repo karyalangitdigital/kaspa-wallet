@@ -25,20 +25,17 @@ final settingsRepositoryProvider = Provider((ref) {
   return SettingsRepository(box);
 });
 
-final currencyProvider =
-    StateNotifierProvider<CurrencyNotifier, AvailableCurrency>((ref) {
+final currencyProvider = StateNotifierProvider<CurrencyNotifier, AvailableCurrency>((ref) {
   final sharedPrefsUtil = ref.watch(sharedPrefsUtilProvider);
   return CurrencyNotifier(sharedPrefsUtil);
 });
 
-final languageProvider =
-    StateNotifierProvider<LanguageNotifier, LanguageSetting>((ref) {
+final languageProvider = StateNotifierProvider<LanguageNotifier, LanguageSetting>((ref) {
   final sharedPrefsUtil = ref.watch(sharedPrefsUtilProvider);
   return LanguageNotifier(sharedPrefsUtil);
 });
 
-final themeSettingProvider =
-    StateNotifierProvider<ThemeSettingNotifier, ThemeSetting>((ref) {
+final themeSettingProvider = StateNotifierProvider<ThemeSettingNotifier, ThemeSetting>((ref) {
   final sharedPrefsUtil = ref.watch(sharedPrefsUtilProvider);
   return ThemeSettingNotifier(sharedPrefsUtil);
 });

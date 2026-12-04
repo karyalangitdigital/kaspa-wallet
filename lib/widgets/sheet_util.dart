@@ -85,8 +85,7 @@ class _AppHeightNineSheetLayout extends SingleChildLayoutDelegate {
         maxHeight: constraints.maxHeight * 0.95,
       );
     }
-    if ((constraints.maxHeight / constraints.maxWidth > 2.1 &&
-            kPlatformIsAndroid) ||
+    if ((constraints.maxHeight / constraints.maxWidth > 2.1 && kPlatformIsAndroid) ||
         constraints.maxHeight > 812) {
       return BoxConstraints(
         minWidth: constraints.maxWidth,
@@ -137,8 +136,7 @@ class _AppFullHeightSheetLayout extends SingleChildLayoutDelegate {
 
   @override
   bool shouldRelayout(_AppFullHeightSheetLayout oldDelegate) {
-    return progress != oldDelegate.progress ||
-        topPadding != oldDelegate.topPadding;
+    return progress != oldDelegate.progress || topPadding != oldDelegate.topPadding;
   }
 }
 
@@ -272,8 +270,7 @@ class _AppHeightNineModalRoute<T> extends PopupRoute<T> {
   bool get opaque => false;
 
   @override
-  Duration get transitionDuration =>
-      Duration(milliseconds: animationDurationMs);
+  Duration get transitionDuration => Duration(milliseconds: animationDurationMs);
 }
 //App Height Nine Sheet End
 
@@ -420,6 +417,5 @@ class _AppHeightEightModalRoute<T> extends PopupRoute<T> {
   bool get opaque => false;
 
   @override
-  Duration get transitionDuration =>
-      Duration(milliseconds: animationDurationMs);
+  Duration get transitionDuration => Duration(milliseconds: animationDurationMs);
 }

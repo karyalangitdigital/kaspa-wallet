@@ -15,8 +15,7 @@ sealed class ApiActiveAddress with _$ApiActiveAddress {
     int? lastTxBlockTime,
   }) = _ApiActiveAddress;
 
-  factory ApiActiveAddress.fromJson(Map<String, dynamic> json) =>
-      _$ApiActiveAddressFromJson(json);
+  factory ApiActiveAddress.fromJson(Map<String, dynamic> json) => _$ApiActiveAddressFromJson(json);
 }
 
 abstract interface class ApiPage {
@@ -88,8 +87,7 @@ sealed class ApiTxId with _$ApiTxId {
     required int blockTime,
   }) = _ApiTxId;
 
-  factory ApiTxId.fromJson(Map<String, dynamic> json) =>
-      _$ApiTxIdFromJson(json);
+  factory ApiTxId.fromJson(Map<String, dynamic> json) => _$ApiTxIdFromJson(json);
 }
 
 typedef ApiTransaction = Transaction;

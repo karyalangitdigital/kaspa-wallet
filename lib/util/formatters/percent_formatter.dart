@@ -23,8 +23,7 @@ class PercentFormatter extends TextInputFormatter {
     }
 
     if (!inputSymbols.contains(decimalSeparator) &&
-        (inputSymbols.length > 3 ||
-            (inputSymbols.length == 3 && inputSymbols[0] != '1'))) {
+        (inputSymbols.length > 3 || (inputSymbols.length == 3 && inputSymbols[0] != '1'))) {
       return oldValue;
     }
 
@@ -36,15 +35,13 @@ class PercentFormatter extends TextInputFormatter {
       workingText = '0$workingText';
     }
     final splitStrs = workingText.split(decimalSeparator);
-    if (splitStrs.length > 1 &&
-        (splitStrs[1].length > 2 || splitStrs[0].length == 3)) {
+    if (splitStrs.length > 1 && (splitStrs[1].length > 2 || splitStrs[0].length == 3)) {
       return oldValue;
     }
 
     workingText = workingText.replaceAll(decimalSeparator, '');
 
-    if (workingText.length > 5 ||
-        (workingText.length == 5 && workingText[0] != '1')) {
+    if (workingText.length > 5 || (workingText.length == 5 && workingText[0] != '1')) {
       return oldValue;
     }
 

@@ -30,9 +30,7 @@ class PrimaryButton extends ConsumerWidget {
             ),
             height: 48,
             child: TextButton(
-              style: disabled
-                  ? styles.disabledPrimaryButtonStyle
-                  : styles.primaryButtonStyle,
+              style: disabled ? styles.disabledPrimaryButtonStyle : styles.primaryButtonStyle,
               child: FittedBox(
                 fit: .scaleDown,
                 child: Text(

@@ -64,13 +64,9 @@ String entropyToMnemonic(String entropyString) {
   final checksumBits = _deriveChecksumBits(entropy);
   final bits = entropyBits + checksumBits;
   final regex = RegExp(r".{1,11}", caseSensitive: false, multiLine: false);
-  final chunks = regex
-      .allMatches(bits)
-      .map((match) => match.group(0)!)
-      .toList(growable: false);
+  final chunks = regex.allMatches(bits).map((match) => match.group(0)!).toList(growable: false);
   List<String> wordlist = WORDLIST;
-  String words =
-      chunks.map((binary) => wordlist[_binaryToByte(binary)]).join(' ');
+  String words = chunks.map((binary) => wordlist[_binaryToByte(binary)]).join(' ');
   return words;
 }
 
@@ -80,9 +76,11 @@ Uint8List mnemonicToSeed(String mnemonic, {String passphrase = ""}) {
 }
 
 String mnemonicToSeedHex(String mnemonic, {String passphrase = ""}) {
-  return mnemonicToSeed(mnemonic, passphrase: passphrase).map((byte) {
-    return byte.toRadixString(16).padLeft(2, '0');
-  }).join('');
+  return mnemonicToSeed(mnemonic, passphrase: passphrase)
+      .map((byte) {
+        return byte.toRadixString(16).padLeft(2, '0');
+      })
+      .join('');
 }
 
 bool validateMnemonic(String mnemonic) {
@@ -101,13 +99,15 @@ String mnemonicToEntropy(String mnemonic) {
   }
   final wordlist = WORDLIST;
   // convert word indices to 11 bit binary strings
-  final bits = words.map((word) {
-    final index = wordlist.indexOf(word);
-    if (index == -1) {
-      throw ArgumentError(_INVALID_MNEMONIC);
-    }
-    return index.toRadixString(2).padLeft(11, '0');
-  }).join('');
+  final bits = words
+      .map((word) {
+        final index = wordlist.indexOf(word);
+        if (index == -1) {
+          throw ArgumentError(_INVALID_MNEMONIC);
+        }
+        return index.toRadixString(2).padLeft(11, '0');
+      })
+      .join('');
   // split the binary string into ENT/CS
   final dividerIndex = (bits.length / 33).floor() * 32;
   final entropyBits = bits.substring(0, dividerIndex);
@@ -115,10 +115,12 @@ String mnemonicToEntropy(String mnemonic) {
 
   // calculate the checksum and compare
   final regex = RegExp(r".{1,8}");
-  final entropyBytes = Uint8List.fromList(regex
-      .allMatches(entropyBits)
-      .map((match) => _binaryToByte(match.group(0)!))
-      .toList(growable: false));
+  final entropyBytes = Uint8List.fromList(
+    regex
+        .allMatches(entropyBits)
+        .map((match) => _binaryToByte(match.group(0)!))
+        .toList(growable: false),
+  );
   if (entropyBytes.length < 16) {
     throw StateError(_INVALID_ENTROPY);
   }
@@ -132,7 +134,9 @@ String mnemonicToEntropy(String mnemonic) {
   if (newChecksum != checksumBits) {
     throw StateError(_INVALID_CHECKSUM);
   }
-  return entropyBytes.map((byte) {
-    return byte.toRadixString(16).padLeft(2, '0');
-  }).join('');
+  return entropyBytes
+      .map((byte) {
+        return byte.toRadixString(16).padLeft(2, '0');
+      })
+      .join('');
 }

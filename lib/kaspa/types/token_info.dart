@@ -13,8 +13,7 @@ sealed class TokenInfo with _$TokenInfo {
 
   static const TokenInfo kaspa = TokenInfo(tokenId: 'KAS', decimals: 8);
 
-  factory TokenInfo.fromJson(Map<String, dynamic> json) =>
-      _$TokenInfoFromJson(json);
+  factory TokenInfo.fromJson(Map<String, dynamic> json) => _$TokenInfoFromJson(json);
 
   String get symbolLabel => tokenId;
 }

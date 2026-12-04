@@ -53,8 +53,9 @@ class AppStyles {
     color: theme.primary,
   );
 
-  late final textStyleParagraphPrimaryNormal = textStyleParagraphPrimary
-      .copyWith(fontWeight: .w400);
+  late final textStyleParagraphPrimaryNormal = textStyleParagraphPrimary.copyWith(
+    fontWeight: .w400,
+  );
 
   // Text style for paragraph text with text color.
   late final textStyleParagraphText = textStyleParagraphPrimary.copyWith(
@@ -78,8 +79,9 @@ class AppStyles {
   );
 
   // Text style for thin paragraph text with success color.
-  late final textStyleParagraphThinSuccess = textStyleParagraphThinPrimary
-      .copyWith(color: theme.success);
+  late final textStyleParagraphThinSuccess = textStyleParagraphThinPrimary.copyWith(
+    color: theme.success,
+  );
 
   // For snackbar/Toast text
   late final textStyleSnackbar = TextStyle(
@@ -235,8 +237,9 @@ class AppStyles {
     fontFamily: kDefaultFontFamily,
   );
 
-  late final textStyleDataTypeHeaderSuccess = textStyleDataTypeHeaderHighlight
-      .copyWith(color: theme.success);
+  late final textStyleDataTypeHeaderSuccess = textStyleDataTypeHeaderHighlight.copyWith(
+    color: theme.success,
+  );
 
   late final textStyleDataTypeHeaderSelected = TextStyle(
     fontWeight: .w500,
@@ -300,11 +303,13 @@ class AppStyles {
     fontWeight: .w600,
   );
 
-  late final textStyleTransactionAmountSmall = textStyleTransactionAmount
-      .copyWith(fontSize: AppFontSizes.small);
+  late final textStyleTransactionAmountSmall = textStyleTransactionAmount.copyWith(
+    fontSize: AppFontSizes.small,
+  );
 
-  late final textStyleTransactionAmountMedium = textStyleTransactionAmount
-      .copyWith(fontSize: AppFontSizes.medium);
+  late final textStyleTransactionAmountMedium = textStyleTransactionAmount.copyWith(
+    fontSize: AppFontSizes.medium,
+  );
 
   // Unit (e.g. VITE)
   late final textStyleTransactionUnit = TextStyle(

@@ -28,8 +28,7 @@ class CoinGeckoPriceNotifier extends StateNotifier<CoinGeckoPrice> {
 
   CoinGeckoPrice get price => state;
 
-  CoinGeckoPriceNotifier(this.repository)
-    : super(repository.getCoinGeckoPrice());
+  CoinGeckoPriceNotifier(this.repository) : super(repository.getCoinGeckoPrice());
 
   Future<void> updatePrice(CoinGeckoPrice price) {
     state = price;

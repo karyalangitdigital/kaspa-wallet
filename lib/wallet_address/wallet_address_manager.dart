@@ -23,11 +23,9 @@ class WalletAddressManager {
 
   int _lastUsedIndex = -1;
 
-  Iterable<String> get allAddresses =>
-      _addresses.nonNulls.map((e) => e.encoded);
+  Iterable<String> get allAddresses => _addresses.nonNulls.map((e) => e.encoded);
 
-  IList<WalletAddress> get activeAddresses =>
-      IList(_addresses.take(lastUsedIndex + 1).nonNulls);
+  IList<WalletAddress> get activeAddresses => IList(_addresses.take(lastUsedIndex + 1).nonNulls);
 
   int get lastUsedIndex => _lastUsedIndex;
   int get nextUnusedIndex => _lastUsedIndex + 1;
@@ -39,9 +37,9 @@ class WalletAddressManager {
     if (_addresses.length == _addressIndexMap.length) {
       return const IListConst([]);
     }
-    return IList(_addresses.indexed
-        .where((address) => address.$2 == null)
-        .map((values) => values.$1));
+    return IList(
+      _addresses.indexed.where((address) => address.$2 == null).map((values) => values.$1),
+    );
   }
 
   WalletAddress? addressAtIndex(int index) {
@@ -67,8 +65,7 @@ class WalletAddressManager {
 
   void updateAddress(WalletAddress address) => _updateAddress(address);
 
-  void updateAddresses(Iterable<WalletAddress> addresses) =>
-      addresses.forEach(_updateAddress);
+  void updateAddresses(Iterable<WalletAddress> addresses) => addresses.forEach(_updateAddress);
 
   void _updateAddress(WalletAddress address) {
     if (address.type != type) {
