@@ -28,13 +28,16 @@ jobs:
           fetch-depth: 0
 
       # Guards against the mistake this repo already hit once: a provider API
-      # key committed in Dart source.
-      - name: Scan full git history with gitleaks
+      # key committed in Dart source. Runs over the full history, not just the
+      # current tree.
+      - name: Scan git history with gitleaks
         uses: gitleaks/gitleaks-action@v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
-  # CodeQL has no Dart support, so dependency risk is covered by OSV instead.
+  # pub is not an ecosystem GitHub's dependency graph understands, so neither
+  # CodeQL nor dependency-review can analyse this project. OSV-Scanner reads
+  # pubspec.lock directly against the OSV database instead.
   dependency-scan:
     name: Dependency scan (OSV)
     runs-on: ubuntu-latest
@@ -47,33 +50,17 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Scan dependency lockfile
+      - name: Scan pubspec.lock for known vulnerabilities
         uses: google/osv-scanner-action/osv-scanner-action@v2.7.1
         with:
           scan-args: |-
             --lockfile=pubspec.lock
           results-file-name: osv-results.sarif
 
+      # OSV only writes the report when it finds something.
       - name: Upload SARIF report
         uses: github/codeql-action/upload-sarif@v3
-        # OSV only writes the SARIF file when it finds something, so a clean
-        # scan has nothing to upload.
         if: always() && hashFiles('osv-results.sarif') != ''
         with:
           sarif_file: osv-results.sarif
           category: osv-scanner
-
-  dependency-review:
-    name: Dependency review
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    if: github.event_name == 'pull_request'
-    steps:
-      - name: Checkout
-        uses: actions/checkout@v4
-
-      - name: Review dependency changes
-        uses: actions/dependency-review-action@v4
-        with:
-          fail-on-severity: high
-          comment-summary-in-pr: on-failure
